@@ -1,0 +1,12 @@
+{
+  "sounds": [
+    { "id": "street-bed-day", "file": "oxford-street-day.mp3", "type": "loop", "gain": 0.18,
+      "when": { "phase": ["day", "dusk"], "inside": false } },
+    { "id": "rain-on-awnings", "file": "rain-awnings.mp3", "type": "loop", "gain": 0.22,
+      "when": { "weather": ["rain"], "inside": false } },
+    { "id": "pigeons", "file": "pigeons.mp3", "type": "oneshot", "gain": 0.4, "every": [40, 120],
+      "when": { "phase": ["day"], "inside": false } },
+    { "id": "bus-kneel", "file": "bus-kneel-doors.mp3", "type": "oneshot", "gain": 0.6, "event": "bus-stop" },
+    { "id": "bus-away", "file": "bus-pull-away.mp3", "type": "oneshot", "gain": 0.5, "event": "bus-pull-away" }
+  ]
+}
