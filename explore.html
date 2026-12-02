@@ -1267,6 +1267,19 @@ body.ph2 #rstack>#listBtn{grid-column:1;grid-row:3;align-self:start;display:grid
 @keyframes santaFl{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
 
 body.uf-b202 #interior .hero{min-height:min(36vh,330px);gap:18px;padding-bottom:22px}body.uf-b202 #interior .hero.nohero{min-height:min(26vh,240px)}@media (max-width:700px){body.uf-b202 #interior .hero{min-height:min(30vh,260px)}body.uf-b202 #interior .hero.nohero{min-height:min(22vh,200px)}}
+@media (max-height:520px),(max-width:560px){
+body.uf-b208 .card{max-width:min(340px,58vw)!important;padding:6px 6px 6px 10px!important;gap:8px!important}
+body.uf-b208 .card .nm{font-size:16px!important;-webkit-line-clamp:1!important;margin-top:1px!important}
+body.uf-b208 .card .st{font-size:9px!important}
+body.uf-b208 .card .meta{font-size:10.5px!important}
+body.uf-b208 .card:not(.full) .busy,body.uf-b208 .card:not(.full) .chips,body.uf-b208 .card:not(.full) .web,body.uf-b208 .card:not(.full) #cFav{display:none!important}
+body.uf-b208 .card .cfav{width:38px!important;height:38px!important}
+body.uf-b208 .card .enter{padding:7px 10px!important;font-size:12px!important;min-height:0!important}
+body.uf-b208 .card .lg{height:18px!important}
+}
+@media (max-height:520px){
+body.uf-b208 .card{position:fixed!important;left:max(10px,env(safe-area-inset-left,0px))!important;right:auto!important;bottom:max(10px,env(safe-area-inset-bottom,0px))!important;margin:0!important;max-width:min(340px,42vw)!important}
+}
 </style>
 
 <div class="app" id="app">
@@ -7353,6 +7366,50 @@ function buildEnds(){const hm=new THREE.MeshBasicMaterial({map:hatchTex,transpar
 
 /* ================= STREET TREES, LIKE THE REAL OXFORD STREET ================= */
 const TREE_MATS=[];
+/* B192 Compton Terrace, Upper Street: the Georgian terrace stands back behind railed gardens and trees, with Union Chapel's red-brick tower part way along */
+const CMP={a0:1332,a1:1488,ch:1410,chW:24};
+function CMP208(b){const S=STREETS.us;if(!S||!b||!b.p)return false;const pip=(c,r)=>{let k=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const xi=r[i][0],zi=r[i][1],xj=r[j][0],zj=r[j][1];if(((zi>c[1])!==(zj>c[1]))&&(c[0]<(xj-xi)*(c[1]-zi)/(zj-zi)+xi))k=!k}return k};
+  for(const a of [1360,1400,1440,1470]){const p=P(S,a,33,0);if(b.p.some(r=>pip([p.x,p.z],r)))return true}return false}
+function compton208(){const S=STREETS.us;if(!S||window.__CMP208)return;window.__CMP208=1;const H=HW(S);
+  const N=P(S,1400,1,0).sub(P(S,1400,0,0)).normalize();
+  const M=(a,l,y)=>{const D=DA(S,a).normalize(),Z=D.clone().cross(UP);return new THREE.Matrix4().makeBasis(D,UP,Z).setPosition(P(S,a,l,y))};
+  const G={};const add=(col,geo,m4)=>{(G[col]=G[col]||[]).push(geo.applyMatrix4(m4))};
+  const box=(col,a,l,y,da,h,dl)=>{const g=new THREE.BoxGeometry(da,h,Math.abs(dl));g.translate(0,h/2,0);add(col,g,M(a,l,y))};
+  const flat=(col,a0,a1,l0,l1,y)=>{for(let a=a0;a<a1;a+=8){const w=Math.min(8,a1-a);const g=new THREE.PlaneGeometry(w+0.05,Math.abs(l1-l0));g.rotateX(-Math.PI/2);add(col,g,M(a+w/2,(l0+l1)/2,y))}};
+  const A0=CMP.a0,A1=CMP.a1,cA0=CMP.ch-CMP.chW/2,cA1=CMP.ch+CMP.chW/2,L0=H+0.15,L1=28.6;
+  // gardens: grass, a gravel walk in front of the houses, railings on the pavement edge with gates
+  flat('#4f6b3b',A0,A1,L0,L1-3,0.06);flat('#b5a684',A0,A1,L1-3,L1+0.6,0.07);
+  for(let a=A0+0.4;a<A1;a+=1.6){if([1350,1385,cA0-2,cA1+2,1450,1478].some(g=>Math.abs(a-g)<1.4))continue;box('#1b1e22',a,L0+0.1,0,0.07,1.1,0.07)}
+  [[0.5,0.05],[1.05,0.06]].forEach(([y,t])=>{for(let a=A0;a<A1;a+=6)box('#1b1e22',a+3,L0+0.1,y,6,t,0.05)});
+  // Union Chapel: a red-brick Gothic chapel, gable to the street, with its square tower on the corner
+  const RB='#8c3f2e',RB2='#7a3527',ST='#cdbb99',DK='#1a1d26';const cF=H+7,cD=30;
+  box(RB,CMP.ch,cF+cD/2,0,CMP.chW,15,cD);
+  {const sh=new THREE.Shape();const w=CMP.chW/2;sh.moveTo(-w,0);sh.lineTo(w,0);sh.lineTo(0,9);sh.lineTo(-w,0);const g=new THREE.ExtrudeGeometry(sh,{depth:cD,bevelEnabled:false});g.translate(0,15,-cD/2);add('#4a4b50',g,M(CMP.ch,cF+cD/2,0))}
+  {const sh=new THREE.Shape();const w=CMP.chW/2+0.3;sh.moveTo(-w,0);sh.lineTo(w,0);sh.lineTo(0,9.3);sh.lineTo(-w,0);const g=new THREE.ExtrudeGeometry(sh,{depth:0.6,bevelEnabled:false});g.translate(0,14.9,-0.3);add(RB2,g,M(CMP.ch,cF-0.1,0))}
+  [3.2,7.8,14.6].forEach(y=>box(ST,CMP.ch,cF-0.06,y,CMP.chW+0.2,0.45,0.2));
+  // the great front window and two side lancets
+  {const g=new THREE.PlaneGeometry(4.2,9);const m=M(CMP.ch,cF-0.2,6.5);const Rt=new THREE.Matrix4().makeRotationY(Math.PI);add(DK,g.applyMatrix4(Rt),m)}
+  {const g=new THREE.CircleGeometry(2.1,16,0,Math.PI);const Rt=new THREE.Matrix4().makeRotationY(Math.PI);add(DK,g.applyMatrix4(Rt),M(CMP.ch,cF-0.2,15.5))}
+  [-7,7].forEach(o=>{const g=new THREE.PlaneGeometry(1.4,5.5);const Rt=new THREE.Matrix4().makeRotationY(Math.PI);add(DK,g.applyMatrix4(Rt),M(CMP.ch+o,cF-0.2,3.8))});
+  {const g=new THREE.PlaneGeometry(3,3.6);const Rt=new THREE.Matrix4().makeRotationY(Math.PI);add('#3b2418',g.applyMatrix4(Rt),M(CMP.ch,cF-0.21,0))}
+  // the tower
+  const tA=cA1+3.6,tW=7.2,tH=36;box(RB,tA,cF+tW/2-1,0,tW,tH,tW);box(ST,tA,cF+tW/2-1,tH,tW+0.6,0.7,tW+0.6);
+  [8,16,24,31].forEach(y=>box(ST,tA,cF+tW/2-1,y,tW+0.25,0.4,tW+0.25));
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([u,v])=>{box(ST,tA+u*(tW/2-0.45),cF+tW/2-1+v*(tW/2-0.45),tH+0.7,0.9,3.6,0.9);{const g=new THREE.ConeGeometry(0.62,2.2,4);g.translate(0,1.1,0);add(ST,g,M(tA+u*(tW/2-0.45),cF+tW/2-1+v*(tW/2-0.45),tH+4.3))}});
+  [[11,3.2],[19,3.6],[27,4.6]].forEach(([y,h])=>[-1.6,1.6].forEach(o=>{const g=new THREE.PlaneGeometry(1,h);const Rt=new THREE.Matrix4().makeRotationY(Math.PI);add(DK,g.applyMatrix4(Rt),M(tA+o,cF-1.15,y))}));
+  // a path from the gate to the chapel door
+  flat('#b5a684',CMP.ch-2,CMP.ch+2,L0,cF,0.075);
+  const mats={};for(const col in G){const geos=G[col].map(g=>g.index?g.toNonIndexed():g);let n=0;geos.forEach(g=>{g.deleteAttribute&&g.deleteAttribute('uv');n+=g.attributes.position.count});
+    const pos=new Float32Array(n*3);let o=0;geos.forEach(g=>{pos.set(g.attributes.position.array,o);o+=g.attributes.position.array.length;g.dispose()});
+    const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(pos,3));bg.computeVertexNormals();
+    const isG=col==='#4f6b3b'||col==='#b5a684';const m=new THREE.Mesh(bg,isG?basic({color:new THREE.Color(col).multiplyScalar(0.82)}):lam({color:col}));m.name='compton208';if(isG)m.renderOrder=-1;scene.add(m)}
+  // garden trees, the same planes as the street trees
+  const R=rng(2081),pts=[];for(let a=A0+6;a<A1-4;a+=11){if(a>cA0-3&&a<cA1+9)continue;pts.push(P(S,a+R()*3,H+4.5+R()*9,0))}
+  const crownM=lam({color:0x9c9a3a,vertexColors:true}),trunkM=lam({color:0x4a3f33});TREE_MATS.push(crownM);
+  const crown=new THREE.InstancedMesh(treeCrownGeo(),crownM,pts.length*3),trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.14,0.2,6.6,7),trunkM,pts.length);const Mx=new THREE.Matrix4(),Q=new THREE.Quaternion();
+  pts.forEach((p,i)=>{Mx.makeTranslation(p.x,3.3,p.z);trunk.setMatrixAt(i,Mx);[[0,7.6,0,2.4],[1,6.5,0.6,1.8],[-0.9,6.8,-0.7,1.9]].forEach(([dx,y,dz,sc],k)=>{const s2=sc*(0.9+R()*0.3);Mx.compose(V3(p.x+dx,y+R()*0.6,p.z+dz),Q,V3(s2,s2*0.9,s2));crown.setMatrixAt(i*3+k,Mx)})});
+  scene.add(crown,trunk);SEASON_TREES.push(crown);TREE_CROWNS.push(crown)}
+document.addEventListener('click',e=>{if(!document.body.classList.contains('uf-b208'))return;const t=e.target.closest&&e.target.closest('#card .txt');if(!t||e.target.closest('a'))return;t.parentNode.classList.toggle('full')});
 function buildStreetTrees(){const S=STREETS.ox,R=rng(808),pts=[];const nearLamp=(a,sg)=>LAMPS.some(L=>L.S===S&&L.sg===sg&&Math.abs(L.a-a)<4);
   const inGap=(a,sg)=>BLOCKS.some(b=>b.st==='ox'&&b.type==='gap'&&(b.sg===sg||b.kind)&&a>b.a0-3&&a<b.a1+3);
   for(let a=10;a<TCR-24;a+=19){[-1,1].forEach(sg=>{const aa=a+(sg>0?9.5:0)+R()*3;if(Math.abs(aa-C)<CA+8||inGap(aa,sg)||nearLamp(aa,sg))return;const p=P(S,aa,sg*(ROAD+1.15));if(TREES.some(t=>t.distanceTo(p)<7)||OBST.some(o=>Math.hypot(o.x-p.x,o.z-p.z)<o.r+1.2))return;pts.push(p)})}
@@ -7362,7 +7419,7 @@ function buildStreetTrees(){const S=STREETS.ox,R=rng(808),pts=[];const nearLamp=
   const M=new THREE.Matrix4(),Q=new THREE.Quaternion();
   pts.forEach((p,i)=>{obst(p,0.35);M.makeTranslation(p.x,3.1,p.z);trunk.setMatrixAt(i,M);M.makeTranslation(p.x,0.128,p.z);pit.setMatrixAt(i,M);
     [[0,7.0,0,2.1],[0.9,6.0,0.5,1.6],[-0.8,6.3,-0.6,1.7]].forEach(([dx,y,dz,sc],k)=>{const s2=sc*(0.85+R()*0.3);M.compose(V3(p.x+dx,y+R()*0.6,p.z+dz),Q,V3(s2,s2*0.9,s2));crown.setMatrixAt(i*3+k,M)})});
-  {const br=new THREE.InstancedMesh(treeBranchGeo(),trunkM,pts.length),Qb=new THREE.Quaternion();pts.forEach((p,i)=>{Qb.setFromAxisAngle(UP,(i*2.39)%6.28);M.compose(V3(p.x,0,p.z),Qb,V3(1,1,1));br.setMatrixAt(i,M)});scene.add(br)}scene.add(crown,trunk,pit);TREES.push(...pts);SEASON_TREES.push(crown);TREE_CROWNS.push(crown)}
+  {const br=new THREE.InstancedMesh(treeBranchGeo(),trunkM,pts.length),Qb=new THREE.Quaternion();pts.forEach((p,i)=>{Qb.setFromAxisAngle(UP,(i*2.39)%6.28);M.compose(V3(p.x,0,p.z),Qb,V3(1,1,1));br.setMatrixAt(i,M)});scene.add(br)}scene.add(crown,trunk,pit);TREES.push(...pts);SEASON_TREES.push(crown);TREE_CROWNS.push(crown);try{if(UIF.b208)compton208()}catch(e){console.warn('compton208',e)}}
 
 const _TCGC={};
 function clumpGeo(lobes,det,seed,jit){const pos=[],nor=[],col=[];let sd=seed;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -8647,7 +8704,7 @@ function suitTex(seed,stride){const R=rng(seed);return ctex(64,160,g=>{figure(g,
   const col=['#c8102e','#1d3c8f','#2b2b2e','#8a96a6','#e7b52a','#2f6b4f'][Math.floor(R()*6)];g.strokeStyle='#15161b';g.lineWidth=2.2;g.beginPath();g.moveTo(45,86);g.lineTo(53,110);g.stroke();
   g.fillStyle=col;g.fillRect(45,110,17,36);g.fillStyle='rgba(255,255,255,.18)';g.fillRect(45,110,17,3);g.fillStyle='rgba(0,0,0,.28)';g.fillRect(45,127,17,2);g.fillStyle='#0d0e12';g.beginPath();g.arc(48,150,3,0,7);g.arc(59,150,3,0,7);g.fill()})}
 const SUIT=[0,1,2,3,4].map(i=>({base:FR(k=>suitTex(i*41+7,k)),umb:SOLO[i].umb,umbC:SOLO[i].umbC}));
-let shadows;const peds=[];const NPED=LITE?0:Math.round(((typeof LOWMEM!=='undefined'&&LOWMEM)?260:380)*0.75);
+let shadows;const peds=[];const NPED=LITE?90:Math.round(((typeof LOWMEM!=='undefined'&&LOWMEM)?300:380)*0.75);
 // each figure has its own material so it can pick up the light around it: lamps and shop windows warm it, distance softens it into the haze
 function mirDepth(sh){sh.vertexShader=sh.vertexShader.replace('#include <logdepthbuf_vertex>',`{float wy=modelMatrix[3].y+dot(mat3(viewMatrix)[1],vec3(rotatedPosition,0.0));float e=cameraPosition.y;
   float k=clamp((e-0.17)/max(0.02,e-wy),0.0,1.0);vec4 c2=projectionMatrix*vec4(mvPosition.xyz*k,1.0);gl_Position.z=c2.z/c2.w*gl_Position.w;}
@@ -8763,7 +8820,7 @@ function vgFig(kind){const g=new THREE.Group();g.rotation.order='YXZ';const M=c=
   if(kind==='cop'){add(new THREE.BoxGeometry(0.47,0.5,0.28),M(0xd9f21b),0,1.24,0);const cap=add(new THREE.CylinderGeometry(0.13,0.13,0.08,14),M(0x15171c),0,1.8,0);add(new THREE.BoxGeometry(0.27,0.03,0.1),M(0x15171c),0,1.77,-0.12)}
   g.userData={L1,L2,A1,A2};scene.add(g);return g}
 function vgPose(g,ph,amp,kneel){const u=g.userData,s=Math.sin(ph)*amp;u.L1.rotation.x=kneel?-1.5:s;u.L2.rotation.x=kneel?0.2:-s;u.A1.rotation.x=-s*0.9;u.A2.rotation.x=s*0.9}
-function thiefEnd(){const T=THIEF;if(!T.v)return;const v=T.v;['th','gd','cp'].forEach(k=>{if(v[k])scene.remove(v[k])});if(v.car)scene.remove(v.car);T.v=null;T.t=480+Math.random()*420}
+function thiefEnd(){const T=THIEF;if(!T.v)return;const v=T.v;['th','gd','cp'].forEach(k=>{if(v[k])scene.remove(v[k])});if(v.car){scene.remove(v.car);const oi=OBST208.findIndex(o=>o.m===v.car);if(oi>=0)OBST208.splice(oi,1)}T.v=null;T.t=480+Math.random()*420}
 window.__THIEF=()=>{THIEF.t=0};window.__THIEFS=()=>THIEF.v?[THIEF.v.ph,Math.round(THIEF.v.k)]:null;
 function thiefTick(dt,t){const T=THIEF;
   if(!T.v){if(st.inside||cine)return;T.t-=dt;if(T.t>0)return;T.t=15;const S=SC();if(!S||S.ped||S.scenery||S.max==null||(typeof inZone==='function'&&inZone(S.key,st.s)))return;
@@ -8778,11 +8835,11 @@ function thiefTick(dt,t){const T=THIEF;
     if(v.k>1.1){if(!v.gd)v.gd=vgFig('guard');v.ga+=v.d*7.6*dt;v.gl+=(pave-v.gl)*Math.min(1,dt*3);put(v.gd,v.ga,v.gl,v.d);vgPose(v.gd,v.k*12,0.95)}
     if(v.gd&&(v.ta-v.ga)*v.d<1.3){v.ph='down';v.k=0;v.ta+=v.d*0.6;
       // a police car comes up from behind you, lights going
-      const c=makePolice();v.car=c.g;scene.add(v.car);v.ca=v.ta-v.d*85;v.cv=11;v.cl=v.sg*(ROAD-1.25);v.stopA=v.ta+v.d*2.5}}
+      const c=makePolice();v.car=c.g;scene.add(v.car);v.ca=v.ta-v.d*85;v.cv=11;v.cl=v.sg*(ROAD-1.25);v.stopA=v.ta+v.d*2.5;if(UIF.b208)OBST208.push({m:v.car,len:c.L||4.6,hw:0.95})}}
   if(v.ph!=='run'&&v.car){policeLights({m:v.car},t)}
   if(v.ph==='down'){const k=Math.min(1,v.k/0.35);put(v.th,v.ta,v.tl,v.d,0.16*k);v.th.rotation.x=-1.45*k;vgPose(v.th,0,0.3*k);
     put(v.gd,v.ga+v.d*0.4,v.gl-v.sg*0.5,v.d,-0.42*k);vgPose(v.gd,0,0,true);v.gd.rotation.x=0.25*k;
-    const rem=(v.stopA-v.ca)*v.d;v.cv=rem>0.3?Math.min(11,Math.max(1.5,rem*1.3)):0;v.ca+=v.d*Math.min(v.cv*dt,Math.max(0,rem));put(v.car,v.ca,v.cl,v.d,0.12);
+    const rem=(v.stopA-v.ca)*v.d;v.cv=rem>0.3?Math.min(11,Math.max(1.5,rem*1.3)):0;if(UIF.b208&&v.car.parent){const f=DA(S,v.ca),gw=vehGap({m:v.car,len:4.6},v.car.position.x,v.car.position.z,f.x*v.d,f.z*v.d);if(gw<2.5)v.cv=0;else if(gw<14)v.cv=Math.min(v.cv,(gw-2.5)*0.8)}v.ca+=v.d*Math.min(v.cv*dt,Math.max(0,rem));put(v.car,v.ca,v.cl,v.d,0.12);
     if(rem<0.3&&v.k>3){v.ph='out';v.k=0;v.cp=vgFig('cop');v.pa=v.ca;v.pl=v.cl+v.sg*1.4}}
   if(v.ph==='out'){const da=v.ta-v.pa,dl=(v.tl+v.sg*0.6)-v.pl,dd=Math.hypot(da,dl);if(dd>0.6){v.pa+=da/dd*1.6*dt;v.pl+=dl/dd*1.6*dt;vgPose(v.cp,v.k*7,0.45)}else{vgPose(v.cp,0,0);if(!v.at)v.at=v.k}
     put(v.cp,v.pa,v.pl,Math.sign(da)||v.d);if(v.at&&v.k-v.at>2.5){v.ph='walk';v.k=0;v.th.rotation.x=0;v.gd.rotation.x=0}}
@@ -8791,7 +8848,7 @@ function thiefTick(dt,t){const T=THIEF;
     // the guard dusts himself off and heads back to the shop
     const gb=(v.b.a0+v.b.a1)/2-v.ga;if(Math.abs(gb)>0.8){v.ga+=Math.sign(gb)*1.4*dt;put(v.gd,v.ga,v.gl,Math.sign(gb));vgPose(v.gd,v.k*6,0.4)}else if(v.gd.visible)v.gd.visible=false;
     if(dd<=0.5){v.th.visible=false;v.cp.visible=false;v.ph='away';v.k=0}}
-  if(v.ph==='away'){if(v.k>1.5){v.cv=Math.min(9,v.cv+dt*3);v.ca+=v.d*v.cv*dt}put(v.car,v.ca,v.cl,v.d,0.12);
+  if(v.ph==='away'){if(v.k>1.5){v.cv=Math.min(9,v.cv+dt*3);if(UIF.b208&&v.car.parent){const f=DA(S,v.ca),gw=vehGap({m:v.car,len:4.6},v.car.position.x,v.car.position.z,f.x*v.d,f.z*v.d);if(gw<2.5)v.cv=0;else if(gw<14)v.cv=Math.min(v.cv,(gw-2.5)*0.8)}v.ca+=v.d*v.cv*dt}put(v.car,v.ca,v.cl,v.d,0.12);
     const ga=(v.b.a0+v.b.a1)/2-v.ga;if(Math.abs(ga)>0.8&&v.gd.visible){v.ga+=Math.sign(ga)*1.4*dt;put(v.gd,v.ga,v.gl,Math.sign(ga));vgPose(v.gd,v.k*6,0.4)}else v.gd.visible=false;
     if(v.k>14||v.ca>S.max+5||v.ca<S.min-5)thiefEnd()}}
 const SDTAXI={v:null,t:100+Math.random()*90};const SD_STREETS=['ea','ee','mer','shg','neal','mon'];
@@ -9356,8 +9413,8 @@ function makeMats(L){for(const k in MAT)MAT[k].dispose();
       .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nif(uL>3.5&&rg<0.5)totalEmissiveRadiance+=diffuseColor.rgb*vec3(0.11,0.035,0.02);if(uL>3.5&&(rg>7.5&&rg<9.5))totalEmissiveRadiance+=diffuseColor.rgb*0.06;if(uL>4.5){float fr=pow(1.0-abs(dot(normal,normalize(vViewPosition))),3.0);totalEmissiveRadiance+=mix(diffuseColor.rgb,vec3(0.8,0.85,1.0),0.5)*fr*0.3;}')};
   m.customProgramCacheKey=()=>'skp'+L;MAT.skin=m}
 /* ---------- in the app: people dressed from the crowd's own wardrobes ---------- */
-const UN={value:0};const LM=(typeof LOWMEM!=='undefined'&&LOWMEM);
-const S={on:false,L:0,near:new Map(),far:new Map(),frame:0,n:0,nf:0,bn:0,bf:0,group:null,max:LM?16:130,maxF:LM?120:320,cap:LM?20:220,capF:LM?170:400};
+const UN={value:0};const LM=(typeof LOWMEM!=='undefined'&&LOWMEM);const LT=(typeof LITE!=='undefined'&&LITE);
+const S={on:false,L:0,near:new Map(),far:new Map(),frame:0,n:0,nf:0,bn:0,bf:0,group:null,max:LT?0:LM?16:130,maxF:LM?120:320,cap:LM?20:220,capF:LM?170:400};
 const lum=c=>0.3*c[0]+0.59*c[1]+0.11*c[2];
 function dress(){try{return DRESS}catch(e){return'mild'}}
 function toP(c){if(c.__skP)return c.__skP;if(c.__skh==null)c.__skh=Math.random();const r=rng(Math.floor(c.__skh*1e9));const d=dress(),hot=d==='hot',warm=hot||d==='warm';
@@ -10681,9 +10738,9 @@ setTimeout(()=>{try{addMoreItems()}catch(e){console.warn('more',e)}},1200);(func
 
 /* ================= INTERFACE REFRESH: each part has a switch so any of them can be rolled back
    (in code: UIF.calm etc.; to preview without one, add ?uioff=calm,type to the address) ================= */
-const UIF={look:true,calm:true,type:true,card:true,titles:true,welcome:true,map:true,haptics:true,chime:true,where:true,dtilt:true,hall:false,olive:true,list:true,wx2:true,polar:false,band:true,camhide:true,blade:true,art2:true,guin:true,gait2:true,ui113:true,st113:true,wx113:true,life113:true,xm113:true,ritz:true,cam113:true,fix113:true,sd114:true,b115:true,lm118:true,b122:true,b123:true,b124:true,b125:true,b126:true,b127:true,b128:true,b131:true,b133:true,b134:true,b135:true,b136:true,b137:true,b138:true,b139:true,b140:true,b141:true,b142:true,b143:true,b144:true,b145:true,b146:true,b147:true,b148:true,b149:true,b150:true,b151:true,b152:true,b153:true,b154:true,b155:true,b156:true,b157:true,b158:true,b160:true,b161:true,b162:true,b163:true,b164:true,b165:true,b166:true,b167:true,b168:true,b169:true,b170:true,b171:true,b172:true,b173:true,b174:true,b175:true,b176:true,b177:true,b178:true,b179:true,b180:true,b181:true,b182:true,b183:true,b184:true,b185:true,b186:true,b187:true,b188:true,b189:true,b190:true,b191:true,b192:true,b193:true,b194:true,b195:true,b196:true,b197:true,b198:true,b199:true,b200:true,b201:true,b202:true,b203:true,b204:true,b205:true,b206:true,b119:true,b121:true};
+const UIF={look:true,calm:true,type:true,card:true,titles:true,welcome:true,map:true,haptics:true,chime:true,where:true,dtilt:true,hall:false,olive:true,list:true,wx2:true,polar:false,band:true,camhide:true,blade:true,art2:true,guin:true,gait2:true,ui113:true,st113:true,wx113:true,life113:true,xm113:true,ritz:true,cam113:true,fix113:true,sd114:true,b115:true,lm118:true,b122:true,b123:true,b124:true,b125:true,b126:true,b127:true,b128:true,b131:true,b133:true,b134:true,b135:true,b136:true,b137:true,b138:true,b139:true,b140:true,b141:true,b142:true,b143:true,b144:true,b145:true,b146:true,b147:true,b148:true,b149:true,b150:true,b151:true,b152:true,b153:true,b154:true,b155:true,b156:true,b157:true,b158:true,b160:true,b161:true,b162:true,b163:true,b164:true,b165:true,b166:true,b167:true,b168:true,b169:true,b170:true,b171:true,b172:true,b173:true,b174:true,b175:true,b176:true,b177:true,b178:true,b179:true,b180:true,b181:true,b182:true,b183:true,b184:true,b185:true,b186:true,b187:true,b188:true,b189:true,b190:true,b191:true,b192:true,b193:true,b194:true,b195:true,b196:true,b197:true,b198:true,b199:true,b200:true,b201:true,b202:true,b203:true,b204:true,b205:true,b206:true,b207:true,b208:true,b119:true,b121:true};
 try{const q=new URLSearchParams(location.search).get('uioff');(q||'').split(',').forEach(k=>{if(k in UIF)UIF[k]=false})}catch(e){}
-['calm','type','card','where','olive'].forEach(k=>{if(UIF[k])document.body.classList.add('uf-'+k)});
+['calm','type','card','where','olive','b202','b208'].forEach(k=>{if(UIF[k])document.body.classList.add('uf-'+k)});
 // fewer controls on screen: the walking pad, lens and camera switch and the bottom bar fade away when you're not using them
 let idleT=0;function wake(){document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>{if(!tour.on)document.body.classList.add('idle')},4500)}
 if(UIF.calm){['pointermove','pointerdown','keydown','touchstart','wheel'].forEach(ev=>window.addEventListener(ev,wake,{passive:true}));wake()}
@@ -10832,7 +10889,7 @@ function spawnVehicle(seg,dir,aAt){if(UIF.b164&&typeof INTRO!=='undefined'&&INTR
   scene.add(v.m);vehicles.push(v);if(audio.on&&!v.bike&&vehicles.filter(o=>o.snd).length<12)audio.attachVehicle(v)}
 const vehHW=v=>v.bus?1.28:v.bike?0.35:v.moped?0.42:v.pedicab?0.65:v.sweeper?1.05:v.grit?1.2:0.95;
 function vehFree(m){scene.remove(m);if(!UIF.b127)return;try{const SH=new Set([wheelGeo,hubGeo,ARCH_G]);for(const k in carGeo){SH.add(carGeo[k].b);SH.add(carGeo[k].gl)}m.traverse(x=>{if(x.isSprite||x.isPoints&&x.userData.shared)return;const g=x.geometry;if(g&&!SH.has(g)&&!(g.userData&&g.userData.shared))g.dispose()})}catch(e){}}
-function vehGap(v,px,pz,fx,fz){let g=Infinity;for(const o of vehicles){if(o===v)continue;const same=slowV(o)===slowV(v);if(!same&&!UIF.b125)continue;const op=o.m.position,dx=op.x-px,dz=op.z-pz;const ah=dx*fx+dz*fz;if(ah<=0||ah>40)continue;if(Math.abs(dx*fz-dz*fx)>(same?2.1:vehHW(v)+vehHW(o)+0.15))continue;const gp=ah-(v.len+o.len)/2;if(gp<g)g=gp}return g}
+const OBST208=[];function vehGap(v,px,pz,fx,fz){let g=Infinity;if(UIF.b208)for(const o of OBST208){if(o.m===v.m||!o.m.parent)continue;const op=o.m.position,dx=op.x-px,dz=op.z-pz;const ah=dx*fx+dz*fz;if(ah<=0||ah>40)continue;if(Math.abs(dx*fz-dz*fx)>vehHW(v)+o.hw+0.15)continue;const gp=ah-(v.len+o.len)/2;if(gp<g)g=gp}for(const o of vehicles){if(o===v)continue;const same=slowV(o)===slowV(v);if(!same&&!UIF.b125)continue;const op=o.m.position,dx=op.x-px,dz=op.z-pz;const ah=dx*fx+dz*fz;if(ah<=0||ah>40)continue;if(Math.abs(dx*fz-dz*fx)>(same?2.1:vehHW(v)+vehHW(o)+0.15))continue;const gp=ah-(v.len+o.len)/2;if(gp<g)g=gp}return g}
 function vsegsAll(){const have=new Set(VSEGS.map(g=>g.S));let n=0;for(const k in STREETS){const S=STREETS[k];if(!S||have.has(S)||S.ped||S.min==null||S.max==null)continue;
     if(['ox','rg','cp','mlb','qw','bks','phl'].includes(k))continue;const len=S.max-S.min;if(len<60)continue;const h=HW(S);if(h<4.4)continue;
     const g={S,a0:S.min+10,a1:S.max-10,hold:true,cap:Math.max(3,Math.min(9,Math.round(len/70))),nobus:true,slow:h<6.5?1.3:1,auto:true};if(h<5.2){g.oneway=1;g.slow=2.2;g.cap=Math.min(g.cap,3)}g.t=[Math.random()*3,Math.random()*3];VSEGS.push(g);n++}return n}
@@ -11919,7 +11976,7 @@ function endFlanks(ends,near){const G=16,bg=new Map(),cell=(x,z)=>Math.floor(x/G
 function buildOSBuildings(G){G=G||OSG;const roof=new THREE.Color('#3f3f46');const RE=roadEnds();
   G.blds.forEach((b,i)=>{if(RE.blocks(b))return;if(UIF.st113&&b.k!=='outernet'&&b.k!=='csg'){try{if(onCarriageway(b,G))return}catch(e){}}if(b.k==='outernet'){b.p.forEach(r=>osWalls(r,b.h,OUTERNET_MAT(),glazeMat('dark',41,false)));osPoly(VCMAT,b.p,b.h,8,new THREE.Color('#1a1a1e'));return}
     if(b.k==='csg'){b.p.forEach((r,j)=>csgWalls(r,b.h,i*7+j));osPoly(VCMAT,b.p,b.h,8,roof);return}
-    if(UIF.lm118&&b.s){try{lmStyled(b,i,roof);return}catch(e){}}const st=['classic','brick','portland'][i%3];const mat=facadeMat(i%3,30+i,st);b.p.forEach(r=>osWalls(r,b.h,mat,null));osPoly(VCMAT,b.p,b.h,8,roof)});
+    if(UIF.lm118&&b.s){try{lmStyled(b,i,roof);return}catch(e){}}if(UIF.b208){try{if(CMP208(b)){b.h=13.5;b.sty='brick'}}catch(e){}}const st=b.sty||['classic','brick','portland'][i%3];const mat=facadeMat(b.sty?1:i%3,30+i,st);b.p.forEach(r=>osWalls(r,b.h,mat,null));osPoly(VCMAT,b.p,b.h,8,roof)});
   // Outernet's big screen, on the face that looks across the plaza at Centre Point
   {let best=null;G.blds.filter(b=>b.k==='outernet').forEach(b=>b.p.forEach(r=>{const A=ringArea(r);for(let i=0;i<r.length;i++){const p=r[i],q=r[(i+1)%r.length],dx=q[0]-p[0],dz=q[1]-p[1],L=Math.hypot(dx,dz);if(L<8)continue;
       const n=A>0?V3(dz/L,0,-dx/L):V3(-dz/L,0,dx/L);const sc=-n.x*1+n.z*0.25;const dd=Math.hypot((p[0]+q[0])/2-40,(p[1]+q[1])/2+1935);if(sc>0.7&&(!best||dd<best.dd))best={p,q,n,L,dd}}}));
