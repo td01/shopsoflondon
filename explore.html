@@ -5232,7 +5232,8 @@ function affFor(u){try{if(!AFF.on||!UIF.b210)return null;const U=new URL(u,locat
   if(!AFF.shops){AFF.shops=new Set();for(const b of STORE_LIST){try{if(b.url)AFF.shops.add(new URL(b.url).hostname.toLowerCase().replace(/^www\./,''))}catch(e){}}}
   if(!AFF.shops.has(h.replace(/^www\./,'')))return null;
   return 'https://redirect.viglink.com/?key='+AFF.sovrn+'&u='+encodeURIComponent(U.href)}catch(e){return null}}
-document.addEventListener('click',e=>{const a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;const raw=a.dataset.raw||a.getAttribute('href');const to=affFor(raw);if(!to)return;a.dataset.raw=raw;a.setAttribute('href',to);a.rel='noopener sponsored';AFF.clicks++;setTimeout(()=>{try{a.setAttribute('href',raw)}catch(_){}},1500)},true);
+const affSwap=(e,cnt)=>{const a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;const raw=a.dataset.raw||a.getAttribute('href');const to=affFor(raw);if(!to)return;a.dataset.raw=raw;if(a.getAttribute('href')!==to)a.setAttribute('href',to);a.rel='noopener sponsored';if(cnt)AFF.clicks++};
+['pointerdown','touchstart','mousedown','contextmenu','focusin'].forEach(ev=>document.addEventListener(ev,e=>affSwap(e,false),{capture:true,passive:true}));['click','auxclick'].forEach(ev=>document.addEventListener(ev,e=>affSwap(e,true),true));
 // anchor each walkable side street on the middle of its opening
 for(const g of BLOCKS)if(g.type==='gap'&&g.link){const S=STREETS[g.link];S.O=P(STREETS[g.st],(g.a0+g.a1)/2,0);S.from={st:g.st,a:(g.a0+g.a1)/2,sg:g.sg}}
 const canVisit=b=>!!b.url&&!b.soon;
