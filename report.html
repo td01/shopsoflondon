@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Report a problem · Shops of London</title>
+<meta name="description" content="Tell us about something wrong in Shops of London.">
+<style>
+:root{--bg:#0e1018;--fg:#efece4;--mut:#a3a19b;--line:#262a36;--sodium:#eace28}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:40px max(20px,env(safe-area-inset-left)) 64px max(20px,env(safe-area-inset-right))}
+a{color:var(--sodium)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:36px}
+.top img{height:38px;width:auto;display:block}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h2{font-size:19px;margin:36px 0 8px}
+p,li{color:#d9d6ce}
+.muted{color:var(--mut);font-size:14px}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;color:var(--mut);font-size:13px}
+
+form{display:grid;gap:16px;margin-top:22px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.opt{font-weight:400;color:var(--mut);font-size:13px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--fg);background:#171a25;border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sodium);outline-offset:1px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.chk input{width:auto;margin-top:5px}
+button{font:inherit;font-weight:800;font-size:16px;padding:13px 22px;border-radius:999px;border:0;background:var(--sodium);color:#16130a;cursor:pointer;justify-self:start}
+.hp{position:absolute;left:-9999px}
+.ctx{background:#171a25;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:#d9d6ce}
+.ctx:empty{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/" aria-label="Shops of London home"><img src="logo.png" alt="Shops of London" width="600" height="189"></a><a href="/explore.html">Back to the 3D</a></div>
+  <h1>Report a problem</h1>
+  <p>Spotted a shop in the wrong place, a closed shop, a broken link or something that looks wrong? Tell us and we’ll fix it.</p>
+  <div class="ctx" id="ctx"></div>
+  <form name="report" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="report">
+    <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+    <input type="hidden" name="shop"><input type="hidden" name="street"><input type="hidden" name="id">
+    <label>What’s wrong?
+      <select name="kind" required>
+        <option value="">Choose one</option>
+        <option>Shop is in the wrong place</option>
+        <option>Shop has closed or moved</option>
+        <option>A shop is missing</option>
+        <option>Wrong name, details or website</option>
+        <option>A link doesn’t work</option>
+        <option>Something looks broken (graphics, people, buildings)</option>
+        <option>The page is slow or crashes</option>
+        <option>Something else</option>
+      </select></label>
+    <label>Tell us more <textarea name="details" required placeholder="What did you see, and where?"></textarea></label>
+    <label>Your email <span class="opt">Optional, only if you’d like a reply</span><input type="email" name="email" autocomplete="email"></label>
+    <button type="submit">Send report</button>
+  </form>
+  <p class="muted">We only use what you send here to fix the problem and, if you give an email address, to reply.</p>
+<script>
+(function(){try{var q=new URLSearchParams(location.search),f=document.forms[0];['shop','street','id'].forEach(function(k){var v=(q.get(k)||'').slice(0,120);if(v&&f.elements[k])f.elements[k].value=v});
+var s=q.get('shop'),st=q.get('street'),c=document.getElementById('ctx');if(c&&(s||st))c.textContent='About: '+(s||'')+(s&&st?' on ':'')+(st||'');}catch(e){}})();
+</script>
+  <footer>© 2026 Shops of London · <a href="/privacy.html">About and privacy</a> · admin@shopsoflondon.com</footer>
+</div>
+</body>
+</html>
