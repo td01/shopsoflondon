@@ -5527,7 +5527,7 @@ const CRASH217=(function(){const R={lvl:0,tablet:false};try{const UA=navigator.u
     LS.removeItem('sol_hb3');LS.removeItem('sol_hb2');LS.removeItem('sol_crash');LS.removeItem('sol_no3d');LS.setItem('sol_crash3',JSON.stringify(c));R.lvl=c.lvl||0;R.c=c;
     if(R.lvl>=2&&window.__STATIC){try{LS.setItem('sol_no3d3',String(now))}catch(e){}R.stop=true;location.replace('/?no3d=1')}}catch(e){}return R})();window.__CRASH217=CRASH217;
 if(CRASH217.stop)return;
-const PEOPLE217={off:false,forced:false};try{if(CRASH217.lvl>=1){PEOPLE217.off=true;PEOPLE217.forced=true}else if(localStorage.getItem('sol_people')==='0')PEOPLE217.off=true}catch(e){}
+const PEOPLE217={off:false,forced:false};try{const ph_=/iPhone|iPod|Android/.test(navigator.userAgent)||Math.min(screen.width,screen.height)<560||CRASH217.tablet;if(CRASH217.lvl>=2||(CRASH217.lvl>=1&&ph_)){PEOPLE217.off=true;PEOPLE217.forced=true}else{if(!localStorage.getItem('sol_people_r240')){localStorage.setItem('sol_people_r240','1');localStorage.removeItem('sol_people')}if(!localStorage.getItem('sol_hud_r240')){localStorage.setItem('sol_hud_r240','1');localStorage.removeItem('oxst-ui');localStorage.setItem('oxst-camhide','1')}localStorage.removeItem('sol_people')}}catch(e){}
 /* ================= RENDERER ================= */
 const canvas=$('gl');let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}
@@ -9130,7 +9130,7 @@ function suitTex(seed,stride){const R=rng(seed);return ctex(64,160,g=>{figure(g,
   const col=['#c8102e','#1d3c8f','#2b2b2e','#8a96a6','#e7b52a','#2f6b4f'][Math.floor(R()*6)];g.strokeStyle='#15161b';g.lineWidth=2.2;g.beginPath();g.moveTo(45,86);g.lineTo(53,110);g.stroke();
   g.fillStyle=col;g.fillRect(45,110,17,36);g.fillStyle='rgba(255,255,255,.18)';g.fillRect(45,110,17,3);g.fillStyle='rgba(0,0,0,.28)';g.fillRect(45,127,17,2);g.fillStyle='#0d0e12';g.beginPath();g.arc(48,150,3,0,7);g.arc(59,150,3,0,7);g.fill()})}
 const SUIT=[0,1,2,3,4].map(i=>({base:FR(k=>suitTex(i*41+7,k)),umb:SOLO[i].umb,umbC:SOLO[i].umbC}));
-let shadows;const peds=[];const NPED=LITE?90:window.__B218===false?Math.round(((typeof LOWMEM!=='undefined'&&LOWMEM)?300:380)*0.75):(LOWMEM?180:window.__DIRECTOR?720:MIDMEM?210:240);
+let shadows;const peds=[];const NPED=LITE?90:window.__B218===false?Math.round(((typeof LOWMEM!=='undefined'&&LOWMEM)?300:380)*0.75):(LOWMEM?200:window.__DIRECTOR?720:MIDMEM?320:520);
 // each figure has its own material so it can pick up the light around it: lamps and shop windows warm it, distance softens it into the haze
 function mirDepth(sh){sh.vertexShader=sh.vertexShader.replace('#include <logdepthbuf_vertex>',`{float wy=modelMatrix[3].y+dot(mat3(viewMatrix)[1],vec3(rotatedPosition,0.0));float e=cameraPosition.y;
   float k=clamp((e-0.17)/max(0.02,e-wy),0.0,1.0);vec4 c2=projectionMatrix*vec4(mvPosition.xyz*k,1.0);gl_Position.z=c2.z/c2.w*gl_Position.w;}
@@ -9184,8 +9184,8 @@ const RIDERS=[];function riderMats(i){if(!RIDERS[i]){const r=[0,1,2].map(k=>glas
 function setPedMap(p,mp){if(p.rim&&p.rim.material.map!==mp){p.rim.material.map=mp}if(p.mat.map!==mp){const first=!p.mat.map;p.mat.map=mp;if(first)p.mat.needsUpdate=true}}
 function skin(p){const m=p.mats;p.fr=p.umb?m.umb:(p.talk&&m.talk?m.talk:m.base);if(p.mat)setPedMap(p,p.fr[0].map);else p.sp.material=p.fr[0]}
 /* B202 crowd density and spread */
-function target218(S){const n_=target218b(S);return window.__DIR&&__DIR.on&&__DIR.ppl!==1?Math.round(n_*__DIR.ppl):n_}
-function target218b(S){if(!S)return 0;const _z219=UIF.b219&&S.key==='ox'&&S.key===st.street&&inZone('ox',st.s);const _L226=!!(UIF.b226&&S.key===st.street&&lmW226(S,st.s)>0.2);if(S._tg218!=null&&S._tgN===NPED&&S._tgC===(S.key===st.street)&&S._tgZ===_z219&&S._tgL===_L226)return S._tg218;S._tgZ=_z219;S._tgL=_L226;const H=HW(S),k=S.key,cur=k===st.street;let dens=S.ped?(H<5?16:H<8?22:28):(H>=9?26:H>=6.5?20:13);if(k==='ox'||k==='rg')dens=34;if(_z219)dens=62;if(UIF.b226){if(k==='pz'||k==='cgm'||k==='pw'||k==='king')dens*=1.5;if(_L226)dens=Math.round(dens*1.45)}if(UIF.b240){if(!LOWMEM)dens=Math.round(dens*({cb:1.4,jam:1.35,nl:1.25}[k]||1));S._dn240=dens}
+function target218(S){const n_=target218b(S);if(window.__DIR&&__DIR.on)return __DIR.ppl!==1?Math.round(n_*__DIR.ppl):n_;const k_=UIF.b240?BUSY240.k():1;return k_!==1?Math.min(Math.round(n_*k_),Math.round(NPED*0.95)):n_}
+function target218b(S){if(!S)return 0;const _z219=UIF.b219&&S.key==='ox'&&S.key===st.street&&inZone('ox',st.s);const _L226=!!(UIF.b226&&S.key===st.street&&lmW226(S,st.s)>0.2);if(S._tg218!=null&&S._tgN===NPED&&S._tgC===(S.key===st.street)&&S._tgZ===_z219&&S._tgL===_L226)return S._tg218;S._tgZ=_z219;S._tgL=_L226;const H=HW(S),k=S.key,cur=k===st.street;let dens=S.ped?(H<5?16:H<8?22:28):(H>=9?26:H>=6.5?20:13);if(k==='ox'||k==='rg')dens=34;if(_z219)dens=62;if(UIF.b240&&!LOWMEM&&k==='ox'){dens=_z219?86:54}if(UIF.b226){if(k==='pz'||k==='cgm'||k==='pw'||k==='king')dens*=1.5;if(_L226)dens=Math.round(dens*1.45)}if(UIF.b240){if(!LOWMEM)dens=Math.round(dens*({cb:1.4,jam:1.35,nl:1.25}[k]||1));S._dn240=dens}
   const len=S.pl?(S.pl[1]-S.pl[0]):((S.max||0)-(S.min||0)+40);const span=Math.max(50,Math.min(len,cur?300:160));const t=Math.min(Math.round(NPED*(cur?(S._tgZ?0.92:0.8):0.3)),Math.round(dens*span/100));S._tg218=t;S._tgN=NPED;S._tgC=cur;return t}
 function activeOn218(S,self){let n=0;for(const q of peds){if(q!==self&&!q.idle&&q.S===S)n++}return n}
 let BIN218=null,BIN218t=0,BIN218k='';
@@ -10375,7 +10375,7 @@ function rtBest(){const ids=ROUTE.ids.slice(ROUTE.active?ROUTE.idx:0);const keep
 function rtSuggest(){const q=$('rtQ').value.trim().toLowerCase();const box=$('rtSug');if(!q){box.innerHTML='';return}
   const L=STORE_LIST.filter(b=>!ROUTE.ids.includes(b.id)&&(b.name+' '+b.kind+' '+(b.depts||[]).join(' ')).toLowerCase().includes(q)).slice(0,6);
   box.innerHTML=L.map(b=>`<button data-add="${esc(b.id)}">${esc(b.name)}<small>${esc(b.kind)} · ${esc(STREETS[b.st].name)}</small></button>`).join('')||'<small style="color:var(--muted);padding:4px 2px">No shops match.</small>'}
-function rtOpen(){rtRender();$('rtPanel').hidden=false;if(rail.classList.contains('open')&&innerWidth<700)rail.classList.remove('open')}
+function rtOpen(){if(UIF.b240&&!window.__DIRECTOR){try{if(rail.classList.contains('open')&&innerWidth<700)rail.classList.remove('open')}catch(e){}try{rbOpen240();return}catch(e){console.warn('rb240',e)}}rtRender();$('rtPanel').hidden=false;if(rail.classList.contains('open')&&innerWidth<700)rail.classList.remove('open')}
 function rtCardBtn(){const b=st.focus,c=$('cRoute');if(!c)return;const on=!!(b&&ROUTE.ids.includes(b.id));c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);c.setAttribute('aria-label',b?(on?'Remove '+b.name+' from':'Add '+b.name+' to')+' my route':'Add to my route')}
 $('rtOpen').addEventListener('click',rtOpen);$('rtClose').addEventListener('click',()=>{$('rtPanel').hidden=true});
 $('rtQ').addEventListener('input',rtSuggest);$('rtSug').addEventListener('click',e=>{const t=e.target.closest('[data-add]');if(!t)return;rtAdd(rtShop(t.dataset.add));$('rtQ').value='';rtSuggest();$('rtQ').focus()});
@@ -10388,7 +10388,7 @@ $('cRoute').addEventListener('click',e=>{e.stopPropagation();const b=st.focus;if
 setInterval(rtCardBtn,600);
 function rtEnd(){ROUTE.active=false;ROUTE.arrived=false;rtSave();$('rtCard').hidden=true;RT.dirty=true;rtMap()}
 function rtNext(){ROUTE.idx++;ROUTE.arrived=false;RT.dirty=true;rtSave();rtRender();if(ROUTE.idx>=ROUTE.ids.length){rtDone();return}rtCard(true)}
-function rtDone(){try{passMark('route')}catch(e){}ROUTE.active=false;rtSave();RT.dirty=true;const c=$('rtCard');c.hidden=false;c.classList.remove('arr');$('rtK').textContent=rtXmas()?'Christmas shopping done':'Route complete';
+function rtDone(){try{if(UIF.b240)flurry240(8000)}catch(e){}try{passMark('route')}catch(e){}ROUTE.active=false;rtSave();RT.dirty=true;const c=$('rtCard');c.hidden=false;c.classList.remove('arr');$('rtK').textContent=rtXmas()?'Christmas shopping done':'Route complete';
   $('rtN').textContent=`${ROUTE.ids.length} shop${ROUTE.ids.length>1?'s':''} visited`;$('rtD').textContent='Nice walk. Save a postcard of where you ended up?';
   $('rtB').innerHTML='<button class="pri" id="rtPc">Take a postcard</button><button id="rtAgain">Plan another</button><button id="rtX">Close</button>';
   $('rtPc').onclick=()=>{c.hidden=true;takePostcard()};$('rtAgain').onclick=()=>{c.hidden=true;rtOpen()};$('rtX').onclick=()=>{c.hidden=true}}
@@ -11406,8 +11406,18 @@ async function dirSmooth(secs,move,live){if(DIR.enc||DIR.rec)return;if(!window.V
   const en=new VideoEncoder({output:ch=>{const d=new Uint8Array(ch.byteLength);ch.copyTo(d);DIR.chunks.push({data:d,ts:ch.timestamp,key:ch.type==='key'})},error:e=>{dirMsg('Rendering stopped: '+String(e.message||e).slice(0,60));dirSmoothEnd(true)}});en.configure(cfg);
   if(move){DIR.start=dirPose();DIR.move={kind:move,t:0,dur:move==='descend'?8:move==='drift'?Math.max(DIR.dur,6):DIR.dur,dir:1,rec:false,smooth:true};DIR.total=Math.round((DIR.move.dur+0.4)*fps)}else DIR.total=live?fps*600:Math.round(Math.max(1,secs)*fps);
   if(!live)dirClean(true);DIR.vdt=1000/fps;DIR.vt=performance.now();DIR.lt0=performance.now();DIR.lf=0;DIR.skip=false;DIR.hold=false;DIR.enc=en;dirUI()}
+/* the yellow Go inside button is part of the page, not the 3D picture, so a recording of the picture alone would miss it. In a live recording each frame is copied to a flat canvas and the button is drawn on top, matching what is on screen (size, place, pulsing rings). */
+function dirOverlay(g2,k,cr){const g=document.getElementById('doorGo');if(!g||!g.classList.contains('show'))return;const cs=getComputedStyle(g),al=parseFloat(cs.opacity);if(!(al>0.02)||cs.visibility==='hidden'||cs.display==='none')return;
+  const r=g.getBoundingClientRect(),cx=(r.left+r.width/2-cr.left)*k,cy=(r.top+r.height/2-cr.top)*k,rad=r.width/2*k,Y='242,210,46';g2.save();g2.globalAlpha=al;
+  for(const ps of ['::before','::after']){try{const c=getComputedStyle(g,ps),m=/matrix\(([^,]+)/.exec(c.transform),sc=m?parseFloat(m[1]):1,op=parseFloat(c.opacity),w=parseFloat(c.width)||150,bw=parseFloat(c.borderTopWidth)||3;if(op>0.01&&c.content!=='none'){g2.beginPath();g2.arc(cx,cy,Math.max(1,(w/2+bw)*sc*k-bw*sc*k/2),0,6.2832);g2.lineWidth=bw*sc*k;g2.strokeStyle='rgba('+Y+','+op+')';g2.stroke()}}catch(e){}}
+  g2.save();g2.shadowColor='rgba(0,0,0,.35)';g2.shadowBlur=34*k;g2.shadowOffsetY=14*k;g2.beginPath();g2.arc(cx,cy,rad,0,6.2832);g2.fillStyle='rgb('+Y+')';g2.fill();g2.restore();
+  const ic=g.querySelector('i');if(ic){const ir=ic.getBoundingClientRect(),ix=(ir.left+ir.width/2-cr.left)*k,iy=(ir.top+ir.height/2-cr.top)*k,h=ir.width/2*k*0.82,bw=(parseFloat(getComputedStyle(ic).borderTopWidth)||4)*k;g2.beginPath();g2.moveTo(ix-h,iy);g2.lineTo(ix,iy-h);g2.lineTo(ix+h,iy);g2.lineWidth=bw;g2.lineCap='butt';g2.lineJoin='miter';g2.strokeStyle='rgb(26,20,6)';g2.stroke()}
+  const lb=g.querySelector('.lab');if(lb&&getComputedStyle(lb).display!=='none'){const lr=lb.getBoundingClientRect(),x=(lr.left-cr.left)*k,y=(lr.top-cr.top)*k,w=lr.width*k,h=lr.height*k,rr=4*k,ls=getComputedStyle(lb);g2.save();g2.shadowColor='rgba(0,0,0,.3)';g2.shadowBlur=20*k;g2.shadowOffsetY=8*k;g2.beginPath();g2.moveTo(x+rr,y);g2.arcTo(x+w,y,x+w,y+h,rr);g2.arcTo(x+w,y+h,x,y+h,rr);g2.arcTo(x,y+h,x,y,rr);g2.arcTo(x,y,x+w,y,rr);g2.closePath();g2.fillStyle='rgb('+Y+')';g2.fill();g2.restore();
+    const fs=(parseFloat(ls.fontSize)||21)*k,sp=(parseFloat(ls.letterSpacing)||0)*k;g2.font='800 '+fs+'px "Big Shoulders Display","Arial Narrow",Impact,sans-serif';g2.fillStyle='rgb(26,20,6)';g2.textBaseline='middle';g2.textAlign='center';const tx=(lb.textContent||'').toUpperCase();try{g2.letterSpacing=sp+'px'}catch(e){}g2.fillText(tx,x+w/2+sp/2,y+h/2+fs*0.04);try{g2.letterSpacing='0px'}catch(e){}}
+  g2.restore()}
+function dirComp(){try{let oc=DIR.oc;if(!oc||oc.width!==DIR.cw||oc.height!==DIR.ch){oc=DIR.oc=document.createElement('canvas');oc.width=DIR.cw;oc.height=DIR.ch;DIR.og=oc.getContext('2d',{alpha:false})}const g2=DIR.og;g2.drawImage(canvas,0,0);const cr=canvas.getBoundingClientRect();dirOverlay(g2,canvas.width/Math.max(1,cr.width),cr);return oc}catch(e){return null}}
 function dirCap(){const en=DIR.enc;if(!en||en.state!=='configured')return;if(DIR.skip)return;DIR.hold=en.encodeQueueSize>3;if(DIR.hold)return;
-  try{const vf=new VideoFrame(canvas,{timestamp:Math.round(DIR.fn*1e6/DIR.cfps),duration:Math.round(1e6/DIR.cfps),visibleRect:{x:0,y:0,width:DIR.cw,height:DIR.ch}});en.encode(vf,{keyFrame:DIR.fn%(DIR.cfps*2)===0});vf.close();DIR.fn++}catch(e){dirMsg('Rendering stopped');dirSmoothEnd(true);return}
+  try{const oc_=DIR.live?dirComp():null;const vf=oc_?new VideoFrame(oc_,{timestamp:Math.round(DIR.fn*1e6/DIR.cfps),duration:Math.round(1e6/DIR.cfps)}):new VideoFrame(canvas,{timestamp:Math.round(DIR.fn*1e6/DIR.cfps),duration:Math.round(1e6/DIR.cfps),visibleRect:{x:0,y:0,width:DIR.cw,height:DIR.ch}});en.encode(vf,{keyFrame:DIR.fn%(DIR.cfps*2)===0});vf.close();DIR.fn++}catch(e){dirMsg('Rendering stopped');dirSmoothEnd(true);return}
   if(DIR.fn>=DIR.total)dirSmoothEnd(false)}
 function dirSmoothEnd(early){const en=DIR.enc;if(!en)return;DIR.enc=null;DIR.vt=null;DIR.hold=false;DIR.skip=false;DIR.live=false;if(DIR.move&&DIR.move.smooth)DIR.move=null;
   (async()=>{try{if(en.state==='configured'){await en.flush();en.close()}}catch(e){}try{const ch=(DIR.chunks||[]).slice().sort((a,b)=>a.ts-b.ts);DIR.chunks=null;if(ch.length>1){const b=dirWebm(ch,DIR.cw,DIR.ch,DIR.cfps,DIR.cid);window.__DIRLAST=b;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='shops-of-london-'+DIR.cw+'x'+DIR.ch+'-'+DIR.cfps+'fps-'+Date.now()+'.webm';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000);dirMsg('Clip saved: '+(ch.length/DIR.cfps).toFixed(1)+' s at '+DIR.cfps+' fps, '+DIR.cw+'×'+DIR.ch)}}catch(e){dirMsg('Could not save the clip')}dirClean(false);dirUI()})()}
@@ -11536,6 +11546,221 @@ function audit240(){if(!UIF.b240||typeof DISTRICT==='undefined'||!DISTRICT.ready
 setTimeout(()=>{try{if(!UIF.b240)return;setInterval(()=>{try{audit240()}catch(e){}},2500);
   try{renderer.domElement.addEventListener('webglcontextlost',()=>{AUD240.lost++});renderer.domElement.addEventListener('webglcontextrestored',()=>{AUD240.rest++})}catch(e){}
   let on=/[?&#]diag\b/.test(location.search+location.hash),tm=on?1:0;addEventListener('keydown',e=>{try{const t=e.target,tg=t&&t.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||(t&&t.isContentEditable)||e.metaKey||e.ctrlKey||e.altKey)return;if((e.key||'').toLowerCase()!=='i')return;on=!on;const el=document.getElementById('diag240');if(on){diag240();if(!tm)tm=setInterval(()=>{if(on)diag240()},1500)}else if(el)el.remove()}catch(x){}})}catch(e){}},3500);
+
+/* B240 Christmas edition landing. In the Christmas season the first thing a visitor sees is Oxford Street at night, softly blurred, with an invitation to build a Christmas shopping route. Skipping is the quieter second choice. The usual "where do you want to start" screen is still behind the Home button. */
+function xmasHero240(){try{if(!rtXmas()||document.getElementById('pick138')||st.inside)return false}catch(e){return false}
+  if(!document.getElementById('xh240css')){const c=document.createElement('style');c.id='xh240css';c.textContent=`
+.pk.xh240{background:radial-gradient(ellipse at 50% 45%,rgba(8,10,22,.42),rgba(6,8,18,.30) 55%,rgba(5,7,14,.55));-webkit-backdrop-filter:blur(9px) saturate(1.25) brightness(1.12);backdrop-filter:blur(9px) saturate(1.25) brightness(1.12);z-index:47}
+.xh240 .pkin{width:min(980px,100%);gap:20px}
+.xh240 .pkk{color:#F2D22E}
+.xh240 h2{font:800 clamp(46px,9.4vw,108px)/0.92 var(--display);letter-spacing:.012em;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.xh240 p{margin:0;max-width:34em;font:500 clamp(15px,1.7vw,18px)/1.5 Figtree,system-ui,sans-serif;color:rgba(255,255,255,.88);text-wrap:balance}
+.xh240 .xhgo{margin-top:6px;display:inline-flex;align-items:center;gap:10px;background:#F2D22E;color:#1a1406;border:0;border-radius:999px;padding:16px 30px;font:800 clamp(16px,1.8vw,19px) Figtree,system-ui,sans-serif;cursor:pointer;box-shadow:0 14px 40px rgba(0,0,0,.4);transition:transform .15s ease}
+.xh240 .xhgo:hover{transform:translateY(-1px) scale(1.02)}.xh240 .xhgo:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.xh240 .xhgo svg{width:20px;height:20px;fill:#1a1406}
+.xh240 .xhskip{background:none;border:0;cursor:pointer;font:600 14px Figtree,system-ui,sans-serif;color:rgba(255,255,255,.78);padding:10px 14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.35)}
+.xh240 .xhskip:hover{color:#fff}
+@media (max-width:600px){.xh240 .xhgo{width:100%;justify-content:center}}`;document.head.appendChild(c)}
+  try{ENV.mode='night';ENV.wsel='clear';applyEnv()}catch(e){}
+  const n=(ROUTE.ids||[]).length,el=document.createElement('div');el.id='pick138';el.className='pk xh240';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Build your Christmas shopping route');
+  el.innerHTML=`<div class="pkin"><svg class="xhstar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.5 5.6 6.1.6-4.6 4.1 1.3 6-5.3-3.1-5.3 3.1 1.3-6L3.4 9.4l6.1-.6z"/></svg><div class="pkk">Shops of London · Christmas</div><h2>Build your <em>Christmas</em> shopping route across London</h2><p>Choose up to 10 shops, wrap up warm, and follow the glowing trail from door to door.</p><button class="xhgo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.5 5.6 6.1.6-4.6 4.1 1.3 6-5.3-3.1-5.3 3.1 1.3-6L3.4 9.4l6.1-.6z"/></svg><span>${n?'Continue my route':'Build my route'}</span></button><button class="xhskip" type="button">Skip and explore Oxford Street</button></div>`;
+  $('app').appendChild(el);try{fest240(el,{snow:46,lights:true,bokeh:12})}catch(e){}
+  const leave=route=>{try{introGo(null)}catch(e){try{introClose()}catch(x){}}if(route)setTimeout(()=>{try{rtOpen();const q=$('rtQ');if(q&&innerWidth>700)q.focus({preventScroll:true})}catch(e){}},650)};
+  el.querySelector('.xhgo').addEventListener('click',()=>leave(true));el.querySelector('.xhskip').addEventListener('click',()=>leave(false));
+  el.addEventListener('keydown',e=>{if(e.key==='Escape')leave(false)});setTimeout(()=>{try{el.querySelector('.xhgo').focus({preventScroll:true})}catch(e){}},400);return true}
+
+/* B240 route builder. "Build my route" (and every other way into the route planner) now opens one full screen: search and filters over every shop on the left, the route on the right. It replaces the small planner panel and uses the same route data, so Start, Best order and the trail work exactly as before. */
+const RB240={q:'',g:'all',area:'',saved:false,vis:false,show:80,ix:null,tab:'find'};
+const RBG240=[['dept','Department stores',/department|shopping centre|catalogue|discount store/],['kids','Kids & toys',/kid|toy|child|baby/],['cult','Places & culture',/theatre|cinema|museum|gallery|music venue|jazz|club|bowling|arcade|leisure|church|cathedral|hotel|railway station|historic|town hall|auction/],
+  ['serv','Services',/salon|barber|hairdress|nails|massage|clinic|tattoo|optician|eye test|pharmacy|bank|building society|post office|currency|repair|gym|health & services|health & wellbeing|workspace/],
+  ['gift','Books, cards & gifts',/book|card|gift|stationer|notebook|\bpens?\b|comic|record|music shop|guitar|art suppl|candle|collectib/],['jewl','Jewellery & watches',/jewel|watch|cufflink/],
+  ['beau','Beauty & fragrance',/beauty|fragran|perfum|skin|make-up|cosmetic|bath|body|chemist/],['shoe','Shoes',/shoe|trainer|footwear|boot/],
+  ['food','Food & drink',/restaurant|\bpub\b|caf[ée]|coffee|bakery|\bbar\b|food|supermarket|convenience|chocolat|gelato|ice cream|pizz|burger|\btea\b|wine|whisky|deli|sushi|ramen|sandwich|dessert|cookie|doughnut|juice|bubble|chicken|kebab|steak|brasserie|bistro|grocer|cheese|market|p[âa]tiss|pasta|pok[eé]|noodle|grill|bbq|salad|fish|seafood|cr[êe]pe|pancake|macaron|liquorice|off-licence|yoghurt|falafel|tapas|udon|burrito|caviar|newsagent/],
+  ['tech','Tech',/tech|phone|mobile|electric|camera/],
+  ['fash','Fashion',/fashion|wear\b|cloth|denim|tailor|shirt|lingerie|cashmere|leather|\bbags?\b|luggage|luxury|sunglass|glasses|hatter|hosiery|coat|outfitter|vintage|lifestyle|accessor|sport|running|outdoor|\bcaps?\b|charity|designer|umbrella/],
+  ['home','Home',/home|furniture|interior|cook|florist|hardware|lighting|fabric|antique/]];
+function rbGroup240(kind){const k=String(kind||'').toLowerCase();for(const [id,,re] of RBG240)if(re.test(k))return id;return 'othr'}
+function rbIndex240(){if(RB240.ix)return RB240.ix;const L=[];for(const b of STORE_LIST){if(!b||!b.id||!b.name)continue;let ar='';try{ar=whereArea(b.st)||''}catch(e){}const sn=(STREETS[b.st]||{}).name||'';L.push({b,g:rbGroup240(b.kind),ar,sn,t:(b.name+' '+(b.kind||'')+' '+(b.depts||[]).join(' ')+' '+sn+' '+ar).toLowerCase(),n:b.name.toLowerCase()})}L.sort((x,y)=>x.n<y.n?-1:x.n>y.n?1:0);return RB240.ix=L}
+function rbCss240(){if(document.getElementById('rb240css'))return;const c=document.createElement('style');c.id='rb240css';c.textContent=`
+#rb240{position:fixed;inset:0;z-index:70;display:flex;justify-content:center;background:rgba(6,8,18,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#f4eee0;font:500 15px Figtree,system-ui,sans-serif;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#rb240 *{box-sizing:border-box}#rb240 button{font:inherit;color:inherit;cursor:pointer}
+#rb240 .rbin{width:min(1180px,100%);min-width:0;height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px}
+#rb240 .rbtop{display:flex;align-items:center;gap:14px}#rb240 .rbtop h2{margin:0;flex:1;font:800 clamp(24px,3.4vw,40px)/1 var(--display,"Big Shoulders Display"),"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#fff}
+#rb240 .rbx{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);font-size:22px;line-height:1}
+#rb240 .rbcols{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px}
+#rb240 .rbcard{min-height:0;min-width:0;display:flex;flex-direction:column;background:rgba(13,16,32,.86);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px;gap:12px}
+#rb240 .rbq{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:#fff;font:500 16px Figtree,system-ui,sans-serif;outline:none}#rb240 .rbq:focus{border-color:#F2D22E}
+#rb240 .rbchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}#rb240 .rbchips button{flex:none;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);font-weight:600;font-size:13.5px;white-space:nowrap}
+#rb240 .rbchips button[aria-pressed="true"]{background:#F2D22E;border-color:#F2D22E;color:#1a1406}
+#rb240 .rbrow2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0}#rb240 .rbrow2 .rbchips{min-width:0}#rb240 select{padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:#141830;color:#fff;font:600 13.5px Figtree,system-ui,sans-serif;max-width:100%}
+#rb240 .rbcount{margin-left:auto;font-size:13px;color:rgba(255,255,255,.66)}
+#rb240 .rblist{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin:0;padding:0 4px 0 0;list-style:none}
+#rb240 .rblist li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.045)}#rb240 .rblist li.on{background:rgba(242,210,46,.12)}
+#rb240 .rbn{flex:1;min-width:0}#rb240 .rbn b{display:block;font-weight:700;font-size:15.5px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rb240 .rbn small{display:block;font-size:12.5px;color:rgba(255,255,255,.66);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rb240 .rbadd{flex:none;min-width:86px;padding:9px 12px;border-radius:999px;border:1px solid #F2D22E;background:transparent;color:#F2D22E;font-weight:700;font-size:13.5px}#rb240 li.on .rbadd{background:#F2D22E;color:#1a1406}
+#rb240 .rbmore{align-self:center;margin:8px 0;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);font-weight:600}
+#rb240 .rbempty{padding:18px 6px;color:rgba(255,255,255,.7)}
+#rb240 h3{margin:0;font:800 20px/1 var(--display,"Big Shoulders Display"),"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+#rb240 .rbroute{flex:1;min-height:0;overflow-y:auto;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+#rb240 .rbroute li{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.05)}#rb240 .rbroute i{flex:none;width:26px;height:26px;border-radius:50%;background:#F2D22E;color:#1a1406;display:grid;place-items:center;font:800 13px Figtree,sans-serif;font-style:normal}
+#rb240 .rbroute button{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:transparent}
+#rb240 .rbsum{font-size:13.5px;color:rgba(255,255,255,.8);min-height:18px}#rb240 .rbmsg{font-size:13px;color:#F2D22E;min-height:0}
+#rb240 .rbact{display:flex;gap:8px}#rb240 .rbact button{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);font-weight:600;font-size:13.5px}
+#rb240 .rbgo{padding:16px;border-radius:999px;border:0;background:#F2D22E;color:#1a1406!important;font-weight:800!important;font-size:17px!important}#rb240 .rbgo:disabled{opacity:.45;cursor:default}
+#rb240 .rbtabs{display:none}
+@media (max-width:820px){#rb240 .rbcols{grid-template-columns:minmax(0,1fr)}#rb240 .rbtop h2{font-size:24px}#rb240 .rbtabs{display:flex;gap:8px}#rb240 .rbtabs button{flex:1;padding:11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);font-weight:700}#rb240 .rbtabs button[aria-pressed="true"]{background:#fff;color:#141830;border-color:#fff}
+ #rb240[data-tab="find"] .rbR{display:none}#rb240[data-tab="route"] .rbL{display:none}#rb240 .rbin{grid-template-rows:auto auto minmax(0,1fr)}#rb240 .rbcard{padding:12px}}`;document.head.appendChild(c)}
+function rbOpen240(){rbCss240();let el=document.getElementById('rb240');if(el)return;const x=rtXmas(),E=esc,ix=rbIndex240();const ar={};for(const r of ix)if(r.ar)ar[r.ar]=(ar[r.ar]||0)+1;const areas=Object.keys(ar).sort();
+  el=document.createElement('div');el.id='rb240';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',x?'Build your Christmas route':'Build your route');el.dataset.tab=RB240.tab='find';
+  el.innerHTML=`<div class="rbin"><div class="rbtop"><h2>${x?'Build your Christmas route':'Build your route'}</h2><button class="rbx" type="button" aria-label="Close">×</button></div>
+   <div class="rbtabs"><button type="button" data-tab="find" aria-pressed="true">Find shops</button><button type="button" data-tab="route" aria-pressed="false">My route</button></div>
+   <div class="rbcols"><section class="rbcard rbL"><input class="rbq" type="search" placeholder="Search a shop, a gift idea or a street" autocomplete="off" aria-label="Search shops">
+     <div class="rbchips" role="group" aria-label="Type of shop"><button type="button" data-g="all">All</button>${['kids','gift','beau','jewl','fash','shoe','home','tech','dept','food','cult','serv'].map(k=>RBG240.find(g=>g[0]===k)).map(g=>`<button type="button" data-g="${g[0]}">${E(g[1])}</button>`).join('')}<button type="button" data-g="othr">Other</button></div>
+     <div class="rbrow2"><select aria-label="Area"><option value="">All of London</option>${areas.map(a=>`<option value="${E(a)}">${E(a)}</option>`).join('')}</select><div class="rbchips" style="padding:0"><button type="button" data-t="saved" aria-pressed="false">♥ My list</button><button type="button" data-t="vis" aria-pressed="false">Open to visit</button></div><span class="rbcount" aria-live="polite"></span></div>
+     <ul class="rblist"></ul></section>
+    <section class="rbcard rbR"><h3>Your route</h3><ol class="rbroute"></ol><div class="rbmsg" aria-live="polite"></div><div class="rbsum"></div><div class="rbact"><button type="button" data-a="best">Best order</button><button type="button" data-a="clear">Clear</button></div><button class="rbgo" type="button">Start route</button></section></div></div>`;
+  document.body.appendChild(el);try{fest240(el,{snow:26,lights:true,bokeh:8})}catch(e){}const $q=s=>el.querySelector(s);
+  const close=()=>{el.remove();removeEventListener('keydown',key,true)},key=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};addEventListener('keydown',key,true);
+  const drawR=()=>{const ids=ROUTE.ids;$q('.rbroute').innerHTML=ids.length?ids.map((id,i)=>{const b=rtShop(id);if(!b)return'';return `<li><i>${i+1}</i><span class="rbn"><b>${E(b.name)}</b><small>${E(b.kind||'')} · ${E((STREETS[b.st]||{}).name||'')}</small></span><button type="button" data-up="${i}" aria-label="Move up">↑</button><button type="button" data-dn="${i}" aria-label="Move down">↓</button><button type="button" data-rm="${i}" aria-label="Remove ${E(b.name)}">×</button></li>`}).join(''):'<li class="rbempty" style="background:none">No shops yet. Add some from the list.</li>';
+    let m=0;try{m=rtTotal()}catch(e){}$q('.rbsum').textContent=ids.length?`${ids.length} shop${ids.length>1?'s':''} · ${rtFmt(m)} · about ${Math.max(1,Math.round(m/75))} min walk`:'';$q('.rbgo').disabled=!ids.length;$q('.rbgo').textContent=ROUTE.active?'Restart route':'Start route';const t=$q('.rbtabs [data-tab="route"]');if(t)t.textContent='My route'+(ids.length?' ('+ids.length+')':'')};
+  const drawL=()=>{const q=RB240.q.trim().toLowerCase(),ws=q?q.split(/\s+/):[];let L=ix.filter(r=>(RB240.g==='all'||r.g===RB240.g)&&(!RB240.area||r.ar===RB240.area)&&(!RB240.saved||saved.has(r.b.id))&&(!RB240.vis||canVisit(r.b))&&ws.every(w=>r.t.includes(w)));
+    if(q)L=L.slice().sort((x,y)=>(y.n.startsWith(q)-x.n.startsWith(q))||(y.n.includes(q)-x.n.includes(q)));
+    $q('.rbcount').textContent=L.length.toLocaleString('en-GB')+(L.length===1?' place':' places');const S=L.slice(0,RB240.show);
+    $q('.rblist').innerHTML=(S.map(r=>{const on=ROUTE.ids.includes(r.b.id);return `<li class="${on?'on':''}"><span class="rbn"><b>${E(r.b.name)}</b><small>${E(r.b.kind||'')} · ${E(r.sn)}${r.ar&&r.ar!==r.sn?' · '+E(r.ar):''}</small></span><button class="rbadd" type="button" data-id="${E(r.b.id)}" aria-pressed="${on}">${on?'✓ Added':'+ Add'}</button></li>`}).join('')||'<li class="rbempty" style="background:none">Nothing matches. Try another word or clear a filter.</li>')+(L.length>S.length?`<button class="rbmore" type="button">Show more (${(L.length-S.length).toLocaleString('en-GB')} more)</button>`:'');
+    el.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===RB240.g));el.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',!!RB240[b.dataset.t]))};
+  const both=()=>{drawL();drawR()};
+  $q('.rbq').value=RB240.q;$q('select').value=RB240.area;$q('.rbq').addEventListener('input',e=>{RB240.q=e.target.value;RB240.show=80;drawL();$q('.rblist').scrollTop=0});$q('select').addEventListener('change',e=>{RB240.area=e.target.value;RB240.show=80;drawL()});
+  el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const msg=$q('.rbmsg');msg.textContent='';
+    if(t.classList.contains('rbx')){close();return}
+    if(t.dataset.tab){el.dataset.tab=RB240.tab=t.dataset.tab;el.querySelectorAll('.rbtabs button').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+    if(t.dataset.g){RB240.g=t.dataset.g;RB240.show=80;drawL();return}
+    if(t.dataset.t){RB240[t.dataset.t]=!RB240[t.dataset.t];RB240.show=80;drawL();return}
+    if(t.classList.contains('rbmore')){RB240.show+=120;drawL();return}
+    if(t.dataset.id){const b=rtShop(t.dataset.id);if(!b)return;const i=ROUTE.ids.indexOf(b.id);if(i>=0)rtRemove(i);else if(ROUTE.ids.length>=10){msg.textContent='That is 10 shops, the most a route can hold. Remove one to add another.';if(RB240.tab==='find'&&innerWidth<=820)t.textContent='Route is full'}else rtAdd(b);both();return}
+    if(t.dataset.rm!=null){rtRemove(+t.dataset.rm);both();return}
+    if(t.dataset.up!=null||t.dataset.dn!=null){const i=+(t.dataset.up!=null?t.dataset.up:t.dataset.dn),j=t.dataset.up!=null?i-1:i+1,ids=ROUTE.ids;if(j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];try{rtSave();rtRender();rtMap()}catch(x){}drawR();return}
+    if(t.dataset.a==='best'){try{rtBest()}catch(x){}drawR();return}
+    if(t.dataset.a==='clear'){try{$('rtClear').click()}catch(x){}both();return}
+    if(t.classList.contains('rbgo')){if(!ROUTE.ids.length)return;close();try{$('rtStart').click()}catch(x){}try{flurry240(4200)}catch(x){}return}});
+  both();setTimeout(()=>{try{if(innerWidth>820)$q('.rbq').focus({preventScroll:true})}catch(e){}},200)}
+
+/* B240 route card: it keeps its usual place (top left) but is filled Shops yellow with dark ink, so it is the most visible thing on screen without covering other controls. On a shop's own page, where the card is hidden, a yellow bar offers the next stop. */
+(function(){try{const c=document.createElement('style');c.id='rc240css';c.textContent=`
+#rtCard.rtcard{left:50%!important;top:auto!important;bottom:var(--rc240b,16px)!important;transform:translateX(-50%)!important;width:min(720px,calc(100vw - 24px))!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k b" "n b" "d b";column-gap:14px;row-gap:0!important;align-items:center;background:#F2D22E!important;border:0!important;border-radius:38px!important;box-shadow:0 14px 40px rgba(0,0,0,.5)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#1a1406!important;padding:9px 9px 9px 24px!important;transition:opacity .25s,bottom .25s}
+#rtCard[hidden]{display:none!important}
+#rtCard .rtk{grid-area:k;color:#1a1406!important;font:700 11px Figtree,system-ui,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase;opacity:.75}
+#rtCard .rtn{grid-area:n;color:#1a1406!important;font:800 17px/1.2 Figtree,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rtCard .rtd{grid-area:d;color:rgba(26,20,6,.8)!important;font:600 12.5px Figtree,system-ui,sans-serif!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rtCard .rtb{grid-area:b;margin:0!important;gap:6px!important;flex-wrap:nowrap!important;align-items:center}
+#rtCard .rtb button,#rtCard .rtb a{background:rgba(26,20,6,.12)!important;color:#1a1406!important;border-radius:999px!important;padding:10px 13px!important;font:700 13.5px Figtree,system-ui,sans-serif!important;white-space:nowrap}
+#rtCard .rtb .pri{order:9;background:#141830!important;color:#fff!important;padding:13px 20px!important;font:800 14.5px Figtree,system-ui,sans-serif!important}
+#rtCard.arr{box-shadow:0 0 0 3px #fff,0 14px 40px rgba(0,0,0,.5)!important}
+@media (max-width:700px){#rtCard.rtcard{grid-template-columns:minmax(0,1fr);grid-template-areas:"k" "n" "d" "b";border-radius:22px!important;padding:11px 12px 10px 16px!important}#rtCard .rtb{margin-top:8px!important;flex-wrap:wrap!important}#rtCard .rtb .pri{flex:1 1 auto}}
+body.tp240 #rtCard.rtcard,body:has(.tpl2) #rtCard.rtcard{opacity:0!important;pointer-events:none!important;transition:opacity .2s}
+#rn240{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:min(560px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;background:#F2D22E;color:#1a1406;border-radius:999px;padding:8px 8px 8px 18px;box-shadow:0 14px 40px rgba(0,0,0,.5);font:600 14px Figtree,system-ui,sans-serif}
+#rn240[hidden]{display:none}#rn240 .t{flex:1;min-width:0}#rn240 small{display:block;font:700 11px Figtree,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+#rn240 b{display:block;font-weight:800;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rn240 button{flex:none;border:0;border-radius:999px;background:#141830;color:#fff;font:800 14.5px Figtree,system-ui,sans-serif;padding:12px 18px;cursor:pointer}`;document.head.appendChild(c);
+  const el=document.createElement('div');el.id='rn240';el.hidden=true;el.innerHTML='<span class="t"><small></small><b></b></span><button type="button"></button>';document.body.appendChild(el);
+  const plan=()=>{const b=st.inside;if(!b||!ROUTE.active||!ROUTE.ids.length)return null;const here=ROUTE.ids[ROUTE.idx]===b.id,ni=here?ROUTE.idx+1:ROUTE.idx,nb=ni<ROUTE.ids.length?rtShop(ROUTE.ids[ni]):null;return{here,ni,nb}};
+  el.querySelector('button').addEventListener('click',()=>{const p=plan();if(!p)return;el.hidden=true;try{leave()}catch(e){}if(p.here){try{rtNext()}catch(e){}}if(p.nb)setTimeout(()=>{try{if(typeof cancelAuto==='function')cancelAuto();faceStore(p.nb)}catch(e){}},500)});
+  /* the route pill sits at the bottom centre, and lifts above the bottom bars when those are showing */setInterval(()=>{try{const c=document.getElementById('rtCard');if(!c||c.hidden)return;let top=innerHeight;for(const q of ['.bar','#camsw']){const e=document.querySelector(q);if(!e||!e.offsetParent)continue;const cs=getComputedStyle(e);if(cs.visibility==='hidden'||parseFloat(cs.opacity)<0.05)continue;const r=e.getBoundingClientRect();if(r.height>4&&r.top<innerHeight-4&&r.bottom>innerHeight-160&&r.width>60){const cr=c.getBoundingClientRect();if(r.right>cr.left&&r.left<cr.right)top=Math.min(top,r.top)}}c.style.setProperty('--rc240b',Math.round(innerHeight-top+(top<innerHeight?12:16))+'px')}catch(e){}},300);
+  /* the route card steps aside while the travel screen between streets is up */setInterval(()=>{try{const f=document.getElementById('fade'),t=!!document.querySelector('.tpl2')||!!(f&&f.classList.contains('on'));if(document.body.classList.contains('tp240')!==t)document.body.classList.toggle('tp240',t)}catch(e){}},150);
+  setInterval(()=>{try{const p=typeof UIF!=='undefined'&&UIF.b240?plan():null;if(!p){if(!el.hidden)el.hidden=true;return}const x=rtXmas()?'Christmas route':'My route';const k=(p.nb?p.nb.id:'end')+'|'+p.ni;if(el.dataset.k!==k){el.dataset.k=k;el.querySelector('small').textContent=x+' · stop '+Math.min(ROUTE.ids.length,p.ni+(p.nb?1:0))+' of '+ROUTE.ids.length;el.querySelector('b').textContent=p.nb?'Next: '+p.nb.name:'That was the last stop';el.querySelector('button').textContent=p.nb?'Next stop →':'Finish route'}if(el.hidden)el.hidden=false}catch(e){}},350)}catch(e){}})();
+
+/* B240 festive dressing for the Christmas route (only in the Christmas season): falling snow, a string of twinkling lights, a star, candy-cane edging. Yellow stays the one action colour; red and green appear only as decoration. Snow and twinkle stop for visitors who ask for reduced motion. */
+function festCss240(){if(document.getElementById('fx240css'))return;const c=document.createElement('style');c.id='fx240css';c.textContent=`
+.fx240{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fx240 i.sn{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;animation:fx240fall linear infinite;will-change:transform}
+@keyframes fx240fall{0%{transform:translate3d(0,-10px,0)}100%{transform:translate3d(var(--dx,20px),110vh,0)}}
+.fx240 .wire{position:absolute;left:0;right:0;top:0;height:70px}
+.fx240 .wire svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fx240 .wire b{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#fffaf0;box-shadow:0 0 6px 2px rgba(255,232,180,.95),0 0 18px 6px rgba(255,205,120,.45);animation:fx240tw 3.4s ease-in-out infinite;animation-delay:var(--d)}.fx240 .wire b.s2{width:4px;height:4px;margin:-2px 0 0 -2px;opacity:.75}
+
+@keyframes fx240tw{0%,100%{opacity:1}50%{opacity:.55}}
+.fx240 i.bk{position:absolute;border-radius:50%;background:radial-gradient(circle,var(--c) 0,rgba(0,0,0,0) 68%);filter:blur(5px);opacity:var(--o,.3);animation:fx240bk var(--t,16s) ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes fx240bk{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(var(--mx,30px),var(--my,-24px),0) scale(1.18)}}
+.fx240.fix{position:fixed;z-index:65;transition:opacity 1.2s}.fx240.fix.out{opacity:0}
+@media (prefers-reduced-motion:reduce){.fx240 i.sn{animation:none;top:var(--ry)}.fx240 .wire b{animation:none}.fx240 i.bk{animation:none}}
+.xh240 .pkin,#rb240 .rbin{position:relative;z-index:1}
+.xh240.fest{background:radial-gradient(ellipse at 50% 112%,rgba(176,34,26,.62),rgba(176,34,26,0) 60%),radial-gradient(ellipse at 50% 40%,rgba(70,26,10,.34),rgba(40,14,10,.30) 55%,rgba(20,7,8,.60));-webkit-backdrop-filter:blur(9px) saturate(1.35) brightness(1.14) sepia(.18);backdrop-filter:blur(9px) saturate(1.35) brightness(1.14) sepia(.18)}.xh240.fest h2{color:#fff4dc}.xh240.fest p{color:#ffe9c4}.xh240.fest .xhskip{color:rgba(255,233,196,.85)}
+.xh240.fest .xhstar{width:54px;height:54px;fill:#F2D22E;filter:drop-shadow(0 0 18px rgba(242,210,46,.75));animation:fx240tw 3.2s ease-in-out infinite}
+.xh240.fest .pkk{color:#fff;letter-spacing:.26em}.xh240.fest .pkk::before,.xh240.fest .pkk::after{content:"★";color:#F2D22E;letter-spacing:0}
+.xh240.fest h2 em{font-style:normal;color:#F2D22E}
+.xh240.fest .xhgo{box-shadow:0 14px 40px rgba(0,0,0,.4),0 0 0 6px rgba(242,210,46,.18)}
+#rb240.fest{background:radial-gradient(ellipse at 50% 114%,rgba(176,34,26,.6),rgba(176,34,26,0) 55%),rgba(26,9,10,.66);-webkit-backdrop-filter:blur(12px) sepia(.2) saturate(1.2);backdrop-filter:blur(12px) sepia(.2) saturate(1.2);color:#fff1d8}#rb240.fest .rbtop h2{color:#fff4dc}#rb240.fest .rbcard{background:rgba(36,15,14,.9)}#rb240.fest select{background:#2c1513}#rb240.fest .rblist li,#rb240.fest .rbroute li{background:rgba(255,226,180,.07)}#rb240.fest .rblist li.on{background:rgba(242,210,46,.16)}#rb240.fest .rbq{background:rgba(255,226,180,.08)}#rb240.fest .rbx{background:rgba(255,226,180,.08)}
+#rb240.fest .rbtop{padding-top:34px}#rb240.fest .rbtop h2::before{content:"★ ";color:#F2D22E}
+#rb240.fest .rbcard{border-color:rgba(242,210,46,.38);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#rb240.fest .rbroute i{position:relative;box-shadow:inset -3px -4px 0 rgba(0,0,0,.14),0 0 10px rgba(242,210,46,.45)}#rb240.fest .rbroute i::before{content:"";position:absolute;left:50%;top:-5px;width:8px;height:5px;margin-left:-4px;border-radius:2px 2px 0 0;background:#c9cbd6}
+#rb240.fest .rbR h3::after{content:"";display:block;height:1px;margin-top:12px;background:linear-gradient(90deg,rgba(242,210,46,.9),rgba(242,210,46,0))}
+#rb240.fest .rbgo::before{content:"★  "}
+
+body.xm240 #rtCard .rtk::before{content:"★ "}
+
+
+body.xm240 #rn240 small::before{content:"★ "}`;document.head.appendChild(c)}
+function fest240(host,o){try{if(!rtXmas()||host.querySelector(':scope > .fx240'))return;festCss240();host.classList.add('fest');o=o||{};const L=document.createElement('div');L.className='fx240';L.setAttribute('aria-hidden','true');let h='';
+  let sd=7;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+  for(let i=0;i<(o.snow||0);i++){const z=2+R()*4.5;h+=`<i class="sn" style="left:${(R()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(0.35+R()*0.55).toFixed(2)};--dx:${(R()*80-40).toFixed(0)}px;--ry:${(R()*100).toFixed(0)}%;animation-duration:${(7+R()*9).toFixed(1)}s;animation-delay:-${(R()*16).toFixed(1)}s"></i>`}
+  if(o.lights){const ph=innerWidth<700,mk=(n,seg,sag,cls,ph0)=>{let d='',bs='';for(let s=0;s<seg;s++){const x0=s/seg*100,x1=(s+1)/seg*100;d+=`M${x0} 2 Q${(x0+x1)/2} ${2+sag*2} ${x1} 2 `}for(let i=0;i<n;i++){const t=(i+0.5)/n*seg,f=t-Math.floor(t),x=(i+0.5)/n*100,y=2+4*f*(1-f)*sag;bs+=`<b class="${cls}" style="left:${x.toFixed(2)}%;top:${(y/60*70).toFixed(1)}px;--d:-${((i*0.61+ph0)%3.4).toFixed(2)}s"></b>`}return [d,bs]};
+    const A=mk(ph?22:44,ph?2:3,22,'',0),B=mk(ph?16:34,ph?3:5,13,'s2',1.3);
+    h+=`<div class="wire"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="${A[0]}" fill="none" stroke="rgba(255,236,200,.28)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="${B[0]}" fill="none" stroke="rgba(255,236,200,.18)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>${A[1]}${B[1]}</div>`}
+  for(let i=0;i<(o.bokeh||0);i++){const z=70+R()*190;h+=`<i class="bk" style="left:${(R()*100).toFixed(1)}%;top:${(R()*100).toFixed(1)}%;width:${z.toFixed(0)}px;height:${z.toFixed(0)}px;margin:-${(z/2).toFixed(0)}px 0 0 -${(z/2).toFixed(0)}px;--c:${['rgba(255,179,71,.9)','rgba(242,210,46,.85)','rgba(255,106,77,.8)','rgba(255,236,190,.9)'][i%4]};--o:${(0.16+R()*0.22).toFixed(2)};--t:${(11+R()*10).toFixed(0)}s;--d:-${(R()*12).toFixed(1)}s;--mx:${(R()*70-35).toFixed(0)}px;--my:${(R()*60-40).toFixed(0)}px"></i>`}
+  L.innerHTML=h;host.insertBefore(L,host.firstChild)}catch(e){}}
+setInterval(()=>{try{const x=typeof UIF!=='undefined'&&UIF.b240&&rtXmas();if(document.body.classList.contains('xm240')!==!!x){document.body.classList.toggle('xm240',!!x);if(x)festCss240()}}catch(e){}},1500);
+
+/* a short flurry over the whole screen: when a Christmas route starts and when it is finished */
+function flurry240(ms){try{if(!rtXmas())return;festCss240();const L=document.createElement('div');L.className='fx240 fix';L.setAttribute('aria-hidden','true');let h='',sd=11;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};for(let i=0;i<80;i++){const z=2.5+R()*5;h+=`<i class="sn" style="left:${(R()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(0.5+R()*0.45).toFixed(2)};--dx:${(R()*120-60).toFixed(0)}px;--ry:${(R()*100).toFixed(0)}%;animation-duration:${(3.5+R()*4).toFixed(1)}s;animation-delay:-${(R()*4).toFixed(1)}s"></i>`}L.innerHTML=h;document.body.appendChild(L);setTimeout(()=>L.classList.add('out'),Math.max(500,ms-1300));setTimeout(()=>L.remove(),ms)}catch(e){}}
+
+/* B240 crowd level. Next to the People switch in the More menu: minus and plus step the crowd through Quiet, Normal, Busy and Rammed. Remembered on this device. People are always on when the site opens. */
+const BUSY240={i:1,K:[0.5,1,1.55,2.3],N:['Quiet','Normal','Busy','Rammed'],k(){return PEOPLE217.off?1:this.K[this.i]}};
+try{const v=parseInt(localStorage.getItem('sol_busy'),10);if(v>=0&&v<4)BUSY240.i=v}catch(e){}
+function busySet240(i,quiet){i=Math.max(0,Math.min(3,i));const ch=i!==BUSY240.i;BUSY240.i=i;try{localStorage.setItem('sol_busy',String(i))}catch(e){}
+  try{if(PEOPLE217.off){PEOPLE217.off=false;PEOPLE217.forced=false;peopleApply217()}}catch(e){}
+  try{for(const k in STREETS)STREETS[k]._tg218=null;const by=new Map(),c=camPos();for(const p of peds){if(p.idle||!p.S||p.wx>1e5)continue;let L=by.get(p.S);if(!L)by.set(p.S,L=[]);L.push(p)}for(const [S,L] of by){const t=target218(S);if(L.length<=t)continue;L.sort((a,b)=>((b.wx-c.x)**2+(b.wz-c.z)**2)-((a.wx-c.x)**2+(a.wz-c.z)**2));for(let i=0;i<L.length-t;i++){const p=L[i];p.idle=true;if(p.sp)p.sp.visible=false;if(p.halo)p.halo.visible=false;if(p.dog){p.dog.visible=false;try{p.dog.userData.lead.visible=false}catch(e){}}p.wx=p.wz=1e6}}PED_SHOW=true;try{respawnPeds()}finally{PED_SHOW=false}}catch(e){}
+  busyDraw240();if(ch&&!quiet)try{tkToast('Crowd: '+BUSY240.N[i],i===3?' As busy as it gets.':i===0?' Room to stroll.':'',null,2600)}catch(e){}}
+function busyDraw240(){const r=document.getElementById('busy240');if(!r)return;r.querySelector('.bl').textContent='Crowd: '+(PEOPLE217.off?'off':BUSY240.N[BUSY240.i]);r.querySelector('[data-b="-1"]').disabled=!PEOPLE217.off&&BUSY240.i<=0;r.querySelector('[data-b="1"]').disabled=!PEOPLE217.off&&BUSY240.i>=3}
+setTimeout(function w(){try{const pb=document.getElementById('pplBtn');if(!pb||typeof UIF==='undefined'||!UIF.b240||window.__DIRECTOR){setTimeout(w,900);return}
+  if(!document.getElementById('busy240css')){const c=document.createElement('style');c.id='busy240css';c.textContent=`#busy240{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.06);color:#f4eee0;font:600 13.5px Figtree,system-ui,sans-serif;min-width:176px}#busy240 .bl{flex:1;text-align:center;white-space:nowrap}#busy240 button{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:800 19px/1 Figtree,system-ui,sans-serif;cursor:pointer}#busy240 button:disabled{opacity:.35;cursor:default}#busy240 button:not(:disabled):hover{background:#F2D22E;color:#1a1406;border-color:#F2D22E}`;document.head.appendChild(c)}
+  let r=document.getElementById('busy240');if(!r){r=document.createElement('div');r.id='busy240';r.setAttribute('role','group');r.setAttribute('aria-label','How busy the streets are');r.innerHTML='<button type="button" data-b="-1" aria-label="Fewer people">−</button><span class="bl" aria-live="polite"></span><button type="button" data-b="1" aria-label="More people">+</button>';
+    r.addEventListener('click',e=>{e.stopPropagation();const t=e.target.closest('button');if(!t||t.disabled)return;busySet240(PEOPLE217.off?BUSY240.i:BUSY240.i+(+t.dataset.b))});pb.addEventListener('click',()=>setTimeout(busyDraw240,60))}
+  if(r.previousSibling!==pb||r.parentNode!==pb.parentNode)pb.parentNode.insertBefore(r,pb.nextSibling);busyDraw240()}catch(e){}setTimeout(w,2500)},1500);
+
+/* the Home button (back to the start-point screen) is retired: the Christmas landing and the search do that job */
+(function(){try{const c=document.createElement('style');c.textContent='body.uf-b240 #homeBtn{display:none!important}';document.head.appendChild(c)}catch(e){}})();
+
+/* B240 postcard in the Shops of London look: dark navy card, the picture with rounded corners, the street name in the display face, Shops yellow accents and the wordmark. Replaces the cream paper, stamp and postmark. */
+function composePC240(fmt){PCARD.fmt=fmt;document.querySelectorAll('#pcFmt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===fmt));const src=PCARD.src,W=src.width,H=src.height;
+  const [cw,ch]=fmt==='square'?[1440,1440]:fmt==='story'?[1080,1920]:H>W*1.1?[1200,1800]:[1800,1200];const port=ch>cw*1.1,c=document.createElement('canvas');c.width=cw;c.height=ch;const g=c.getContext('2d');
+  const d=new Date(),tm=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),ar=areaOf(),street=ar?ar.title:SC().name;let near='';try{near=landmark()}catch(e){}
+  const fresh=LIVE.at&&Date.now()-LIVE.at<6*3600e3;
+  const wx=ENV.wsel==='live'&&fresh&&(LIVE.text||LIVE.wx)?((LIVE.text||LIVE.wx)+(LIVE.temp!=null?`, ${LIVE.temp}°C`:'')):({clear:'Clear skies',heat:'Heatwave',overcast:'Overcast',drizzle:'Drizzle',rain:'Rain',storm:'Storm',thunder:'Thunder and lightning',snow:'Snow',fog:'Mist'}[ENV.wxk||ENV.weather]||'');
+  const phase={day:'Daytime',dusk:'Dusk',night:'After dark'}[ENV.phase]||'',when=ENV.mode==='auto'?`${phase} · ${tm}`:phase,xmas=ENV.seasonNow==='xmas';
+  const Y='#F2D22E',DISP='"Big Shoulders Display","Arial Narrow",Impact,sans-serif',UI='"Figtree",system-ui,sans-serif';
+  const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+  // the card
+  const bg=g.createLinearGradient(0,0,0,ch);bg.addColorStop(0,'#141a33');bg.addColorStop(1,'#0a0d1a');g.fillStyle=bg;g.fillRect(0,0,cw,ch);
+  const m=Math.round(cw*0.045),band=port?Math.round(ch*0.2):Math.round(ch*0.225),px=m,py=m,pw=cw-2*m,ph=ch-2*m-band,rad=Math.round(cw*0.022);
+  // the picture
+  const ra=pw/ph;let sw=W,sh=W/ra;if(sh>H){sh=H;sw=H*ra}
+  g.save();rr(px,py,pw,ph,rad);g.clip();g.drawImage(src,(W-sw)/2,(H-sh)/2,sw,sh,px,py,pw,ph);
+  const vg=g.createLinearGradient(0,py+ph*0.62,0,py+ph);vg.addColorStop(0,'rgba(8,10,22,0)');vg.addColorStop(1,'rgba(8,10,22,.5)');g.fillStyle=vg;g.fillRect(px,py,pw,ph);g.restore();
+  g.save();rr(px,py,pw,ph,rad);g.lineWidth=2;g.strokeStyle='rgba(255,255,255,.14)';g.stroke();g.restore();
+  // the wordmark tile, bottom right
+  const lf=Math.round((port?0.058:0.036)*cw);g.font=`italic 900 ${lf}px ${DISP}`;const tw=Math.round(Math.max(g.measureText('SHOPS OF').width,g.measureText('LONDON').width)+lf*1.1),th=Math.round(lf*2.5),tx2=cw-m-tw,ty2=ch-m-th+Math.round(m*0.1);
+  g.save();rr(tx2,ty2,tw,th,Math.round(lf*0.55));g.fillStyle='#1b2140';g.fill();g.lineWidth=2;g.strokeStyle='rgba(255,255,255,.16)';g.stroke();
+  g.fillStyle=Y;g.textAlign='left';g.textBaseline='alphabetic';g.font=`italic 900 ${lf}px ${DISP}`;g.fillText('SHOPS OF',tx2+lf*0.5,ty2+th*0.47);g.fillText('LONDON',tx2+lf*0.5,ty2+th*0.47+lf*0.92);g.restore();
+  // the caption
+  const tx=m+2,top=py+ph+Math.round(band*0.2),maxW2=cw-2*m-tw-Math.round(m*0.8),maxW=port?cw-2*m:maxW2;
+  g.textAlign='left';g.textBaseline='alphabetic';g.fillStyle=Y;g.font=`700 ${port?24:26}px ${UI}`;g.save();try{g.letterSpacing='5px'}catch(e){}g.fillText((xmas?'★  ':'')+'POSTCARD FROM',tx,top+8);g.restore();
+  let fs=port?104:124;const S=street.toUpperCase();g.fillStyle='#ffffff';g.font=`800 ${fs}px ${DISP}`;while(g.measureText(S).width>maxW&&fs>52){fs-=4;g.font=`800 ${fs}px ${DISP}`}
+  const by=top+8+fs*0.95;g.fillText(S,tx-2,by);
+  g.fillStyle=Y;g.fillRect(tx,by+Math.round(fs*0.16),Math.min(maxW,Math.round(cw*0.09)),5);
+  g.fillStyle='rgba(244,238,224,.82)';g.font=`500 ${port?27:30}px ${UI}`;const line=[near?`near ${near}`:'',when,wx,xmas?'Christmas lights':''].filter(Boolean).join('  ·  ');
+  pcWrap(g,line,tx,by+Math.round(fs*0.16)+(port?52:56),maxW2,port?36:40,2);
+  g.fillStyle='rgba(244,238,224,.55)';g.font=`600 ${port?20:22}px ${UI}`;g.textAlign='left';g.fillText(d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}).toUpperCase()+'  ·  SHOPSOFLONDON.COM',tx,ch-Math.round(m*0.42));
+  PCARD.name=`Postcard from ${street} ${d.toISOString().slice(0,10)}.jpg`;
+  try{pcPin(g,cw,ch,m,band)}catch(e){}PCARD.street=street;PCARD.canvas=c;$('pcImg').src=c.toDataURL('image/jpeg',0.9);PCARD.blob=null;PCARD.png=null;c.toBlob(b=>{PCARD.blob=b},'image/jpeg',0.92);pcLinks()}
 
 function makeSweeper(){const g=new THREE.Group(),inner=new THREE.Group();inner.rotation.y=Math.PI/2;g.add(inner);
   const body=VMAT('#e8e9e4',50),dk=basic({color:0x26282c});
@@ -12491,7 +12716,7 @@ function bandSetup(){const spots=[['pw',26,0],['ox',(ZONE[0]+ZONE[1])/2+17,-(ROA
 function camHideInit(){const sw=$('camsw');if(!sw||!UIF.camhide)return;const b=document.createElement('button');b.id='camHide';b.type='button';b.setAttribute('aria-expanded','true');
   b.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg><span>Hide</span>';sw.insertBefore(b,sw.firstChild);
   const set=h=>{document.body.classList.toggle('cam-hidden',h);b.setAttribute('aria-expanded',String(!h));b.querySelector('span').textContent=h?'Camera':'Hide';b.setAttribute('aria-label',h?'Show camera controls':'Hide camera controls');try{localStorage.setItem('oxst-camhide',h?'1':'0')}catch(e){}};
-  let h0=false;try{h0=localStorage.getItem('oxst-camhide')==='1'}catch(e){}set(h0);b.addEventListener('click',()=>set(!document.body.classList.contains('cam-hidden')))}
+  let h0=!!UIF.b240;try{const v_=localStorage.getItem('oxst-camhide');if(v_!==null)h0=v_==='1'}catch(e){}set(h0);b.addEventListener('click',()=>set(!document.body.classList.contains('cam-hidden')))}
 setTimeout(camHideInit,0);
 
 const WXBASE={heat:'clear',drizzle:'rain',storm:'rain',thunder:'rain'};
@@ -12891,7 +13116,7 @@ function pcHintSet(){const t=matchMedia('(pointer:coarse)').matches;$('pcSave').
 function takePostcard(){if(st.inside||!$('pcview').hidden)return;pcDownloads();const fl=$('pcflash');fl.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>fl.classList.remove('on')));PCARD.want=true}
 function pcWrap(g,txt,x,y,maxW,lh,maxLines){const words=txt.split(' ');let line='',n=0;for(const w of words){const t=line?line+' '+w:w;if(g.measureText(t).width>maxW&&line){g.fillText(line,x,y);y+=lh;line=w;if(++n>=maxLines-1)break}else line=t}g.fillText(line,x,y);return y}
 function postcardGrab(){PCARD.want=false;try{passMark('pc')}catch(e){}const W=canvas.width,H=canvas.height;if(!W||!H)return;const sc=document.createElement('canvas');sc.width=W;sc.height=H;sc.getContext('2d').drawImage(canvas,0,0);PCARD.src=sc;composePC(PCARD.fmt||'card');pcHintSet();$('pcview').hidden=false;$('pcShare').focus({preventScroll:true})}
-function composePC(fmt){PCARD.fmt=fmt;document.querySelectorAll('#pcFmt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===fmt));const src=PCARD.src,W=src.width,H=src.height;
+function composePC(fmt){if(UIF.b240){try{composePC240(fmt);return}catch(e){console.warn('pc240',e)}}PCARD.fmt=fmt;document.querySelectorAll('#pcFmt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===fmt));const src=PCARD.src,W=src.width,H=src.height;
   const [cw,ch]=fmt==='square'?[1440,1440]:fmt==='story'?[1080,1920]:H>W*1.1?[1200,1800]:[1800,1200];const port=ch>cw*1.1;const c=document.createElement('canvas');c.width=cw;c.height=ch;const g=c.getContext('2d');
   const d=new Date(),tm=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
   const ar=areaOf(),street=ar?ar.title:SC().name;let near='';try{near=landmark()}catch(e){}
@@ -13150,7 +13375,7 @@ function slug197(x){return String(x).toLowerCase().normalize('NFKD').replace(/[\
 function deepGo197(d){try{if(d.t==='street'){const S=STREETS[d.v];if(!S)return false;pk7Go({t:'street',k:d.v,name:S.name});return true}
     const b=STORE_LIST.find(b=>b&&b.name&&STREETS[b.st]&&(b.id?slug197(b.id):slug197(b.name)+'-'+b.st)===d.v);if(!b)return false;pk7Go({t:'shop',k:b.st,id:b.id,name:b.name});setTimeout(()=>{try{if(st.street===b.st)faceStore(b)}catch(e){}},3200);return true}catch(e){console.warn('deep',e);return false}}
 function introPick3(home){if(document.getElementById('pick138'))return;if(UIF.b197&&!home&&DEEP197&&!DEEP197.done){DEEP197.done=1;if(!$('legal').hidden||!$('gate').hidden){DEEP197.done=0;setTimeout(()=>introPick3(home),600);return}if(deepGo197(DEEP197))return}if(!home&&(!$('legal').hidden||!$('gate').hidden)){setTimeout(()=>introPick3(home),600);return}
-  PK3.home=!!home;const cards=PICK.filter(o=>STREETS[o.k]);const el=document.createElement('div');el.id='pick138';el.className='pk pk3';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Where do you want to start?');
+  if(!home&&UIF.b240&&!window.__DIRECTOR&&xmasHero240())return;PK3.home=!!home;const cards=PICK.filter(o=>STREETS[o.k]);const el=document.createElement('div');el.id='pick138';el.className='pk pk3';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Where do you want to start?');
   el.innerHTML=`<div class="pkin"><div class="pkk">Shops of London</div><h2>Where do you want to start?</h2>${UIF.b147?`<div class="pk7"><div class="pk7f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2L20.5 20.5"/></svg><input id="pk7q" type="search" placeholder="Search any street, shop or area" autocomplete="off" aria-label="Search any street, shop or area" aria-controls="pk7r"></div><div class="pk7r" id="pk7r" role="listbox" hidden></div></div>`:''}
     ${UIF.b145?`<div class="pkf5"><label><span>Time of day</span><select id="pk5T">${PK5T.map(([v,t])=>`<option value="${v}"${v===PK3.mode?' selected':''}>${t}</option>`).join('')}</select></label><label><span>Weather</span><select id="pk5W">${PK5W.map(([v,t])=>`<option value="${v}"${v===PK3.wx?' selected':''}>${t}</option>`).join('')}</select></label></div>`:`<div class="pkw3" role="radiogroup" aria-label="Weather">${PK3WX.map(([v,t,ic])=>`<button role="radio" data-w="${v}" aria-checked="${v===PK3.wx}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${t}</span></button>`).join('')}</div>`}
     <div class="pkg p8">${cards.map((o,i)=>`<button class="pkc" data-i="${PICK.indexOf(o)}" style="animation-delay:${0.05*i}s"><span class="pks pki"><img src="${pk3Img(o.k)}" alt="" decoding="async"></span><span class="pkt"><b>${esc(o.t)}</b><small>${esc(pk3Sub(o))}</small></span></button>`).join('')}</div>
