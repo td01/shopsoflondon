@@ -11307,7 +11307,7 @@ setTimeout(()=>{try{if(!UIF.b240)return;window.__ERR240=[];addEventListener('err
 
 /* B240 camera page (camera.html): free camera, preset moves, lens and depth of field, looks, crowd and traffic levels, recording. Only runs when window.__DIRECTOR is set. */
 const DIR={on:false,free:false,pos:null,yaw:0,pitch:0,roll:0,fov:50,keys:{},move:null,start:null,dur:8,dist:12,ease:'smooth',loop:'once',shake:0,
-  dof:'auto',focus:20,blur:1,ppl:1,traf:1,ts:1,look:{exp:1,con:1,sat:1,temp:0,teal:0,vig:0.2,grain:0.03,fade:0,bars:0,fog:0,glow:0},pass:null,rec:null,clean:false,frame:'',fps:30,res:1,vt:null,vdt:0,enc:null,fn:0,total:0,hold:false,hold2:false,chunks:null,recT:0,secs:8};
+  dof:'auto',focus:20,blur:1,near:1.5,ppl:1,traf:1,ts:1,look:{exp:1,con:1,sat:1,temp:0,teal:0,vig:0.2,grain:0.03,fade:0,bars:0,fog:0,glow:0},pass:null,rec:null,clean:false,frame:'',fps:30,res:1,vt:null,vdt:0,enc:null,fn:0,total:0,hold:false,hold2:false,chunks:null,recT:0,secs:8};
 window.__DIR=DIR;
 const _cv9=new THREE.Vector3(),_cq9=new THREE.Quaternion(),_ce9=new THREE.Euler(0,0,0,'YXZ'),_ct9=new THREE.Vector3();
 function dirLock(){return !!(DIR.on&&(DIR.hold2||DIR.move||DIR.enc||DIR.rec||DIR.prep))}
@@ -11348,9 +11348,31 @@ function dirCam(dt,t){if(!DIR.free||!DIR.pos)return;const rdt=Math.min(0.05,dt/(
   if(sh>0){yw+=0.006*sh*noise1(t*1.1);pt+=0.005*sh*noise1(t*0.9+4.2);rl+=0.004*sh*noise1(t*0.7+9.1);camera.position.x+=0.02*sh*noise1(t*0.8+2.3);camera.position.y+=0.015*sh*noise1(t*1.3+6.7)}
   _ce9.set(pt,yw,rl,'YXZ');camera.quaternion.setFromEuler(_ce9);if(Math.abs(camera.fov-DIR.fov)>0.01){camera.fov=DIR.fov;camera.updateProjectionMatrix()}camera.updateMatrixWorld();
   try{const S=SC();if(S&&!dirLock()){const q=projAL(S,camera.position);const a=Math.max((S.min??0)+1,Math.min((S.max??q.a)-1,q.a));st.s=st.tS=a;st.ps=a}}catch(e){}}
-function dirPost(dt,t){const L=DIR.look;
+/* a stronger lens blur for the camera page: 64 samples on a disc, extra blur for anything closer than the focus point, soft edges on blurred foreground people, a sharper depth picture, and people's real poses in it */
+function dirDof(){if(DIR._dof)return;if(!BOKEH){/* the camera page always has the lens blur, even where the main site leaves it off to save speed */try{if(typeof composer!=='undefined'&&composer&&THREE.BokehPass&&THREE.BokehShader){const B_=new THREE.BokehPass(scene,camera,{focus:20,aperture:0.0004,maxblur:0.005,width:256,height:256});const o_=B_.render.bind(B_);B_.render=function(r,w,rd,dt,m){const hid=dofHide();pedProxies(true);o_(r,w,rd,dt,m);pedProxies(false);hid.forEach(o=>o.visible=true)};composer.insertPass(B_,1);BOKEH=B_}}catch(e){DIR._dofErr=String(e)}if(!BOKEH)return}DIR._dof=1;try{const m=BOKEH.materialBokeh;BOKEH.uniforms.uNear={value:DIR.near};m.uniforms=BOKEH.uniforms;
+  m.fragmentShader=`#include <common>
+varying vec2 vUv;uniform sampler2D tColor;uniform sampler2D tDepth;uniform float maxblur;uniform float aperture;uniform float nearClip;uniform float farClip;uniform float focus;uniform float aspect;uniform float uNear;
+#include <packing>
+float gz(vec2 p){
+#if DEPTH_PACKING == 1
+float d=unpackRGBAToDepth(texture2D(tDepth,p));
+#else
+float d=texture2D(tDepth,p).x;
+#endif
+return -perspectiveDepthToViewZ(d,nearClip,farClip);}
+float cocOf(float z){float d=z-focus;if(d>=0.0)return min(aperture*d,maxblur);float nr=min(focus*0.7,9.0);float c=aperture*(-d)*(1.0+0.5*uNear)+uNear*aperture*5.0*clamp((nr-z)/max(nr,0.01),0.0,1.0);return min(c,maxblur*(1.0+0.25*uNear));}
+float h21(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec2 asp=vec2(1.0,aspect);float z=gz(vUv);float c=cocOf(z);
+ if(uNear>0.0){float rr=maxblur*(1.0+0.25*uNear)*0.2;float mn=0.0;for(int i=0;i<8;i++){float a=float(i)*0.7854;vec2 o=vec2(cos(a),sin(a))*asp*rr;float z2=gz(vUv+o);if(z2<focus&&z2<z-0.3)mn=max(mn,cocOf(z2));}c=max(c,mn*0.5);}
+ if(c<0.0006){gl_FragColor=vec4(texture2D(tColor,vUv).rgb,1.0);return;}
+ float j=h21(vUv*vec2(917.0,613.0))*6.2832;vec3 col=vec3(0.0);float w=0.0;
+ for(int i=0;i<64;i++){float r=sqrt((float(i)+0.5)/64.0);float a=float(i)*2.39996+j;vec2 o=vec2(cos(a),sin(a))*asp*r*c*0.45;vec3 s=texture2D(tColor,vUv+o).rgb;float k=1.0+2.5*max(0.0,max(s.r,max(s.g,s.b))-0.8);col+=s*k;w+=k;}
+ gl_FragColor=vec4(col/w,1.0);}`;m.needsUpdate=true;
+  /* the stock pass never handed its picture on to the next pass, so its blur was never seen */BOKEH.needsSwap=true;BOKEH.materialDepth.skinning=true;BOKEH.materialDepth.needsUpdate=true;
+  const sz=()=>{try{const a=canvas.clientWidth/Math.max(1,canvas.clientHeight),h=640,w=Math.round(h*a);BOKEH.renderTargetDepth.setSize(Math.min(1600,w),h)}catch(e){}};try{const tx=BOKEH.renderTargetDepth.texture;tx.minFilter=tx.magFilter=THREE.NearestFilter;tx.generateMipmaps=false;tx.needsUpdate=true}catch(e){}sz();addEventListener('resize',()=>setTimeout(sz,300))}catch(e){DIR._dofErr=String(e)}}
+function dirPost(dt,t){const L=DIR.look;dirDof();
   if(DIR.clean||DIR.enc||DIR.rec){try{for(const b_ of badges)b_.visible=false}catch(e){}}
-  try{if(BOKEH){if(DIR.dof==='off')BOKEH.enabled=false;else if(DIR.dof==='manual'){BOKEH.enabled=!st.inside;const u=BOKEH.uniforms;u.focus.value=DIR.focus;u.aperture.value=0.0009*DIR.blur;u.maxblur.value=0.006+0.005*DIR.blur}else if(DIR.blur!==1&&BOKEH.enabled){BOKEH.uniforms.aperture.value*=DIR.blur;BOKEH.uniforms.maxblur.value*=Math.max(1,DIR.blur)}}}catch(e){}
+  try{if(BOKEH){if(DIR.dof==='off')BOKEH.enabled=false;else if(DIR.dof==='manual'){BOKEH.enabled=!st.inside;const u=BOKEH.uniforms;u.focus.value=DIR.focus;u.aperture.value=0.0009*DIR.blur;u.maxblur.value=0.006+0.009*DIR.blur}else if(DIR.blur!==1&&BOKEH.enabled){BOKEH.uniforms.aperture.value*=DIR.blur;BOKEH.uniforms.maxblur.value*=Math.max(1,DIR.blur*1.6)}if(BOKEH.uniforms.uNear)BOKEH.uniforms.uNear.value=DIR.near}}catch(e){}
   try{const f=scene.fog;if(f&&f.far!=null){if(DIR._ff==null||Math.abs(f.far-DIR._ff)>0.01||Math.abs(f.near-DIR._fn)>0.01){DIR._bf=f.far;DIR._bn=f.near}const k=1-0.88*L.fog;f.far=DIR._ff=DIR._bf*k;f.near=DIR._fn=DIR._bn*(1-0.95*L.fog)}}catch(e){}
   try{if(bloom){if(DIR._bs==null||Math.abs(bloom.strength-DIR._bs)>1e-4)DIR._bb=bloom.strength;bloom.strength=DIR._bs=DIR._bb*(1+2.2*L.glow)+0.25*L.glow}}catch(e){}
   if(DIR.pass){const u=DIR.pass.uniforms;u.uExp.value=L.exp;u.uCon.value=L.con;u.uSat.value=L.sat;u.uTemp.value=L.temp;u.uTeal.value=L.teal;u.uVig.value=L.vig;u.uGrain.value=L.grain;u.uFade.value=L.fade;u.uBars.value=L.bars;u.uAsp.value=canvas.clientWidth/Math.max(1,canvas.clientHeight);u.time.value=t%17}
@@ -11424,7 +11446,7 @@ ${R('Height','hgt',0,1000,1,300)}${R('Tilt up/down','tiltdeg',-90,60,1,0)}${R('L
 <div class="sc"><b>Moves (start from where you are)</b><div class="g2">${DIR_MOVES.map(([k,t])=>B(t,'move='+k,'move='+k)).join('')}</div>${R('Seconds','dur',2,30,1,8)}${R('Distance','dist',2,80,1,12)}
 <div class="g">${[['smooth','Smooth'],['linear','Even'],['in','Ease in'],['out','Ease out']].map(([v,t])=>B(t,'ease='+v,'ease='+v)).join('')}</div><div class="g">${[['once','Once'],['pingpong','There and back'],['loop','Repeat']].map(([v,t])=>B(t,'loop='+v,'loop='+v)).join('')}</div>
 <div class="g">${B('Stop','stop')}${B('Back to start','back')}</div></div>
-<div class="sc"><b>Focus</b><div class="g">${[['auto','Auto'],['manual','Manual'],['off','Everything sharp']].map(([v,t])=>B(t,'dof='+v,'dof='+v)).join('')}</div>${R('Focus at','focus',1,150,0.5,20)}${R('Blur','blur',0,12,0.1,1)}</div>
+<div class="sc"><b>Focus</b><div class="g">${[['auto','Auto'],['manual','Manual'],['off','Everything sharp']].map(([v,t])=>B(t,'dof='+v,'dof='+v)).join('')}</div>${R('Focus at','focus',1,150,0.5,20)}${R('Blur','blur',0,12,0.1,1)}${R('Blur people near the camera','near',0,4,0.1,1.5)}</div>
 <div class="sc"><b>Look</b><div class="g">${Object.keys(DIR_LOOKS).map(k=>B(k[0].toUpperCase()+k.slice(1),'look='+k)).join('')}</div>${R('Exposure','look.exp',0.5,1.6,0.01,1)}${R('Contrast','look.con',0.6,1.8,0.01,1)}${R('Colour','look.sat',0,1.8,0.01,1)}${R('Warmth','look.temp',-1,1,0.02,0)}${R('Teal/orange','look.teal',0,1,0.02,0)}${R('Vignette','look.vig',0,1,0.02,0.2)}${R('Film grain','look.grain',0,0.3,0.005,0.03)}${R('Fade','look.fade',0,0.6,0.01,0)}${R('Fog','look.fog',0,1,0.01,0)}${R('Glow','look.glow',0,1,0.01,0)}
 <div class="g">${[[0,'No bars'],[2.39,'2.39:1'],[2,'2:1'],[1.85,'1.85:1']].map(([v,t])=>B(t,'bars='+v,'look.bars='+v)).join('')}</div></div>
 <div class="sc"><b>Frame and capture</b><div class="g">${[['','Full window'],['9:16','9:16'],['4:5','4:5'],['1:1','1:1'],['16:9','16:9']].map(([v,t])=>B(t,'frame='+v,'frame='+v)).join('')}</div>
