@@ -11628,7 +11628,7 @@ function xmasHero240(){try{if(!rtXmas()||document.getElementById('pick138')||st.
 .xh240 .xhskip{background:none;border:0;cursor:pointer;font:600 14px Figtree,system-ui,sans-serif;color:rgba(255,255,255,.78);padding:10px 14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.35)}
 .xh240 .xhskip:hover{color:#fff}
 @media (max-width:600px){.xh240 .xhgo{width:100%;justify-content:center}}`;document.head.appendChild(c)}
-  try{ENV.mode='night';ENV.wsel='clear';applyEnv()}catch(e){}
+  try{ENV.mode='night';ENV.wsel='snow';applyEnv()}catch(e){}
   const n=(ROUTE.ids||[]).length,el=document.createElement('div');el.id='pick138';el.className='pk xh240';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Build your Christmas shopping route');
   el.innerHTML=`<div class="pkin"><svg class="xhstar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.5 5.6 6.1.6-4.6 4.1 1.3 6-5.3-3.1-5.3 3.1 1.3-6L3.4 9.4l6.1-.6z"/></svg><div class="pkk">Shops of London · Christmas</div><h2>Build your <em>Christmas</em> shopping route across London</h2><p>Choose up to 10 shops, wrap up warm, and follow the glowing trail from door to door.</p><button class="xhgo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.5 5.6 6.1.6-4.6 4.1 1.3 6-5.3-3.1-5.3 3.1 1.3-6L3.4 9.4l6.1-.6z"/></svg><span>${n?'Continue my route':'Build my route'}</span></button><button class="xhskip" type="button">Skip and explore Oxford Street</button></div>`;
   $('app').appendChild(el);try{fest240(el,{snow:46,lights:true,bokeh:12})}catch(e){}
@@ -12319,6 +12319,20 @@ function bk240(leave){const b=document.getElementById('back');if(!b)return;const
   const mk=(cls)=>{const x=document.createElement('button');x.type='button';x.className=cls;x.innerHTML='<i></i><span></span>';x.querySelector('span').textContent=lab;x.addEventListener('click',leave);return x};
   if(band&&band.parentNode&&!sp.querySelector('.bkf240'))band.parentNode.insertBefore(mk('bkf240'),band.nextSibling);
   if(!sp.querySelector('.bkfoot240')){const main=sp.querySelector('.main');const f=mk('bkfoot240');(main&&main.parentNode===sp?sp:(main?main.parentNode:sp)).appendChild(f)}}
+/* 14 Dec: "Nearest Tube" on the shop page only knew nine central stations, so a Stratford shop was told to walk 109 minutes to Angel.
+   Stations are now pinned to streets and junctions inside each area of the build. */
+function stn240(){const out=[],add=(n,p)=>{if(p)out.push({n,p})};
+  const J=(k1,k2)=>{for(const n of NAV){if(n.s1===k1&&n.s2===k2)return P(STREETS[k1],n.a1,0);if(n.s1===k2&&n.s2===k1)return P(STREETS[k1],n.a2,0)}return null};
+  const M=(k,f)=>{const S=STREETS[k];if(!S)return null;const lo=S.min??0,hi=S.max??S.len;return P(S,lo+(hi-lo)*(f==null?0.5:f),0)};
+  const far=(k,ref)=>{const S=STREETS[k];if(!S||!ref)return null;const a=P(S,S.min??0,0),b=P(S,S.max??S.len,0);return a.distanceTo(ref)>b.distanceTo(ref)?a:b};
+  try{(typeof STATIONS!=='undefined'?STATIONS:[]).forEach(s=>{const S=STREETS[s.st];if(S)add(s.name,P(S,s.a,0))})}catch(e){}
+  const L=[['Camden Town',()=>J('chs','cmr')||M('chs')],['Highbury & Islington',()=>M('us',1)],['Holloway Road',()=>M('hr')],['King’s Cross St Pancras',()=>J('eus','pnr')||M('spa',0)||M('kgb',0)],
+    ['Warren Street',()=>J('tc','eus')||J('eus','hmp')],['Chancery Lane',()=>J('hb','gi')||J('hol','gi')],['Covent Garden',()=>J('la','jam')],['Leicester Square',()=>J('cx','la')||far('cx',P(STREETS.ox,typeof TCR!=='undefined'?TCR:1885,0))],['Green Park',()=>J('pc','sj')||J('pc','dov')],
+    ['Old Street',()=>J('cyr','ost')||M('ost')],['Liverpool Street',()=>M('bsg')],['Shoreditch High Street (Overground)',()=>J('shs','bgr')||M('shs')],['Aldgate East',()=>J('csx','wcr')||M('csx',0)],['Whitechapel',()=>M('wcr')],
+    ['Mile End',()=>J('mle','bdr')||M('mle')],['Bow Road',()=>M('bwr')],['Stratford',()=>J('stb','wsq')||M('stb',1)],['Canary Wharf',()=>M('cbp')||M('jbp')],['St Paul’s',()=>J('chp','nch')||M('nch')],['Cannon Street',()=>M('cnn')],
+    ['Tower Hill',()=>M('twh')],['London Bridge',()=>J('bhs','tly')||J('lnb','bhs')||M('bhs',0)],['Blackfriars',()=>far('mlb',M('bks'))||M('bks')],['Waterloo',()=>M('qw')||M('xbel')],['Westminster',()=>J('wh','wbr')||M('wbr',0)],['Charing Cross',()=>M('tsq')],
+    ['Notting Hill Gate',()=>J('nhg','pmb')||M('nhg')],['Queensway',()=>M('bsw')],['High Street Kensington',()=>M('khs')],['Shepherd’s Bush',()=>M('wst')||M('hpa',1)],['Battersea Power Station',()=>M('elb')],['Brixton',()=>J('bxr','elv')||M('bxr')],['Stockwell',()=>far('skr',J('bxr','elv')||M('bxr'))],['Farringdon',()=>J('xcr','xfr')||M('xfr')]];
+  for(const [n,f] of L){try{add(n,f())}catch(e){}}return out}
 
 /* B240, 14 Dec: the Christmas choir sings the owner's own recording (sfx/choir.mp3), louder the closer you are, and stands in more places:
    Selfridges (as before), St Pancras International, both Westfields and Covent Garden Market. */
@@ -13182,7 +13196,7 @@ function sizeReflector(){if(!reflector)return;const w=canvas.clientWidth,h=canva
    "Now" follows the viewer's own clock: daylight, dusk or night, with sunrise and sunset worked out for London's latitude. */
 const WET={stop:0,MS:(UIF.b138?22:12)*60000};const wetAfter=()=>ENV.weather!=='rain'&&ENV.weather!=='snow'&&Date.now()-WET.stop<WET.MS;
 const ENV={mode:'auto',weather:'clear',wsel:'live',phase:'night',season:'auto',seasonNow:'xmas'};
-try{const e=JSON.parse(localStorage.getItem('oxst-env')||'{}');if(e.mode)ENV.mode=e.mode;if(e.wsel)ENV.wsel=e.wsel;if(e.season)ENV.season=e.season}catch(e){}
+try{const d_=new Date(),m_=d_.getMonth(),x_=m_===11||(m_===10&&d_.getDate()>=15)||(m_===0&&d_.getDate()<=5);window.__XD240=x_;if(x_){ENV.mode='night';ENV.wsel='snow'}const e=JSON.parse(localStorage.getItem(x_?'oxst-env-x240':'oxst-env')||'{}');if(e.mode)ENV.mode=e.mode;if(e.wsel)ENV.wsel=e.wsel;if(e.season)ENV.season=e.season}catch(e){}
 /* Live London weather. The page asks Open-Meteo directly where the browser allows it; otherwise it reads the latest
    observation that a scheduled task stores in this artifact's data (weather/london). Manual choices always win. */
 const LIVE={wx:null,temp:null,text:'',at:0,src:''};
@@ -13475,7 +13489,7 @@ function applyEnvNow(){
   const fd=ph==='night'?0.68:ph==='dusk'?0.84:1;Object.values(facadeMats).forEach(m=>m.color.setScalar(fd));try{lmEnv(ph)}catch(e){}SIDEWALL.color.setScalar(fd*0.9);
   if(rainSys){rainSys.visible=ENV.weather==='rain';rainSys.material.color.set(ph==='day'?0x8e98aa:0xb8c2d6);const rk=RAINK[ENV.wxk]||RAINK.rain;rainSys.geometry.setDrawRange(0,rk.n*2);rainSys.material.opacity=rk.op}try{wxEnter()}catch(e){console.warn('wx',e)}if(snowSys)snowSys.visible=snow;
   if(peds.length)reskinPeds();applySky();lightsForEnv();updateEnvUI();if(UIF.b240){try{night240(ph,W)}catch(e){console.warn('night240',e)}try{if(ph!=='night')lookRight240()}catch(e){}}
-  try{localStorage.setItem('oxst-env',JSON.stringify({mode:ENV.mode,wsel:ENV.wsel,season:ENV.season}))}catch(e){}
+  try{localStorage.setItem(window.__XD240?'oxst-env-x240':'oxst-env',JSON.stringify({mode:ENV.mode,wsel:ENV.wsel,season:ENV.season}))}catch(e){}
 }
 const ENV_ICONS={heat:'<circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',drizzle:'<path d="M7 14h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.2 7.1 3.5 3.5 0 0 0 7 14z"/><path d="M9 18v1M13 18v1M11 21v1M15 21v1"/>',storm:'<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h8"/>',thunder:'<path d="M7 14h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.2 7.1 3.5 3.5 0 0 0 7 14z"/><path d="M12.5 14l-2 4h3l-2 4"/>',overcast:'<path d="M6 17h11a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.3 9.6 3.7 3.7 0 0 0 6 17z"/><path d="M4 20h15"/>',clear:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',night:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
   rain:'<path d="M7 15h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.2 8.1 3.5 3.5 0 0 0 7 15z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>',fog:'<path d="M4 9h16M3 13h18M5 17h14"/>'};
@@ -16456,7 +16470,7 @@ function shopPage135(b,hero,BM,sn,mins,sideName,hostN){
      <aside class="glance"><h3>At a glance</h3><dl>
        <div><dt>Address</dt><dd>${esc(b.addr||S.name)}</dd></div>
        <div><dt>Street</dt><dd>${esc(S.name)}<small>${esc(sideCap)}</small></dd></div>
-       <div><dt>Nearest Tube</dt><dd>${esc(sn.n)}<small>About ${mins} min walk</small></dd></div>
+       <div><dt>Nearest Tube</dt><dd>${esc(sn.n)}<small>${mins>25?'Check a map for the best way there':'About '+mins+' min walk'}</small></dd></div>
        ${b.soon?`<div><dt>Status</dt><dd>${esc(b.soon)}</dd></div>`:''}
        <div><dt>${theatre?'Times &amp; tickets':'Opening times'}</dt><dd>${b.url?`<a href="${esc(b.url)}" target="_blank" rel="noopener">See ${esc(hostN)}</a><small>Times change, so check before you go</small>`:'Check with the shop before you go'}</dd></div>
        ${b.url?`<div><dt>Website</dt><dd><a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(hostN)}</a><small>You buy there, not here</small></dd></div>`:''}
@@ -16480,7 +16494,7 @@ function openInterior(b){if(b.harrods&&UIF.hall&&HALL.o){try{if(hallOpen(b))retu
   try{passMark('shop',b.id)}catch(e){}st.inside=b;try{audio.pdoor()}catch(e){}try{$('rtCard').classList.add('away')}catch(e){}card.classList.remove('show');lastFocusId='x';intEl.style.setProperty('--a',b.panel);
   const BM=BRAND.on&&BRAND.media[b.name]||null;const hero=BM&&BM.hero?BM.hero:heroArt(b)||(b.gmat&&b.gmat.map&&b.gmat.map.image?b.gmat.map.image.toDataURL('image/jpeg',0.82):'');
   const W=P(STREETS[b.st],(b.a0+b.a1)/2,b.sg*HW(STREETS[b.st]));const STN=[{n:'Marble Arch',p:P(STREETS.ox,-20,0)},{n:'Bond Street',p:P(STREETS.ox,524.1,-12)},{n:'Oxford Circus',p:P(STREETS.ox,C,0)},{n:'Tottenham Court Road',p:P(STREETS.ox,TCR,0)},{n:'Piccadilly Circus',p:P(STREETS.rg,PICC,0)}];
-  try{if(STREETS.kn)STN.push({n:'Knightsbridge',p:P(STREETS.kn,4,0)});if(STREETS.sl)STN.push({n:'Sloane Square',p:P(STREETS.sl,STREETS.sl.max,0)});if(STREETS.us)STN.push({n:'Angel',p:P(STREETS.us,0,0)});const hs=BLOCKS.find(x=>x.name==='Holborn Station');if(hs)STN.push({n:'Holborn',p:P(STREETS[hs.st],(hs.a0+hs.a1)/2,0)})}catch(e){}let sn=STN[0],sd=1e9;STN.forEach(x=>{const d=x.p.distanceTo(W);if(d<sd){sd=d;sn=x}});const mins=Math.max(1,Math.round(sd*1.25/80));
+  try{if(STREETS.kn)STN.push({n:'Knightsbridge',p:P(STREETS.kn,4,0)});if(STREETS.sl)STN.push({n:'Sloane Square',p:P(STREETS.sl,STREETS.sl.max,0)});if(STREETS.us)STN.push({n:'Angel',p:P(STREETS.us,0,0)});const hs=BLOCKS.find(x=>x.name==='Holborn Station');if(hs)STN.push({n:'Holborn',p:P(STREETS[hs.st],(hs.a0+hs.a1)/2,0)})}catch(e){}if(UIF.b240)try{STN.push(...stn240())}catch(e){console.warn('stn240',e)}let sn=STN[0],sd=1e9;STN.forEach(x=>{const d=x.p.distanceTo(W);if(d<sd){sd=d;sn=x}});const mins=Math.max(1,Math.round(sd*1.25/80));
   const sideName=(STREETS[b.st].sides[String(b.sg)]||'').toLowerCase();const hostN=b.url?host(b.url):'';
   intEl.classList.remove('sp');if(UIF.b135){try{shopPage135(b,hero,BM,sn,mins,sideName,hostN);return}catch(e){console.warn('sp135',e);intEl.classList.remove('sp')}}
   intEl.innerHTML=`<div class="hall"${hero?` style="background-image:linear-gradient(180deg,rgba(8,10,20,.1) 0%,rgba(8,10,20,.35) 50%,rgba(8,10,20,.92) 100%),url(${hero});background-size:cover;background-position:center"`:''}><div class="lamps"><i></i><i></i><i></i><i></i><i></i></div>
