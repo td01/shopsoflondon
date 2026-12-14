@@ -10400,7 +10400,7 @@ function updatePeople3D(dt){try{if(UIF.b154){const W=({drizzle:0.35,rain:0.62,st
     if(UIF.b181&&SNOWG.kids&&ENV.weather==='snow'&&!inside){SNOWG.kids.forEach((k,i)=>{if(!k.pos)return;if(!k.c3){k.c3=p3Person(1.12+i*0.09,'child');k.c3.pose='stand';k.c3.cloth='puffer';k.c3.hem=0.44}
       const o=SNOWG.kids[(i+1)%SNOWG.kids.length];const yaw=o&&o.pos?Math.atan2(o.pos.x-k.pos.x,o.pos.z-k.pos.z):0;k.c3.throw=k.th>0?Math.min(1,1-k.th/0.35):-1;const d=vis(k.pos.x,k.pos.z);if(d<0||nf>=lim)return;
       _rootM.makeRotationY(yaw).setPosition(k.pos.x,0.13,k.pos.z);p3Figure(_rootM,k.c3,0,0,cnt,{lod:d>LODD});nf++})}
-    if(choirOn()){if(!CHOIR.figs)choirBuild();if(CHOIR.figs)for(const f of CHOIR.figs){const d=vis(f.x,f.z);if(d<0||nf>=lim)continue;const sw=Math.sin(performance.now()/1100+f.ph)*0.06;_rootM.makeRotationY(f.yaw+sw).setPosition(f.x,0.13,f.z);p3Figure(_rootM,f.c,0,0,cnt,{lod:d>LODD});nf++}}
+    if(choirOn()){if(!CHOIR.figs){choirBuild();if(UIF.b240&&CHOIR.figs)try{choirMore240()}catch(e){console.warn('choir240',e)}}if(CHOIR.figs)for(const f of CHOIR.figs){const d=vis(f.x,f.z);if(d<0||nf>=lim)continue;const sw=Math.sin(performance.now()/1100+f.ph)*0.06;_rootM.makeRotationY(f.yaw+sw).setPosition(f.x,0.13,f.z);p3Figure(_rootM,f.c,0,0,cnt,{lod:d>LODD});nf++}}
     try{if(UIF.b190)nf+=beyond190(dt,vis,cnt,Math.min(24,lim-nf),LODD)}catch(e){window.__be=String(e.stack||e)}
     try{if(UIF.b137){nf+=pubDraw(vis,cnt,lim-nf,LODD);flyDraw(dt,vis,cnt)}}catch(e){window.__pe=String(e.stack||e)}
     try{if(UIF.b138)nf+=insDraw(dt,vis,cnt,Math.min(40,lim-nf),LODD)}catch(e){window.__ie=String(e.stack||e)}
@@ -12319,6 +12319,31 @@ function bk240(leave){const b=document.getElementById('back');if(!b)return;const
   const mk=(cls)=>{const x=document.createElement('button');x.type='button';x.className=cls;x.innerHTML='<i></i><span></span>';x.querySelector('span').textContent=lab;x.addEventListener('click',leave);return x};
   if(band&&band.parentNode&&!sp.querySelector('.bkf240'))band.parentNode.insertBefore(mk('bkf240'),band.nextSibling);
   if(!sp.querySelector('.bkfoot240')){const main=sp.querySelector('.main');const f=mk('bkfoot240');(main&&main.parentNode===sp?sp:(main?main.parentNode:sp)).appendChild(f)}}
+
+/* B240, 14 Dec: the Christmas choir sings the owner's own recording (sfx/choir.mp3), louder the closer you are, and stands in more places:
+   Selfridges (as before), St Pancras International, both Westfields and Covent Garden Market. */
+const CH240={sites:[],buf:null,loading:false,src:null,g:null,pan:null,want:[['spa',16,1],['wsa',null,1],['wl0',null,-1],['cgm',null,1]]};
+function choirSite240(S,aPref,sg){const H=HW(S),lo=S.min??0,hi=S.max??S.len;if(aPref==null)aPref=(lo+hi)/2;
+  // stand at the join between two units, so no shop door is blocked
+  let a0=aPref,best=1e9;for(const b of BLOCKS){if(b.st!==S.key||(b.sg||1)!==sg||b.type==='gap')continue;for(const e of [b.a0,b.a1]){const d=Math.abs(e-aPref);if(d<best&&e>lo+6&&e<hi-6){best=d;a0=e}}}
+  const L=SFR(S,a0).L,sl=-sg,yaw=Math.atan2(L.x*sl,L.z*sl),robe=[[0.5,0.09,0.15],[0.46,0.08,0.14],[0.52,0.1,0.17]],figs=[];let i=0;
+  [[0,5],[0.95,4]].forEach(([row,n])=>{for(let k=0;k<n;k++){const a=a0+(k-(n-1)/2)*0.78,l=sg*(H-3.0+row*0.9),q=P(S,a,l,0),c=p3Person(1.6+Math.random()*0.24,'adult');
+    c.pose='stand';c.cloth='coat';c.hem=0.05;c.belt=false;c.main=robe[i%3];c.sleeve=c.main;c.scarf=[0.97,0.96,0.94];c.book=true;c.bookC=i%2?[0.62,0.08,0.12]:[0.12,0.36,0.22];c.bag=null;c.multi=false;c.hood=false;
+    c.hat=i%4===1?'santa':null;if(c.hat&&(c.hair==='crop'||c.hair==='bob'))c.hair='none';figs.push({x:q.x,z:q.z,yaw,c,ph:Math.random()*6});i++}});
+  const cp=P(S,a0,sg*(H-2.6),0);try{obst(cp,2.4)}catch(e){}return {figs,pos:cp,st:S.key,a:a0}}
+function choirMore240(){CH240.sites=[];if(CHOIR.pos)CH240.sites.push({pos:CHOIR.pos,st:'ox'});
+  for(const [k,a,sg] of CH240.want){const S=STREETS[k];if(!S)continue;try{const r=choirSite240(S,a,sg);CHOIR.figs.push(...r.figs);CH240.sites.push(r)}catch(e){console.warn('choir240',k,e)}}}
+function choirLoad240(ac){if(CH240.buf||CH240.loading)return;CH240.loading=true;fetch('sfx/choir.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((res,rej)=>ac.decodeAudioData(a,res,rej))).then(b=>{CH240.buf=b}).catch(()=>{CH240.loading=false;CH240.failed=(CH240.failed||0)+1})}
+setInterval(()=>{try{if(typeof UIF==='undefined'||!UIF.b240||typeof audio==='undefined')return;const ac=audio.ctx;
+  let vol=0,pan=0;if(ac&&audio.on&&!st.inside&&choirOn()&&CH240.sites.length){const c=camPos();let bd=1e9,bp=null;for(const s of CH240.sites){const d=Math.hypot(s.pos.x-c.x,s.pos.z-c.z);if(d<bd){bd=d;bp=s.pos}}
+    // full voice within 6 m, falling away to nothing by 70 m
+    vol=Math.pow(Math.max(0,Math.min(1,1-(bd-6)/64)),1.8);if(bp&&bd>0.5){const r=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0);pan=Math.max(-0.75,Math.min(0.75,((bp.x-c.x)*r.x+(bp.z-c.z)*r.z)/bd))*Math.min(1,bd/8)}}
+  window.__choirNear=vol>0.15;window.__choirVol240=vol;
+  if(!ac)return;if(vol>0.005&&!CH240.buf&&(CH240.failed||0)<3){choirLoad240(ac);return}if(!CH240.buf)return;
+  if(!CH240.src){if(vol<=0.005)return;const s=ac.createBufferSource();s.buffer=CH240.buf;s.loop=true;const g=ac.createGain();g.gain.value=0;const p=ac.createStereoPanner?ac.createStereoPanner():null;if(p)s.connect(g).connect(p).connect(audio.out);else s.connect(g).connect(audio.out);s.start();CH240.src=s;CH240.g=g;CH240.pan=p;CH240.idle=0}
+  CH240.g.gain.setTargetAtTime(vol*0.85,ac.currentTime,0.35);if(CH240.pan)CH240.pan.pan.setTargetAtTime(pan,ac.currentTime,0.25);
+  // stop the player after a while out of earshot, so it starts from the top next time
+  if(vol<=0.005){CH240.idle=(CH240.idle||0)+1;if(CH240.idle>60){try{CH240.src.stop()}catch(e){}CH240.src=null}}else CH240.idle=0}catch(e){window.__ch240e=String(e)}},150);
 
 function makeSweeper(){const g=new THREE.Group(),inner=new THREE.Group();inner.rotation.y=Math.PI/2;g.add(inner);
   const body=VMAT('#e8e9e4',50),dk=basic({color:0x26282c});
