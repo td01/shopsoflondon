@@ -1,0 +1,5 @@
+{
+  "sounds": [
+    {"id": "bricklane", "file": "bricklane.mp3", "type": "loop", "gain": 0.26, "when": {"streets": ["bl"], "inside": false}}
+  ]
+}
