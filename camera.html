@@ -2193,6 +2193,7 @@ const STORES=[{"st": "neal", "sg": 1, "id": "drmartens", "name": "Dr. Martens", 
   {"st": "dn", "sg": -1, "id": "w1ducksoupdn", "name": "Ducksoup", "a": 331.3, "w": 5, "panel": "#f4efe6", "ink": "#1d1d1f", "font": "serif", "addr": "41 Dean Street", "kind": "Wine bar", "depts": ["Wine bar"], "blurb": "Natural wine and small plates.", "url": "https://www.ducksoupsoho.co.uk"},
   {"st": "dn", "sg": -1, "id": "w1cytredn", "name": "Cây Tre", "a": 338.8, "w": 6, "panel": "#ffffff", "ink": "#1d1d1f", "font": "display", "addr": "42 Dean Street", "kind": "Vietnamese restaurant", "depts": ["Vietnamese restaurant"], "blurb": "Vietnamese cooking.", "url": "https://www.caytrerestaurant.co.uk"},
   {"st": "dn", "sg": -1, "id": "w1thegrouchoclubdn", "name": "The Groucho Club", "a": 358.0, "w": 6, "panel": "#111214", "ink": "#ffffff", "font": "serif", "addr": "45 Dean Street", "kind": "Members’ club", "depts": ["Members’ club"], "blurb": "Private members’ club.", "url": "https://www.thegrouchoclub.com"},
+  {"st": "dn", "sg": 1, "id": "w1sohohouse76dn", "name": "Soho House 76 Dean Street", "a": 258.6, "w": 7, "panel": "#111214", "ink": "#ffffff", "font": "serif", "addr": "76 Dean Street", "kind": "Members’ club", "depts": ["Members’ club"], "blurb": "Members’ club in a Georgian townhouse.", "url": "https://www.sohohouse.com"},
   {"st": "dn", "sg": -1, "id": "w1joethejuicedn", "name": "Joe & the Juice", "a": 364.0, "w": 5, "panel": "#111214", "ink": "#f7c6d0", "font": "display", "addr": "46 Dean Street", "kind": "Juice bar", "depts": ["Juice bar"], "blurb": "Juice and sandwiches.", "url": "https://www.joejuice.com"},
   {"st": "dn", "sg": -1, "id": "w1thefrenchhousedn", "name": "The French House", "a": 395.3, "w": 5, "panel": "#8b1a1a", "ink": "#ffffff", "font": "serif", "addr": "49 Dean Street", "kind": "Pub", "depts": ["Pub"], "blurb": "Pub where de Gaulle’s Free French met during the war.", "url": "https://www.frenchhousesoho.com"},
   {"st": "dn", "sg": -1, "id": "w1thegoldenliondn", "name": "The Golden Lion", "a": 411.3, "w": 5, "panel": "#1d3a2a", "ink": "#e9d9a8", "font": "serif", "addr": "51 Dean Street", "kind": "Pub", "depts": ["Pub"], "blurb": "Pub on Dean Street.", "url": "https://www.greeneking.co.uk/pubs/greater-london/golden-lion"},
@@ -6228,7 +6229,7 @@ function bldOnRoad217(b,G){const r=b.p&&b.p[0];if(!r||r.length<3)return false;le
   for(let x=x0+1;x<x1;x+=2.5)for(let z=z0+1;z<z1;z+=2.5){if(!inR(r,x,z))continue;if(roadAt217(x,z,1.5,null)||(cars.length&&inCar(x,z)&&inCar(x+1.5,z)&&inCar(x-1.5,z)&&inCar(x,z+1.5)&&inCar(x,z-1.5))){if(++n>=2)return true}}return false}
 function clearRun(S,a,sg,l0,dmax){try{for(let t=1;t<=dmax;t+=1){const p=P(S,a,sg*(l0+t),0);const h=frontHit(p.x,p.z,S.key);if(h===2)return dmax;if(h===1)return Math.max(0,t-0.6)}}catch(e){}return dmax}
 function gapDepth(g){const S=STREETS[g.st];if(S.half)return 24;if(g.st!=='ox')return 40;const c=(g.a0+g.a1)/2;return BLOCKS.some(o=>o.link&&o.st===g.st&&o.sg===g.sg&&Math.abs((o.a0+o.a1)/2-c)<32)?40:90}
-function buildBlock(b){b._bt=1;window.__CB240=b;window.__NEB=!!(UIF.b127&&LOWMEM&&b.district);EMIT_TAG=(typeof W1K!=='undefined'&&(W1K.includes(b.st)||b.st==='sx'))?b.st:null;EMIT_DY=(b.st==='us'&&b.type!=='gap'&&(()=>{const TR=terrTR();return TR&&b.sg===TR.sg&&terrOn((b.a0+b.a1)/2)})())?TERR_H:0;const sb_=UIF.b240?SET240(b):0,S_=sb_?STREETS[b.st]:null,h_=S_?HW(S_):0;if(sb_)S_.half=h_+sb_;window.__STOCK240=UIF.b240&&BL240.st.includes(b.st);let ci_=null;if(UIF.b240&&b.type==='store'&&b.panel&&b.ink)try{const lum_=h=>{const c=new THREE.Color(h);const f=v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b)},lp_=lum_(b.panel),li_=lum_(b.ink),cr_=(Math.max(lp_,li_)+0.05)/(Math.min(lp_,li_)+0.05);if(cr_<3){ci_=b.ink;b.ink=lp_>0.4?'#1d1d1f':'#f6f1e6';window.__INK240=(window.__INK240||0)+1}}catch(e){}const ml_=UIF.b240&&MALL240.includes(b.st)&&b.type!=='gap',pp_=b.panel,pi_=b.ink;if(ml_){window.__MALLB=1;if(b.type==='store'){b.panel='#f6f6f4';b.ink='#15161a'}}try{buildBlock0(b)}finally{window.__STOCK240=false;if(ci_!==null&&!(UIF.b240&&MALL240.includes(b.st)))b.ink=ci_;if(ml_){window.__MALLB=0;b.panel=pp_;b.ink=pi_}if(sb_)S_.half=h_;EMIT_TAG=null;EMIT_DY=0;window.__NEB=false;window.__CB240=null}}
+function buildBlock(b){b._bt=1;window.__CB240=b;window.__NEB=!!(UIF.b127&&LOWMEM&&b.district);EMIT_TAG=(typeof W1K!=='undefined'&&(W1K.includes(b.st)||b.st==='sx'))?b.st:null;EMIT_DY=(b.st==='us'&&b.type!=='gap'&&(()=>{const TR=terrTR();return TR&&b.sg===TR.sg&&terrOn((b.a0+b.a1)/2)})())?TERR_H:0;const sb_=UIF.b240?SET240(b):0,S_=sb_?STREETS[b.st]:null,h_=S_?HW(S_):0;if(sb_)S_.half=h_+sb_;window.__STOCK240=UIF.b240&&BL240.st.includes(b.st);let ci_=null;if(UIF.b240&&b.type==='store'&&b.panel&&b.ink)try{const lum_=h=>{const c=new THREE.Color(h);const f=v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b)},lp_=lum_(b.panel),li_=lum_(b.ink),cr_=(Math.max(lp_,li_)+0.05)/(Math.min(lp_,li_)+0.05);if(cr_<3){ci_=b.ink;b.ink=lp_>0.4?'#1d1d1f':'#f6f1e6';window.__INK240=(window.__INK240||0)+1}}catch(e){}const ml_=UIF.b240&&MALL240.includes(b.st)&&b.type!=='gap',pp_=b.panel,pi_=b.ink;if(ml_){window.__MALLB=1;if(b.type==='store'){b.panel='#f6f6f4';b.ink='#15161a'}}try{buildBlock0(b)}finally{window.__STOCK240=false;if(ci_!==null&&!(UIF.b240&&MALL240.includes(b.st)))b.ink=ci_;if(ml_){window.__MALLB=0;b.panel=pp_;b.ink=pi_}try{if(UIF.b240&&clubKind240(b))club240(b)}catch(e){console.warn('club240',e)}if(sb_)S_.half=h_;EMIT_TAG=null;EMIT_DY=0;window.__NEB=false;window.__CB240=null}}
 
 /* ---- projecting blade signs ---- */
 const BLADE_REAL=/^(Foyles|Hamleys|Liberty|Fortnum & Mason|Hatchards|James Smith & Sons|Paxton & Whitfield|Lock & Co\. Hatters|Berry Bros\. & Rudd|Floris|D\.R\. Harris|Truefitt & Hill|John Lobb|Waterstones Piccadilly|Cordings|Swaine Adeney Brigg|Benson & Clegg|Davidoff of London|James J\. Fox|Macari.s|Forbidden Planet|The Tintin Shop|Pollock.s Toy Shop|Cheaney|Penhaligon.s|Ladurée|Twinings|Whittard|Neal.s Yard Remedies|Algerian Coffee Stores|Old Spitalfields Market)$/;
@@ -9984,7 +9985,7 @@ function poseSK(e,c,ph,mv,o){const b=e.ob.bones,L=S.L,P=e.P,t=performance.now()/
     b['upLeg'+sd].rotation.set(hip,0,sd==='L'?0.012:-0.012);b['leg'+sd].rotation.set(knee,0,0);b['foot'+sd].rotation.set(foot,0,0)});if(UIF.b240){if(walk)legs241(b,e,c,P,ph,mv,v,m);else{if(b.coat)b.coat.scale.set(1,1,1);b.upLegL.scale.set(1,1,1);b.upLegR.scale.set(1,1,1);b.legL.scale.set(1,1,1);b.legR.scale.set(1,1,1)}}
   [['L',1,0],['R',-1,Math.PI]].forEach(([s_,sd,oo])=>{const s1=Math.sin(q+oo);let sh,el,out=v.out;
     const hold=P.hold&&P.hold.side===sd,strap=P.bag&&P.bag.t==='tote'&&P.bag.side===sd;
-    if(c.throw>=0&&sd===1){sh=0.6-1.25*c.throw;el=-0.45;out=0.12}else if(c.holdUp){sh=-0.7;el=-1.85;out=0.32}else if(c.selfie&&sd>0){sh=-1.3;el=-0.85;out=0.3}else if(c.snap){sh=-1.45;el=-0.6;out=0.04}
+    if(UIF.b240&&c.arm232&&c.__perf240){const a_=c.arm232[sd>0?0:1];sh=a_[0];el=a_[1];out=a_[2]}else if(c.throw>=0&&sd===1){sh=0.6-1.25*c.throw;el=-0.45;out=0.12}else if(c.holdUp){sh=-0.7;el=-1.85;out=0.32}else if(c.selfie&&sd>0){sh=-1.3;el=-0.85;out=0.3}else if(c.snap){sh=-1.45;el=-0.6;out=0.04}
     else if(c.map&&(!UIF.b240||c.mapUp)){sh=c.point&&sd>0?-1.1:-0.75;el=c.point&&sd>0?-0.55:-1.05;out=c.point&&sd>0?0.3:0.12}else if(c.jog){sh=-0.65*s1*m-0.25;el=-1.55;out=0.1}
     else if(c.pint&&sd===1){sh=c.sip?-1.15:-0.3;el=c.sip?-2.1:-1.45;out=0.06}else if((c.eat||c.clip)&&sd===1){sh=-0.3;el=-1.45;out=0.06}else if(c.inst==='trumpet'){sh=-0.85;el=-2.25;out=0.1}else if(c.clap){const k_=Math.abs(Math.sin(performance.now()/170+c.H*40));sh=-0.5;el=-1.2;out=-0.1+0.14*k_}else if(c.book){sh=-0.42;el=-1.25;out=0.14}
     else if(c.push){sh=c.pram?-0.95:-0.74;el=c.pram?-0.25:-0.3;out=c.pram?0.02:0.04}else if(pose==='seat'&&c.selfProp){const cy=((t*0.95+(e.seed||0)*3)%1);const pu=cy<0.45?cy/0.45:1-(cy-0.45)/0.55;sh=0.32-0.62*Math.sin(pu*Math.PI/2)*(mv>0.04?1:0.2);el=-0.3-0.25*pu;out=0.3}else if(pose==='seat'){sh=-0.15;el=-0.55}else if(pose==='bike'){sh=-1.05;el=-0.2;out=0.04}
@@ -10050,7 +10051,7 @@ function nearDraw(e,root,c,ph,mv,o){e.f=S.frame;S.n++;{const ce=camera.position,
 function draw(root,c,ph,mv,o){if(!S.on||!ok(c))return null;const ce=camera.position,ddx=root.elements[12]-ce.x,ddz=root.elements[14]-ce.z,dd=Math.sqrt(ddx*ddx+ddz*ddz);
   let e=S.near.get(c);const wasNear=!!e&&e.f===S.frame-1,wasFar=c.__skFar===S.frame-1;
   let want=wasNear?dd<(LM?32:54):dd<(wasFar?(LM?22:39):(LM?26:45));const LK=S.lk;if(LK){let k_=c.__lk;if(!k_||k_.id!==LK.id){let mn=dd;for(const p_ of LK.pts){const x_=root.elements[12]-p_.x,z_=root.elements[14]-p_.z,d_=Math.sqrt(x_*x_+z_*z_);if(d_<mn)mn=d_}const nr=wasNear||(mn<48&&LK.n<LK.max);if(nr)LK.n++;k_=c.__lk={id:LK.id,near:nr}}if(LK.live&&!k_.near&&dd<45&&LK.n<LK.max){k_.near=true;LK.n++}want=k_.near}
-  if(!LK&&want&&!wasNear&&S.n>=S.max&&!c.__keep240)want=false;if(!LK&&want&&wasNear&&S.n>=Math.round(S.max*1.6)&&!c.__keep240)want=false;
+  if(c.__perf240&&dd<(LM?45:85))want=true;if(!LK&&want&&!wasNear&&S.n>=S.max&&!c.__keep240)want=false;if(!LK&&want&&wasNear&&S.n>=Math.round(S.max*1.6)&&!c.__keep240)want=false;
   if(want){if(!e&&(LK||S.bn<(S.fast?3:1))){S.bn++;try{const P=toP(c);const ob=buildPerson(P,LM?Math.min(S.L,2):S.L);if(LM){const gg=ob.mesh.geometry;for(const k in gg.attributes)gg.attributes[k].onUpload(function(){this.array=null});if(gg.index)gg.index.onUpload(function(){this.array=null})}if(!S.group){S.group=new THREE.Group();S.group.name='skp';scene.add(S.group)}ob.mesh.matrixAutoUpdate=false;S.group.add(ob.mesh);e={ob,P,look:Math.random()*10,seed:Math.random(),f:0};S.near.set(c,e)}catch(err){c.__skFail=1;console.warn('skp',err);return null}}
     if(e)return nearDraw(e,root,c,ph,mv,o)}
   const r_=drawFar(root,c,ph,mv,o);if(r_){c.__skFar=S.frame;return r_}
@@ -10393,8 +10394,8 @@ function updatePeople3D(dt){try{if(UIF.b154){const W=({drizzle:0.35,rain:0.62,st
   if(PEOPLE217.off){try{[...BUSKERS,...VENDORS].forEach(o=>{if(o&&o.sp)o.sp.material.visible=false})}catch(e){}}
   if(!inside&&!PEOPLE217.off){
     // buskers, flower sellers, magazine sellers in their red tabards, stall holders: standing, facing the street
-    const still=(o,kind)=>{if(!o.sp)return;o.sp.material.visible=false;if(!o.sp.visible||(nf>=lim&&o.yaw232==null))return;const pp=o.sp.position;const d=vis(pp.x,pp.z);if(d<0)return;const c=p3Still(o,kind);
-      const Lv=SFR(o.S,o.a).L,sl=-(Math.sign(o.l)||1);let yaw=Math.atan2(Lv.x*sl,Lv.z*sl);if(UIF.b173&&o.who&&o.who.wx<1e5){const dy_=Math.atan2(o.who.wx-pp.x,o.who.wz-pp.z);let dd=dy_-yaw;dd=Math.atan2(Math.sin(dd),Math.cos(dd));yaw+=Math.max(-0.9,Math.min(0.9,dd))}if(o.yaw232!=null)yaw=o.yaw232;_rootM.makeRotationY(yaw).setPosition(pp.x,0.13+(o.y232||0),pp.z);p3Figure(_rootM,c,(performance.now()/4000)%1,0,cnt,{lod:d>LODD});nf++};
+    const still=(o,kind)=>{if(!o.sp)return;o.sp.material.visible=false;if(!o.sp.visible||(nf>=lim&&o.yaw232==null))return;const pp=o.sp.position;const d=vis(pp.x,pp.z);if(d<0)return;const c=p3Still(o,kind);let pm_=false;if(UIF.b240)try{pm_=perfMove240(o,c,kind)}catch(e){}
+      const Lv=SFR(o.S,o.a).L,sl=-(Math.sign(o.l)||1);let yaw=Math.atan2(Lv.x*sl,Lv.z*sl);if(UIF.b173&&o.who&&o.who.wx<1e5){const dy_=Math.atan2(o.who.wx-pp.x,o.who.wz-pp.z);let dd=dy_-yaw;dd=Math.atan2(Math.sin(dd),Math.cos(dd));yaw+=Math.max(-0.9,Math.min(0.9,dd))}if(o.yaw232!=null)yaw=o.yaw232;_rootM.makeRotationY(yaw+(pm_?o._sw240:0)).setPosition(pp.x,0.13+(o.y232||0)+(pm_?o._bob240:0),pp.z);p3Figure(_rootM,c,(performance.now()/4000)%1,0,cnt,{lod:pm_?d>(LOWMEM?40:75):d>LODD});nf++};
     BUSKERS.forEach(b=>still(b,b.kind||(b.sax?'sax':'guitar')));VENDORS.forEach(v=>still(v,v.kind));
     // at Christmas, a carol choir outside Selfridges: two rows in long robes, song books up, swaying a little
     if(UIF.b181&&SNOWG.kids&&ENV.weather==='snow'&&!inside){SNOWG.kids.forEach((k,i)=>{if(!k.pos)return;if(!k.c3){k.c3=p3Person(1.12+i*0.09,'child');k.c3.pose='stand';k.c3.cloth='puffer';k.c3.hem=0.44}
@@ -12457,7 +12458,7 @@ function sxShot240(id,gain,pan){const ac=audio.ctx,b=SX240.buf[id];if(!ac||!b)re
 function sxAmb240(v){if(!SX240.buf.siren_near)return false;if(!v._sx240){v._sx240={n:null,next:0};SX240.amb.push(v)}return true}
 function sxFar240(){const b=SX240.buf.siren_far;if(!b||Math.random()>0.6)return null;SX240.log.far++;return b}
 setInterval(()=>{try{if(typeof UIF==='undefined'||!UIF.b240||typeof audio==='undefined'||typeof BUSKERS==='undefined')return;const ac=audio.ctx;
-  const stopG=()=>{if(SX240.g){try{SX240.g.s.stop()}catch(e){}SX240.g=null}window.__gtrNear240=false;SX240.gv=0};
+  const stopG=()=>{if(SX240.b){try{SX240.b.s.stop()}catch(e){}SX240.b=null}if(SX240.g){try{SX240.g.s.stop()}catch(e){}SX240.g=null}window.__gtrNear240=false;SX240.gv=0};
   if(!ac||!audio.on){stopG();SX240.amb.forEach(v=>{try{if(v._sx240&&v._sx240.n)v._sx240.n.s.stop()}catch(e){}v._sx240=null});SX240.amb.length=0;return}
   ['siren_near','moto_pass_1','moto_pass_2'].forEach(sxNeed240);if(typeof LOWMEM==='undefined'||!LOWMEM)sxNeed240('siren_far');
   const T=ac.currentTime,c=camPos(),inside=!!st.inside;
@@ -12468,8 +12469,16 @@ setInterval(()=>{try{if(typeof UIF==='undefined'||!UIF.b240||typeof audio==='und
   if(vol>0.002&&!SX240.g){const s=ac.createBufferSource();s.buffer=gb;s.loop=true;const g=ac.createGain();g.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2000;const pn=ac.createStereoPanner?ac.createStereoPanner():null;
     if(pn)s.connect(lp).connect(g).connect(pn).connect(audio.out);else s.connect(lp).connect(g).connect(audio.out);s.start(0,Math.random()*gb.duration);SX240.g={s,g,lp,pn,idle:0}}
   if(SX240.g){const G=SX240.g;G.g.gain.setTargetAtTime(vol*0.8,T,0.25);G.lp.frequency.setTargetAtTime(1400+15000*Math.pow(vol,1.3),T,0.25);if(G.pn&&bp)G.pn.pan.setTargetAtTime(sxPan240(bp.x-c.x,bp.z-c.z,bd)*Math.min(1,bd/6),T,0.15);
-    if(vol<=0.002){if(++G.idle>40)stopG()}else G.idle=0}
+    if(vol<=0.002){if(++G.idle>40){try{G.s.stop()}catch(e){}SX240.g=null}}else G.idle=0}
   window.__gtrNear240=vol>0.12;SX240.gv=vol;
+  // the band: a recording, if one has been added as sfx/street/band.mp3 (until then the generated band plays)
+  try{if(typeof BAND!=='undefined'&&BAND&&BAND.pos){const dx=BAND.pos.x-c.x,dz=BAND.pos.z-c.z,d=Math.hypot(dx,dz);if(d<190)sxNeed240('band');const bb=SX240.buf.band;
+    if(bb){if(window.__BANDA&&window.__BANDA.g)window.__BANDA.g.gain.value=0;let v=inside?0:Math.pow(Math.max(0,Math.min(1,1-(d-7)/85)),1.6);
+      if(v>0.002&&!SX240.b){const s=ac.createBufferSource();s.buffer=bb;s.loop=true;const g=ac.createGain();g.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2000;const pn=ac.createStereoPanner?ac.createStereoPanner():null;
+        if(pn)s.connect(lp).connect(g).connect(pn).connect(audio.out);else s.connect(lp).connect(g).connect(audio.out);s.start(0,Math.random()*bb.duration);SX240.b={s,g,lp,pn,idle:0}}
+      if(SX240.b){const G=SX240.b;G.g.gain.setTargetAtTime(v*0.9,T,0.3);G.lp.frequency.setTargetAtTime(1200+15500*Math.pow(v,1.3),T,0.3);if(G.pn)G.pn.pan.setTargetAtTime(sxPan240(dx,dz,d)*Math.min(1,d/8),T,0.15);
+        if(v<=0.002){if(++G.idle>40){try{G.s.stop()}catch(e){}SX240.b=null}}else G.idle=0}
+      SX240.bv=v}}}catch(e){}
   // ambulances
   for(let i=SX240.amb.length-1;i>=0;i--){const v=SX240.amb[i],A=v._sx240;if(!A||v.kill||!vehicles.includes(v)){if(A&&A.n){try{A.n.g.gain.setTargetAtTime(0,T,0.3);A.n.s.stop(T+1.5)}catch(e){}}v._sx240=null;SX240.amb.splice(i,1);continue}
     const p=v.m.position,dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz),lv=Math.pow(Math.max(0,Math.min(1,1-(d-10)/120)),1.6)*0.85*(inside?0.3:1);
@@ -12515,8 +12524,87 @@ function sax240(put,U,T,S,RZ,H,dep,shY,lod){const G=[0.95,0.76,0.33],G2=[0.8,0.6
   put('limb',U().multiply(T(0.145*H,shY-0.205*H,z+0.012*H)).multiply(RZ(0.1)).multiply(S(0.022*H,0.1*H,0.022*H)),G);
   put('sph',U().multiply(T(0.147*H,shY-0.195*H,z+0.012*H)).multiply(S(0.043*H,0.014*H,0.043*H)),G);
   if(!lod)for(let i=0;i<5;i++)put('sph',U().multiply(T((0.043+i*0.011)*H,shY-(0.06+i*0.05)*H,z+0.016*H)).multiply(S(0.009*H,0.009*H,0.005*H)),G2)}
+/* performers move: a sway and a bounce on the beat, strumming, drumming, a singer at the mic, bowing, mallets */
+function perfMove240(o,c,kind){const K=['guitar','sax','sing','drum','violin','cello','pan'];if(!K.includes(kind)){o._sw240=o._bob240=0;return false}
+  if(o._ph240==null){o._ph240=Math.random()*6.28;o._a0=c.arm232?c.arm232.map(a=>a.slice()):null;c.__keep240=true;c.__perf240=true;c.phone=c.cup=false}
+  const t=performance.now()/1000,b=t*2*Math.PI*(o.band?1.87:1.5),ph=o._ph240,s1=Math.sin(b/2+ph),s2=Math.sin(b+ph),s4=Math.sin(b*2+ph);
+  o._sw240=0;o._bob240=0;
+  if(kind==='guitar'){o._sw240=0.09*s1;o._bob240=0.014*Math.abs(s2)}
+  else if(kind==='sax'){o._sw240=0.12*s1;o._bob240=0.016*Math.abs(s1)}
+  else if(kind==='sing'){o._sw240=0.14*s1;o._bob240=0.02*Math.abs(s2);c.arm232=[[-0.2+0.12*s2,-0.5-0.15*s2,0.16],[-0.95,-1.8,0.04]]}
+  else if(kind==='drum'){o._bob240=0.012*Math.abs(s2);c.arm232=[[-0.5+0.3*s4,-1.2-0.12*s4,0.14],[-0.5-0.3*Math.sin(b*2+ph+0.9),-1.2,0.14]]}
+  else if(kind==='pan'&&o._a0){const A=o._a0;c.arm232=[[A[0][0]+0.16*s4,A[0][1],A[0][2]],[A[1][0]-0.16*s4,A[1][1],A[1][2]]];o._bob240=0.012*Math.abs(s2)}
+  else if((kind==='violin'||kind==='cello')&&o._a0){const A=o._a0,k=Math.sin(t*2.6+ph);c.arm232=[[A[0][0]+0.1*k,A[0][1]-0.12*k,A[0][2]],A[1]];o._sw240=0.05*Math.sin(t*1.3+ph)}
+  return true}
 
 function stepK240(){let dn=22;try{const S_=STREETS[st.street];dn=S_._dn240||22}catch(e){}return dn>=28?0.85:0.7}
+/* ---- 15 Dec: the Soho House clubs have discreet doors, not shopfronts (owner's reference photos) ----
+   40 Greek Street: sage-green painted front, dark door in a slim white doorcase, no sign.
+   76 Dean Street: dark brick, a white classical doorcase with a sage six-panel door numbered 76, black railings.
+   Shoreditch House (Ebor Street): charcoal ground floor, bronze glazed double doors under a transom, a round column, bronze windows with pale curtains. */
+function clubKind240(b){if(!b||!b.name)return null;if(b.name==='Shoreditch House')return 'shoreditch';if(b.name==='Soho House'&&b.st==='gk')return 'greek';if(b.id==='w1sohohouse76dn')return 'dean';return null}
+function clubTex240(w,h,draw,lit,tint){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);try{t.anisotropy=ANISO}catch(e){}return basic({map:t,color:tint||(lit?0xffffff:0xc4c4c4)})}
+function club240(b){const kind=clubKind240(b);if(!kind)return;const S=STREETS[b.st],sg=b.sg,a0=b.a0,a1=b.a1,c=(a0+a1)/2,O=0.5;
+  // x runs left to right as you face the building from the street, whichever side of the street it is on
+  const m=sg>0?-1:1,X=(x0,x1)=>m>0?[c+x0,c+x1]:[c-x1,c-x0];
+  const box=(col,x0,x1,y0,h,out,dep)=>{const q=X(x0,x1);faceBox(col,S,sg,q[0],q[1],y0,h,out,dep)};
+  const pl=(mat,x0,x1,y0,h,out)=>{const q=X(x0,x1);emit(mat,PG(x1-x0,h),faceM(S,sg,q[0],q[1],y0,h,out))};
+  const hw=(a1-a0)/2;
+  if(kind==='greek'){const W='#a4ad98',W2='#98a18c',WH='#efeee6';
+    box(W,-hw,hw,0,6.1,0,O);box('#b3baa7',-hw,hw,5.72,0.38,O,0.07);box('#959e89',-hw,hw,0,0.3,O,0.04);
+    // the door: dark, in a slim white doorcase with a flat hood
+    box('#1f2528',-0.6,0.6,0.08,2.95,O,0.03);box('#2a3135',-0.5,0.5,0.14,2.2,O+0.03,0.02);box('#171b1d',-0.5,0.5,2.42,0.5,O+0.03,0.015);
+    [-1,1].forEach(s=>{const x=s*0.74;box(WH,x-0.1,x+0.1,0,3.02,O,0.13);box(WH,x-0.13,x+0.13,0,0.3,O,0.16);box(WH,x-0.125,x+0.125,1.42,0.12,O,0.16);box(WH,x-0.13,x+0.13,2.9,0.12,O,0.17)});
+    box('#e3e2d9',-1.02,1.02,3.02,0.1,O,0.3);box('#3a3d3f',-1.04,1.04,3.12,0.035,O,0.32);
+    box('#c9c5ba',-0.62,0.62,0,0.08,O,0.34);box('#b08d4a',0.42,0.46,1.18,0.1,O+0.05,0.03);
+    // a panelled service door to one side, a plain recess to the other
+    box('#8e9783',-3.22,-1.9,0,3.42,O,0.03);box(W2,-3.16,-1.96,0.06,2.56,O+0.03,0.03);box('#a0a994',-3.16,-1.96,2.7,0.62,O+0.03,0.03);
+    [[-3.08,-2.62],[-2.5,-2.04]].forEach(([x0,x1])=>{box('#8f9884',x0,x1,0.3,0.95,O+0.06,0.012);box('#8f9884',x0,x1,1.4,1.05,O+0.06,0.012)});
+    box('#8a7448',-1.78,-1.64,1.2,0.42,O,0.03);
+    box('#8a937e',1.62,2.86,0.12,2.95,O,0.02);box('#939c87',1.7,2.78,0.2,2.75,O+0.02,0.02);[[1.78,2.2],[2.28,2.7]].forEach(([x0,x1])=>{box('#899279',x0,x1,0.4,0.9,O+0.04,0.01);box('#899279',x0,x1,1.45,1.3,O+0.04,0.01)})}
+  else if(kind==='dean'){const BR='#52473f',WH='#f1efe6',BK='#232325';
+    box(BR,-hw,hw,0,6.1,0,O);for(let i=0;i<9;i++)box(i%2?'#594d44':'#4b413a',-hw,hw,0.62+i*0.6,0.3,O,0.006);
+    box('#ebe9e1',-hw,-1.2,0,0.58,O,0.05);box('#ebe9e1',1.2,hw,0,0.58,O,0.05);
+    // the doorcase: pilasters on dark bases, scrolled capitals, entablature, cornice and a lead hood
+    [-1,1].forEach(s=>{const x=s*0.98;box(WH,x-0.19,x+0.19,0.36,2.62,O,0.17);box(BK,x-0.23,x+0.23,0,0.36,O,0.21);box(BK,x-0.26,x+0.26,0,0.14,O,0.25);
+      box(WH,x-0.24,x+0.24,2.98,0.17,O,0.21);box('#e2e0d6',x-0.27,x-0.15,3.0,0.13,O+0.21,0.03);box('#e2e0d6',x+0.15,x+0.27,3.0,0.13,O+0.21,0.03)});
+    box(WH,-1.24,1.24,3.15,0.2,O,0.2);box('#e8e6dd',-1.24,1.24,3.35,0.26,O,0.17);box(WH,-1.3,1.3,3.61,0.1,O,0.24);for(let i=0;i<11;i++)box('#dcdad0',-1.2+i*0.232,-1.12+i*0.232,3.71,0.07,O,0.3);
+    box(WH,-1.42,1.42,3.78,0.13,O,0.4);box('#2c2c2e',-1.46,1.46,3.91,0.09,O,0.42);box('#1c1c1e',-1.4,1.4,4.0,0.34,O,0.3);
+    box('#e9e7de',-0.8,0.8,0.1,2.98,O,0.03);
+    const door=clubTex240(256,512,(g,w,h)=>{g.fillStyle='#7c9286';g.fillRect(0,0,w,h);const P=(x,y,pw,ph)=>{g.fillStyle='#6d8378';g.fillRect(x,y,pw,ph);g.fillStyle='#86998e';g.fillRect(x+7,y+7,pw-14,ph-14);g.strokeStyle='rgba(40,60,52,.55)';g.lineWidth=2;g.strokeRect(x+7,y+7,pw-14,ph-14)};
+      [26,138].forEach(x=>{P(x,26,92,62);P(x,112,92,150);P(x,286,92,62);P(x,372,92,116)});
+      g.fillStyle='#1d2422';g.font='500 30px Georgia,serif';g.textAlign='center';g.fillText('76',128,98);
+      g.fillStyle='#151517';g.beginPath();g.arc(128,304,13,0,7);g.fill();g.fillStyle='#3a3a3d';g.beginPath();g.arc(125,301,5,0,7);g.fill();
+      g.fillStyle='#a98c4c';g.beginPath();g.arc(14,196,4,0,7);g.arc(14,452,4,0,7);g.fill()});
+    pl(door,-0.72,0.72,0.14,2.88,O+0.035);
+    box('#d3cfc5',-1.3,1.3,0,0.14,O,0.62);box('#c6c2b8',-1.5,1.5,0,0.06,O,0.86);
+    // area railings either side
+    [-1,1].forEach(s=>{const xa=s*1.42,xb=s*(hw-0.08),lo=Math.min(xa,xb),hi=Math.max(xa,xb);box(BK,lo,hi,1.06,0.045,O+0.5,0.035);box(BK,lo,hi,0.16,0.04,O+0.5,0.035);box('#3a3a3c',lo,hi,0,0.16,O+0.42,0.2);
+      for(let x=lo+0.09;x<hi-0.02;x+=0.17){box(BK,x-0.013,x+0.013,0.16,1.02,O+0.505,0.026);box(BK,x-0.02,x+0.02,1.18,0.07,O+0.5,0.035)}
+      box(BK,xa-0.045,xa+0.045,0.16,1.2,O+0.49,0.09);box(BK,xa-0.07,xa+0.07,1.36,0.13,O+0.47,0.13);box(BK,xa-0.03,xa+0.03,1.49,0.09,O+0.5,0.06);
+      box(BK,xa-0.02,xa+0.02,0.6,0.04,O,0.5)})}
+  else{const CH='#3a3f47',CH2='#434850',BZ='#5b4332';
+    box(CH,-hw,hw,0,6.2,0,O);box(CH2,-hw,hw,4.25,1.95,O,0.07);box('#2f333a',-hw,hw,4.18,0.08,O,0.1);box('#33373e',-hw,hw,0,0.22,O,0.03);
+    // bronze glazed double doors under a transom, lit from the lobby
+    const doors=clubTex240(384,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#3a2c20');gr.addColorStop(.35,'#6b4a2c');gr.addColorStop(1,'#2b2523');g.fillStyle=gr;g.fillRect(0,0,w,h);
+      const rg=g.createRadialGradient(w/2,150,4,w/2,150,150);rg.addColorStop(0,'rgba(255,214,140,.95)');rg.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=rg;g.fillRect(0,40,w,260);
+      g.fillStyle='rgba(40,70,140,.35)';g.fillRect(60,230,264,150);
+      g.strokeStyle=BZ;g.fillStyle=BZ;g.fillRect(0,0,w,10);g.fillRect(0,96,w,12);g.fillRect(0,h-34,w,34);g.fillRect(0,0,10,h);g.fillRect(w-10,0,10,h);g.fillRect(w/2-9,96,18,h);
+      g.lineWidth=5;for(let i=1;i<6;i++){const x=i*w/6;g.beginPath();g.moveTo(x,10);g.lineTo(x,96);g.stroke()}
+      [[10,w/2-9],[w/2+9,w-10]].forEach(([x0,x1])=>{for(let i=1;i<3;i++){const x=x0+(x1-x0)*i/3;g.beginPath();g.moveTo(x,108);g.lineTo(x,h-34);g.stroke()}for(let j=1;j<6;j++){const y=108+(h-142)*j/6;g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke()}})},true);
+    box('#4a3628',-1.3,1.3,0,3.75,O,0.04);pl(doors,-1.2,1.2,0.06,3.62,O+0.045);
+    emit(VCMAT,new THREE.CylinderGeometry(0.19,0.19,4.18,14),new THREE.Matrix4().setPosition(P(S,c-sg*1.62,sg*(HW(S)-O-0.3),2.09)),new THREE.Color('#353a42'));
+    emit(VCMAT,new THREE.CylinderGeometry(0.19,0.19,4.18,14),new THREE.Matrix4().setPosition(P(S,c+sg*1.62,sg*(HW(S)-O-0.3),2.09)),new THREE.Color('#353a42'));
+    // bronze-framed windows with pale curtains
+    const win=clubTex240(256,384,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0);for(let i=0;i<=8;i++)gr.addColorStop(i/8,i%2?'#cfd3cf':'#e2e4df');g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle='rgba(60,80,110,.18)';g.fillRect(0,0,w,h);
+      g.strokeStyle=BZ;g.lineWidth=7;g.strokeRect(3,3,w-6,h-6);g.lineWidth=4;for(let i=1;i<3;i++){g.beginPath();g.moveTo(i*w/3,0);g.lineTo(i*w/3,h);g.stroke()}for(let j=1;j<7;j++){g.beginPath();g.moveTo(0,j*h/7);g.lineTo(w,j*h/7);g.stroke()}},false,0x8f8f8f);
+    const wins=[];for(let x=-2.0;x-2.5>-hw+0.6;x-=2.75)wins.push([x-2.55,x]);for(let x=7.2;x+2.55<hw-0.6;x+=2.75)wins.push([x,x+2.55]);
+    wins.forEach(([x0,x1])=>{box('#4a3628',x0-0.05,x1+0.05,0.3,3.5,O,0.03);pl(win,x0,x1,0.35,3.4,O+0.035)});
+    // a brick pier, then a flat service door with a louvre
+    box('#3f444c',1.9,2.6,0,4.18,O,0.09);box('#40454d',2.9,5.0,0,3.2,O,0.03);box('#2d3138',2.9,5.0,3.2,0.05,O,0.04);box('#b9bcc0',3.1,3.16,1.25,0.2,O+0.03,0.04);
+    for(let i=0;i<16;i++)box(i%2?'#30343b':'#454a52',5.3,6.3,0.5+i*0.17,0.17,O,0.02+0.012*(i%2));
+    box('#e8e8e6',4.1,4.3,5.0,0.2,O+0.07,0.16);box('#22252a',5.0,5.7,4.95,0.4,O+0.07,0.02)}}
+
 function makeSweeper(){const g=new THREE.Group(),inner=new THREE.Group();inner.rotation.y=Math.PI/2;g.add(inner);
   const body=VMAT('#e8e9e4',50),dk=basic({color:0x26282c});
   const wheels=[vWheel(inner,1.0,-0.55,0.3),vWheel(inner,1.0,0.55,0.3),vWheel(inner,-0.95,-0.55,0.3),vWheel(inner,-0.95,0.55,0.3)];
