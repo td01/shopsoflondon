@@ -10,7 +10,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
 .wm{white-space:nowrap;font-family:"Anton","Arial Narrow",sans-serif;font-weight:900;font-size:26px;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;line-height:1}
 .wm b{color:var(--sodium);font-weight:900}
-.wm img{display:block;height:36px;width:auto;max-width:62vw;object-fit:contain}
+.wm img{display:block;height:52px;width:auto;max-width:62vw;object-fit:contain}
 .top .cta{margin-left:auto;background:var(--sodium);color:var(--onsod);text-decoration:none;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;white-space:nowrap}
 .top .cta:hover{background:var(--sodium2)}
 .hero{display:block;position:relative;text-decoration:none;color:#fff;border-radius:22px;overflow:hidden;margin-top:18px;aspect-ratio:16/8;min-height:340px;max-height:620px;background:#1D1313;isolation:isolate}
@@ -63,7 +63,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);color:var(--muted);font-
 footer a{color:inherit;text-decoration:underline}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:24px 36px}
 [hidden]{display:none!important}
-@media (max-width:640px){.hero{aspect-ratio:auto;min-height:440px}.hero::after{background:linear-gradient(0deg,rgba(19,10,9,.9) 0%,rgba(19,10,9,.45) 55%,rgba(19,10,9,.1))}.top .cta{padding:8px 13px;font-size:13px}.wm{font-size:22px}.wm img{height:26px}.hero .btn{font-size:21px;padding:15px 28px}.tools{position:static}}
+@media (max-width:640px){.hero{aspect-ratio:auto;min-height:440px}.hero::after{background:linear-gradient(0deg,rgba(19,10,9,.9) 0%,rgba(19,10,9,.45) 55%,rgba(19,10,9,.1))}.top .cta{padding:8px 13px;font-size:13px}.wm{font-size:22px}.wm img{height:44px}.hero .btn{font-size:21px;padding:15px 28px}.tools{position:static}}
 @media (prefers-reduced-motion:reduce){.hero img,.hero .btn i{transition:none}}
 .top .wrap{flex-wrap:wrap;row-gap:8px}
 .nav{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:14px;font-weight:700}
@@ -108,5 +108,5 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px}
 
 /* 17 Dec, brand brief v2 */
 .wm img{border-radius:0}
-footer .flogo{display:block;height:20px;width:auto;margin:0 0 14px}
+footer .flogo{display:block;height:64px;width:auto;margin:0 0 14px}
 .hero h1,h1,h2{line-height:1.02}
