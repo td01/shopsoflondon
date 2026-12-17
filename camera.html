@@ -1466,6 +1466,7 @@ body.uf-b237 .bigplate::after{content:"";position:absolute;inset:7px;border:2.5p
 body.uf-b237 .bigplate::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:linear-gradient(115deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,0) 26%),radial-gradient(ellipse at 5% 98%,rgba(120,100,70,.22),transparent 38%),radial-gradient(ellipse at 97% 4%,rgba(120,100,70,.15),transparent 32%),radial-gradient(ellipse at 62% 106%,rgba(90,80,60,.13),transparent 30%)}
 body.uf-b237 .bigplate small{margin:20px -40px 0;padding:12px 40px 18px}
 @media (max-width:700px){body.uf-b237 .bigplate{padding:18px 26px 0}body.uf-b237 .bigplate::after{inset:5px;border-width:2px;border-radius:8px}body.uf-b237 .bigplate small{margin:12px -26px 0;padding:9px 26px 13px}body.uf-b237 .bigplate.nob240{padding-bottom:18px!important}}
+html.op240 .loader.n137 .l137{width:min(640px,calc(100% - 40px))!important}html.op240 .loader.n137 .l137 .sol{max-width:100%!important}html.op240 .loader.n137 .l137 .l7meta{width:min(420px,100%);margin:0 auto}
 </style>
 
 <div class="app" id="app">
@@ -2044,7 +2045,7 @@ const STORES=[{"st": "neal", "sg": 1, "id": "drmartens", "name": "Dr. Martens", 
   {"st": "la", "sg": -1, "id": "reisscg", "name": "Reiss", "a": 282.7, "w": 12, "panel": "#111214", "ink": "#ffffff", "font": "serif", "addr": "Long Acre", "kind": "Fashion", "depts": ["Tailoring", "Dresses", "Knitwear"], "blurb": "Modern tailoring.", "url": "https://www.reiss.com"},
   {"st": "la", "sg": -1, "id": "geoxcg", "name": "Geox", "a": 299.4, "w": 10, "panel": "#111214", "ink": "#ffffff", "font": "display", "addr": "104–106 Long Acre", "kind": "Shoes", "depts": ["Shoes", "Trainers", "Jackets"], "blurb": "Breathable shoes and jackets.", "url": "https://www.geox.com/en-GB/"},
   {"st": "la", "sg": -1, "id": "rbcg", "name": "Russell & Bromley", "a": 378.2, "w": 14, "panel": "#f2efe8", "ink": "#1d1d1f", "font": "serif", "addr": "Long Acre", "kind": "Shoes & bags", "depts": ["Women", "Men", "Bags"], "blurb": "British shoes and bags.", "url": "https://www.russellandbromley.co.uk"},
-  {"st": "la", "sg": -1, "id": "rodeodoughnuts", "name": "Rodeo Doughnuts", "a": 404.3, "w": 7, "panel": "#ff5fa2", "ink": "#111214", "font": "display", "addr": "78 Long Acre", "kind": "Doughnuts", "depts": ["Doughnuts", "Coffee"], "blurb": "Doughnuts and coffee.", "url": "https://rodeodoughnuts.com"},
+  {"st": "la", "sg": -1, "id": "rodeodoughnuts", "name": "Rodeo Doughnuts", "a": 404.3, "w": 7, "panel": "#ff5fa2", "ink": "#111214", "font": "display", "addr": "78 Long Acre", "kind": "Doughnuts", "depts": ["Doughnuts", "Coffee"], "blurb": "Doughnuts and coffee.", "url": "https://rodeo.co.uk/"},
   {"st": "la", "sg": 1, "id": "arketcg", "name": "ARKET", "a": 172.9, "w": 16, "panel": "#f2efe8", "ink": "#111214", "font": "display", "addr": "27–29 Long Acre", "kind": "Fashion & home", "depts": ["Women", "Men", "Kids", "Home"], "blurb": "Modern-day market: clothing, home and café.", "url": "https://www.arket.com/en_gbp/"},
   {"st": "la", "sg": 1, "id": "mujila", "name": "MUJI", "a": 211.6, "w": 14, "panel": "#7a1f24", "ink": "#ffffff", "font": "display", "addr": "37–38 Long Acre", "kind": "Lifestyle", "depts": ["Stationery", "Storage", "Clothing"], "blurb": "Simple, no-brand goods from Japan.", "url": "https://www.muji.eu"},
   {"st": "la", "sg": 1, "id": "allsaintscg", "name": "AllSaints", "a": 336.2, "w": 16, "panel": "#1b1b1b", "ink": "#e8e2d6", "font": "serif", "addr": "57–59 Long Acre", "kind": "Fashion", "depts": ["Leather jackets", "Knitwear", "Denim"], "blurb": "Leather jackets and pared-back layers.", "url": "https://www.allsaints.com/uk/"},
@@ -8777,7 +8778,7 @@ function foxDraw(g,pose,dir){{if(dir<0){g.translate(96,0);g.scale(-1,1)}g.fillSt
   g.fillStyle='rgba(255,200,130,.28)';g.fillRect(36,18,16,2)}}
 function foxMat(pose,dir){const k=pose+dir;return FOX_T[k]||(FOX_T[k]=new THREE.SpriteMaterial({map:foxTex(pose,dir),transparent:true,alphaTest:0.35}))}
 const FOX={sp:null,state:'off',t:20};
-function buildFox(){FOX.sp=new THREE.Sprite(foxMat('trot0',1));FOX.sp.scale.set(1.3,0.65,1);FOX.sp.visible=false;FOX.sp.renderOrder=4;scene.add(FOX.sp)}
+function buildFox(){FOX.sp=fox3d240();FOX.sp.visible=false;scene.add(FOX.sp)}
 function foxQuiet(S,a){const c=P(S,a,0);let n=0;for(const p of peds){if(p.idle||p.shelter||!p.sp.visible||p.S!==S)continue;const dx=p.wx-c.x,dz=p.wz-c.z;if(dx*dx+dz*dz<28*28&&++n>4)return false}return true}
 function foxSpawn(force){const S=SC(),H=HW(S),dir=walkDir();const a=st.s+dir*(26+Math.random()*18);if(a<S.min+6||a>S.max-6)return false;if(!force&&!foxQuiet(S,a))return false;
   const zone=S.ped||inZone(st.street,a),sg=Math.random()<0.5?-1:1;
@@ -8791,10 +8792,10 @@ function updateFox(dt,t){const f=FOX;if(!f.sp)return;
   if(f.state==='sit'){f.sitT-=dt;if(f.sitT<=0){f.state='trot';f.v=Math.abs(f.v)*(Math.sign(f.a-st.s)||1)}}
   else{f.a+=f.v*dt;if(f.state==='flee'){f.fleeT+=dt;const H=HW(S);f.l+=((Math.sign(f.l||1)*(H-0.9))-f.l)*Math.min(1,dt*1.5)}}
   const gone=f.life>45||d>80||f.a<S.min+2||f.a>S.max-2||ENV.phase!=='night'||(f.state==='flee'&&f.fleeT>2.6);
-  f.op+=((gone?0:1)-f.op)*Math.min(1,dt*(gone?3:1.5));f.sp.material.opacity=f.op;if(gone&&f.op<0.04){f.state='off';f.sp.visible=false;f.t=30+Math.random()*30;return}
-  c=P(S,f.a,f.l,0);const y0=S.ped||Math.abs(f.l)>ROAD?0.13:0.01;f.sp.position.set(c.x,y0+0.325,c.z);
+  f.op+=((gone?0:1)-f.op)*Math.min(1,dt*(gone?3:1.5));fox3dOp240(f);if(gone&&f.op<0.04){f.state='off';f.sp.visible=false;f.t=30+Math.random()*30;return}
+  c=P(S,f.a,f.l,0);const y0=S.ped||Math.abs(f.l)>ROAD?0.13:0.01;f.sp.position.set(c.x,y0,c.z);
   const D=SFR(S,f.a).D,me=camera.matrixWorld.elements,dir=(D.x*Math.sign(f.v)*me[0]+D.z*Math.sign(f.v)*me[2])>0?1:-1;
-  const pose=f.state==='sit'?'sit':'trot'+(Math.floor(t*(f.state==='flee'?16:9))%4);const m=foxMat(pose,dir);if(f.sp.material!==m){f.sp.material=m;m.opacity=f.op}}
+  fox3dPose240(f,t,D)}
 
 /* ================= PIGEONS =================
    Flat dark silhouettes like the people. They peck about on the pavement and clatter up into the air when you get close. */
@@ -12039,7 +12040,7 @@ function stpDress240(S,k){const main=k==='spa',M=mallMats240(),H=HW(S),L=S.max,y
       for(let q=a-0.5;q<=a+run+0.2;q+=1.3)try{obst(P(S,q,3.2,0),1.7)}catch(e){}
       const bw=4,ab=a+run+bw/2,sp=2*(H-2.0);emit(VCI240(),new THREE.BoxGeometry(bw,0.4,sp),at(ab,0,yB),STONE2);
       for(const e of [-1,1]){const ae=ab+e*bw/2;emit(VCI240(),new THREE.BoxGeometry(0.16,0.7,sp),at(ae,0,yB+0.05),STONE);const segs=e<0?[[-sp/2,1.7],[4.7,sp/2]]:[[-sp/2,sp/2]];for(const [l0,l1] of segs){emit(M.glass,new THREE.PlaneGeometry(l1-l0,1.0),at(ae,(l0+l1)/2,yB+0.9).multiply(new THREE.Matrix4().makeRotationY(Math.PI/2)));emit(VCI240(),new THREE.BoxGeometry(0.09,0.07,l1-l0),at(ae,(l0+l1)/2,yB+1.43),M.ST)}}}}
-  if(main)try{piano240(S,k,a0,a1)}catch(e){console.warn('piano',e)}
+  if(main)try{piano240(S,k,a0,a1,yB)}catch(e){console.warn('piano',e)}
   // Eurostar is not a shop: its front is a wide open departures hall (low lit ceiling, white columns, departure screens, a queue with luggage behind belt barriers), painted as one long view like the shop windows are
   if(main){const eb=BLOCKS.find(b=>b.st===k&&b.name==='Eurostar');if(eb){const w=eb.a1-eb.a0-0.5,hh=4.5,sg=eb.sg,am=(eb.a0+eb.a1)/2,PXm=56,cw2=Math.min(2048,Math.round(w*PXm)),sc=cw2/w,ch2=Math.round(hh*sc);
     const tex=ctex(cw2,ch2,g=>{const X=x=>x*sc,Y=y=>ch2-y*sc,R=rng(8111);const gr=g.createLinearGradient(0,0,0,ch2);gr.addColorStop(0,'#2a3340');gr.addColorStop(0.55,'#39424f');gr.addColorStop(1,'#5b5348');g.fillStyle=gr;g.fillRect(0,0,cw2,ch2);
@@ -12410,7 +12411,7 @@ function choirLoad240(ac){if(CH240.buf||CH240.loading)return;CH240.loading=true;
 setInterval(()=>{try{if(typeof UIF==='undefined'||!UIF.b240||typeof audio==='undefined')return;const ac=audio.ctx;
   let vol=0,pan=0;if(ac&&audio.on&&!st.inside&&choirOn()&&CH240.sites.length){const c=camPos();let bd=1e9,bp=null;for(const s of CH240.sites){const d=Math.hypot(s.pos.x-c.x,s.pos.z-c.z);if(d<bd){bd=d;bp=s.pos}}
     // full voice within 6 m, falling away to nothing by 70 m
-    vol=Math.pow(Math.max(0,Math.min(1,1-(bd-6)/64)),1.8);if(bp&&bd>0.5){const r=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0);pan=Math.max(-0.75,Math.min(0.75,((bp.x-c.x)*r.x+(bp.z-c.z)*r.z)/bd))*Math.min(1,bd/8)}}
+    vol=Math.pow(Math.max(0,Math.min(1,1-(bd-6)/64)),1.8);vol*=1-0.9*Math.min(1,(window.__pianoVol240||0)*1.6);if(bp&&bd>0.5){const r=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0);pan=Math.max(-0.75,Math.min(0.75,((bp.x-c.x)*r.x+(bp.z-c.z)*r.z)/bd))*Math.min(1,bd/8)}}
   window.__choirNear=vol>0.15;window.__choirVol240=vol;
   if(!ac)return;if(vol>0.005&&!CH240.buf&&(CH240.failed||0)<3){choirLoad240(ac);return}if(!CH240.buf)return;
   if(!CH240.src){if(vol<=0.005)return;const s=ac.createBufferSource();s.buffer=CH240.buf;s.loop=true;const g=ac.createGain();g.gain.value=0;const p=ac.createStereoPanner?ac.createStereoPanner():null;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2000;lp.Q.value=0.4;if(p)s.connect(lp).connect(g).connect(p).connect(audio.out);else s.connect(lp).connect(g).connect(audio.out);s.start();CH240.src=s;CH240.g=g;CH240.pan=p;CH240.lp=lp;CH240.idle=0}
@@ -12823,8 +12824,10 @@ function cv240(G){if(!G||G.__cv)return;G.__cv=1;const st=CV240.st,R2=p=>[+p.x.to
   const poly=P_=>{if(P_.length===1&&P_[0].length===4){const g=cvSeg240(P_[0]);if(g&&g.l1-g.l0>0.3){const sp=cvSpan240(g);if(sp){const c=cvCuts240(g.S,g.i,sp[0],sp[1]),o=[];for(let k=0;k<c.length;k++)o.push(R2(P(g.S,c[k],g.l0,0)));for(let k=c.length-1;k>=0;k--)o.push(R2(P(g.S,c[k],g.l1,0)));nq++;return[o]}return P_}}
     return P_.map(ring)};
   for(const key of ['car','pave','ped'])if(Array.isArray(G[key]))for(let k=0;k<G[key].length;k++){try{G[key][k]=poly(G[key][k])}catch(e){st.err=(st.err||0)+1}}
-  if(Array.isArray(G.kerb)){const out=[];for(const kb of G.kerb){let done=false;try{const g=cvSeg240([[kb[0],kb[1]],[kb[2],kb[3]]]);if(g){const sp=cvSpan240(g);if(sp){const S=g.S,l=(g.l0+g.l1)/2,sg=(kb[4]*(-S.sd[g.i].z)+kb[5]*S.sd[g.i].x)<0?-1:1,c=cvCuts240(S,g.i,sp[0],sp[1]);
-          for(let k=0;k<c.length-1;k++){const a=R2(P(S,c[k],l,0)),b=R2(P(S,c[k+1],l,0)),N=LA(S,(c[k]+c[k+1])/2);out.push([a[0],a[1],b[0],b[1],+(N.x*sg).toFixed(3),+(N.z*sg).toFixed(3)])}nk++;done=true}}}catch(e){st.err=(st.err||0)+1}
+  if(Array.isArray(G.kerb)){const out=[];for(const kb of G.kerb){let done=false;if(kb.__cv){out.push(kb);continue}try{const g=cvSeg240([[kb[0],kb[1]],[kb[2],kb[3]]]);if(g){const sp=cvSpan240(g);if(sp){const S=g.S,sg=(kb[4]*(-S.sd[g.i].z)+kb[5]*S.sd[g.i].x)<0?-1:1,c=cvCuts240(S,g.i,sp[0],sp[1]);
+          /* 17 Dec: a kerb that is not quite parallel to the street keeps its own slant (each end has its own distance from the centre line); before, every piece used the average and the line came out stepped */
+          const dx_=S.sd[g.i].x,dz_=S.sd[g.i].z,ox_=S.pv[g.i].x,oz_=S.pv[g.i].z,ta=(kb[0]-ox_)*dx_+(kb[1]-oz_)*dz_,tb=(kb[2]-ox_)*dx_+(kb[3]-oz_)*dz_,la=(kb[0]-ox_)*(-dz_)+(kb[1]-oz_)*dx_,lb=(kb[2]-ox_)*(-dz_)+(kb[3]-oz_)*dx_,Aa=S.va[g.i]+ta,Ab=S.va[g.i]+tb,lAt=a_=>Math.abs(Ab-Aa)<0.01?(la+lb)/2:la+(lb-la)*Math.max(0,Math.min(1,(a_-Aa)/(Ab-Aa)));
+          for(let k=0;k<c.length-1;k++){const a=R2(P(S,c[k],lAt(c[k]),0)),b=R2(P(S,c[k+1],lAt(c[k+1]),0)),N=LA(S,(c[k]+c[k+1])/2);out.push([a[0],a[1],b[0],b[1],+(N.x*sg).toFixed(3),+(N.z*sg).toFixed(3)])}nk++;done=true}}}catch(e){st.err=(st.err||0)+1}
       if(!done)out.push(kb)}G.kerb.length=0;for(const k of out)G.kerb.push(k)}
   if(Array.isArray(G.dash))for(const d of G.dash){try{const a=cvPt240(d[0],d[1]),b=cvPt240(d[2],d[3]);if(a){d[0]=a[0];d[1]=a[1]}if(b){d[2]=b[0];d[3]=b[1]}}catch(e){}}
   st.quads=(st.quads||0)+nq;st.verts=(st.verts||0)+nv;st.kerbs=(st.kerbs||0)+nk;window.__CV240=st}
@@ -12872,7 +12875,7 @@ function relayGround240(G){const st=window.__RL240;if(!st||!st.keys.length||!G||
   if(Array.isArray(G.kerb)){const kk=[];for(const kb of G.kerb){const mx=(kb[0]+kb[2])/2,mz=(kb[1]+kb[3])/2,o=rlOwner240(mx,mz);if(!o||rlOther240(mx,mz)){kk.push(kb);continue}const pr=P_(o.S.key),l=Math.round(o.r.s*4)/4,od=rlOld240(o.S).sd[o.r.i],ns=(kb[4]*(-od[1])+kb[5]*od[0])<0?-1:1;const e=pr.kb[l]||(pr.kb[l]={n:0,len:0,ns});e.n++;e.len+=Math.hypot(kb[2]-kb[0],kb[3]-kb[1])}G.kerb.length=0;for(const k of kk)G.kerb.push(k)}
   if(Array.isArray(G.dash)){const dd=[];for(const d of G.dash){const mx=(d[0]+d[2])/2,mz=(d[1]+d[3])/2,o=rlOwner240(mx,mz);if(!o||rlOther240(mx,mz)){dd.push(d);continue}P_(o.S.key).dash.push([o.r.a,Math.hypot(d[2]-d[0],d[3]-d[1]),Math.round(o.r.s*2)/2])}G.dash.length=0;for(const d of dd)G.dash.push(d)}
   // 2. lay it again along the new line
-  const tag=r=>{r.__cv=1;return r};
+  const tag=r=>{r.__cv=1;return r};const k0_=G.kerb.length;
   const cuts=(S,a0,a1)=>{const a=[a0,a1];for(let j=0;j<S.va.length;j++){const v=S.va[j];if(v>a0&&v<a1)a.push(v);if(j>0&&j<S.va.length-1&&S.cw0){const z0=Math.max(a0,v-S.cw0[j-1]),z1=Math.min(a1,v+S.cw1[j-1]);if(z1-z0>0.2){const m=Math.max(1,Math.ceil((z1-z0)/3));for(let q=0;q<=m;q++)a.push(z0+(z1-z0)*q/m)}}}a.sort((x,y)=>x-y);return a.filter((v,q)=>q===0||v-a[q-1]>0.05)};
   const band=(key,S,a0,a1,l0,l1)=>{for(let s=a0;s<a1-0.05;s+=60){const e=Math.min(a1,s+60),c=cuts(S,s,e),o=[];for(let q=0;q<c.length;q++)o.push(R2(P(S,c[q],l0,0)));for(let q=c.length-1;q>=0;q--)o.push(R2(P(S,c[q],l1,0)));G[key].push([tag(o)])}};
   const minus=(a0,a1,holes)=>{let segs=[[a0,a1]];for(const h of holes){const nx=[];for(const s of segs){if(h[1]<=s[0]||h[0]>=s[1]){nx.push(s);continue}if(h[0]>s[0])nx.push([s[0],h[0]]);if(h[1]<s[1])nx.push([h[1],s[1]])}segs=nx}return segs.filter(s=>s[1]-s[0]>0.5)};
@@ -12906,6 +12909,7 @@ function relayGround240(G){const st=window.__RL240;if(!st||!st.keys.length||!G||
       G.sett=G.sett||[];for(let i=0;i<n-1;i++){G[r.sett?'sett':'car'].push([tag([off(i,-h2),off(i+1,-h2),off(i+1,h2),off(i,h2)])]);
         for(const sd of [-1,1]){if(pw)G.pave.push([tag(sd<0?[off(i,-h2-pw),off(i+1,-h2-pw),off(i+1,-h2),off(i,-h2)]:[off(i,h2),off(i+1,h2),off(i+1,h2+pw),off(i,h2+pw)])]);const a=off(i,sd*h2),b=off(i+1,sd*h2),mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;if((r.cut||[]).some(c=>Math.hypot(mx-c[0],mz-c[1])<c[2]))continue;G.kerb.push([a[0],a[1],b[0],b[1],+(-sd*N[i][0]).toFixed(3),+(-sd*N[i][1]).toFixed(3)])}}}
     for(const ring of (st.D.pedx||[]))G.pave.push([tag(ring.map(q=>[q[0],q[1]]))])}
+  for(let q_=k0_;q_<G.kerb.length;q_++)G.kerb[q_].__cv=1;   // kerbs laid here already follow the rounded line
   st.removed=(st.removed||0)+removed;st.sum=Object.fromEntries(Object.entries(prof).map(([k,p])=>[k,{n:p.n,car:p.car.map(v=>+v.toFixed(1)),pl:p.pv['-1'].slice(0,2).map(v=>+v.toFixed(1)),pr:p.pv['1'].slice(0,2).map(v=>+v.toFixed(1)),kb:Object.keys(p.kb).length,dash:p.dash.length,guess:p.guess||0}]))}
 // background blocks: clear the new road corridors, and clear what stood along the old lines
 function relayBlds240(){try{const st=window.__RL240;if(!st||!st.keys.length||st.bl)return;st.bl=1;const ring=b=>(b&&b.p)?b.p[0]:null;
@@ -12970,9 +12974,12 @@ function nightLights240(on){const L=[];try{if(poolMat)L.push(poolMat)}catch(e){}
 // ---- 16 Dec: the St Pancras piano. An upright piano on the concourse just before the escalators; people take turns: one walks up,
 // sits, plays for a few minutes and leaves, then after a pause the next one comes. The playing is made in the browser (no recording).
 const PIANO240={on:false,who:null,s:'gap',t:3,vol:0,next:0,bar:0,piece:0,log:{players:0}};window.__PIANO240=PIANO240;
-function piano240(S,k,a0,a1){try{const J=NAV.filter(n=>n.s1===k||n.s2===k).map(n=>n.s1===k?n.a1:n.a2),run=10.7;let ae=null;for(let a=a0+46;a+run+8<a1-24;a+=96){if(J.some(j=>j>a-16&&j<a+run+22))continue;ae=a;break}
-  const ap=(ae!=null?ae:a0+40)-6.5,lp=-2.4,F=SFR(S,ap),Mb=new THREE.Matrix4().makeBasis(F.D.clone(),UP,F.L.clone()),o=P(S,ap,lp,0),Y0=0.152;
+function piano240(S,k,a0,a1,yBh){try{const J=NAV.filter(n=>n.s1===k||n.s2===k).map(n=>n.s1===k?n.a1:n.a2),run=10.7;let ae=null;for(let a=a0+46;a+run+8<a1-24;a+=96){if(J.some(j=>j>a-16&&j<a+run+22))continue;ae=a;break}
+  // 17 Dec: it stands beside the escalator, its back against the escalator's clad side, as the real ones do; the player faces the escalator
+  const ap=(ae!=null?ae:a0+40)+7.2,lp=1.18,F0=SFR(S,ap),F={D:F0.L.clone(),L:F0.D.clone().negate()},Mb=new THREE.Matrix4().makeBasis(F.D.clone(),UP,F.L.clone()),o=P(S,ap,lp,0),Y0=0.152;
   const at=(x,y,z)=>Mb.clone().setPosition(o.x+F.D.x*x+F.L.x*z,Y0+y,o.z+F.D.z*x+F.L.z*z),C=h=>new THREE.Color(h),box=(w,h,d,x,y,z,c)=>emit(VCI240(),new THREE.BoxGeometry(w,h,d),at(x,y,z),C(c));
+  // the escalator's side is clad down to the floor here, so the piano has a wall behind it
+  if(ae!=null){const yB_=yBh||6;for(let q=0;q<6;q++){const a_=ae+1.6+q*1.5,hh=Math.max(0.5,yB_*((a_+0.75-ae)/run)-0.55),p_=P(S,a_+0.75,1.74,0);emit(VCI240(),new THREE.BoxGeometry(1.5,hh,0.1),new THREE.Matrix4().makeBasis(F0.D.clone(),UP,F0.L.clone()).setPosition(p_.x,Y0+hh/2,p_.z),C('#cfc8bb'))}}
   const WD='#3b2417',WD2='#4d3020',WD3='#2a1910';
   box(0.34,1.24,1.48,0.33,0.62,0,WD);box(0.36,0.05,1.54,0.33,1.265,0,WD2);box(0.03,0.52,1.30,0.145,0.94,0,WD2);      // case, lid, upper front panel
   box(0.36,0.1,1.48,0.0,0.68,0,WD);box(0.07,0.2,0.07,-0.15,0.83,0.72,WD3);box(0.07,0.2,0.07,-0.15,0.83,-0.72,WD3);    // key bed and cheeks
@@ -12982,7 +12989,7 @@ function piano240(S,k,a0,a1){try{const J=NAV.filter(n=>n.s1===k||n.s2===k).map(n
   for(const z of [-0.68,0.68]){box(0.08,0.64,0.08,-0.13,0.32,z,WD3);box(0.5,0.08,0.1,0.2,0.04,z,WD3)}                     // legs and feet
   box(0.3,0.05,0.56,-0.72,0.49,0,'#221c18');for(const x of [-0.84,-0.6])for(const z of [-0.24,0.24])box(0.04,0.47,0.04,x,0.235,z,WD3) // stool
   for(const q of [[0.2,0],[0.2,0.6],[0.2,-0.6],[-0.72,0]])try{obst(new THREE.Vector3(o.x+F.D.x*q[0]+F.L.x*q[1],0,o.z+F.D.z*q[0]+F.L.z*q[1]),0.75)}catch(e){}
-  PIANO240.on=true;PIANO240.S=S;PIANO240.a=ap;PIANO240.l=lp;PIANO240.yaw=Math.atan2(F.D.x,F.D.z);PIANO240.seat=new THREE.Vector3(o.x-F.D.x*0.72,Y0,o.z-F.D.z*0.72);PIANO240.pos=new THREE.Vector3(o.x,Y0,o.z);
+  PIANO240.on=true;PIANO240.S=S;PIANO240.a=ap;PIANO240.l=lp;PIANO240.yaw=Math.atan2(F.D.x,F.D.z);PIANO240.seat=new THREE.Vector3(o.x-F.D.x*0.66,Y0,o.z-F.D.z*0.66);PIANO240.pos=new THREE.Vector3(o.x,Y0,o.z);
   PIANO240.D=F.D.clone();PIANO240.L=F.L.clone();PIANO240.s='new';PIANO240.first=true}catch(e){console.warn('piano',e)}}
 // three public-domain or plain-chord pieces: Bach's Prelude in C (bars 1-19), a ground-bass round of eight chords, a slow waltz on four chords
 const PN_BACH=[[60,64,67,72,76],[60,62,69,74,77],[59,62,67,74,77],[60,64,67,72,76],[60,64,69,76,81],[60,62,66,69,74],[59,62,67,74,79],[59,60,64,67,72],[57,60,64,67,72],[50,57,62,66,72],[55,59,62,67,71],[55,58,64,67,73],[53,57,62,69,74],[53,56,62,65,71],[52,55,60,67,72],[52,53,57,60,65],[50,53,57,60,65],[43,50,55,59,65],[48,52,55,60,64]];
@@ -12991,7 +12998,7 @@ const PN_WALTZ=[[48,64,67,72],[45,60,64,69],[41,60,65,69],[43,59,62,67]];
 function pnNote240(ac,out,midi,t,vel,len){const f=440*Math.pow(2,(midi-69)/12),g=ac.createGain(),o1=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain();o1.type='triangle';o1.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.003;g2.gain.value=0.28;
   const d=len*(midi<55?1.5:midi>76?0.75:1);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vel,t+0.008);g.gain.exponentialRampToValueAtTime(vel*0.32,t+0.16);g.gain.exponentialRampToValueAtTime(0.0002,t+d);
   o1.connect(g);o2.connect(g2).connect(g);g.connect(out);o1.start(t);o2.start(t);o1.stop(t+d+0.05);o2.stop(t+d+0.05)}
-function pnPlay240(){const P_=PIANO240,ac=audio&&audio.ctx;if(!ac||!audio.out)return;if(!P_.g){P_.g=ac.createGain();P_.g.gain.value=0;P_.g.connect(audio.out)}
+function pnPlay240(){const P_=PIANO240,ac=audio&&audio.ctx;if(!ac||!audio.out)return;if(!P_.g){P_.g=ac.createGain();P_.g.gain.value=0;P_.g.connect(audio.out);try{const sr=ac.sampleRate,n=Math.floor(sr*3.1),ir=ac.createBuffer(2,n,sr);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);let lp=0;for(let i=0;i<n;i++){const tt=i/sr,e=Math.pow(1-i/n,2.2)*Math.exp(-tt*1.15),x=(Math.random()*2-1)*e;lp+=(x-lp)*(0.55-0.4*Math.min(1,tt/2));d[i]=lp*(tt<0.012?tt/0.012:1)}for(const [dl,gn] of [[0.031,0.5],[0.057,0.38],[0.089,0.3],[0.134,0.22]]){const k=Math.floor(sr*(dl+ch*0.004));if(k<n)d[k]+=gn}}const cv=ac.createConvolver();cv.buffer=ir;const wet=ac.createGain();wet.gain.value=0.62;P_.g.connect(cv);cv.connect(wet);wet.connect(audio.out);P_.rev=cv}catch(e){}}
   const playing=P_.s==='play'&&P_.vol>0.01;P_.g.gain.setTargetAtTime(playing?0.55*P_.vol:0,ac.currentTime,0.25);if(P_.s!=='play'){P_.next=0;return}if(P_.vol<=0.01){P_.next=0;return}
   if(!P_.next||P_.next<ac.currentTime-0.5)P_.next=ac.currentTime+0.15;const hum=()=>0.9+Math.random()*0.2;
   while(P_.next<ac.currentTime+0.6){const t=P_.next;
@@ -13003,11 +13010,11 @@ setInterval(()=>{try{if(PIANO240.on)pnPlay240()}catch(e){}},200);
 // who is at the piano, and what they are doing; drawn with the other people
 function pianoDraw240(root,cnt,vis,nf,lim,LODD){const P_=PIANO240;if(!P_.on)return nf;const now=performance.now()/1000,dt=Math.min(0.1,Math.max(0,now-(P_.last||now)));P_.last=now;
   const cam=camPos(),dC=Math.hypot(P_.pos.x-cam.x,P_.pos.z-cam.z);let near=false;try{near=!st.inside&&dC<60}catch(e){}
-  P_.vol=(P_.s==='play'&&near)?Math.max(0,Math.min(1,1-(dC-5)/38)):0;window.__pianoVol240=P_.vol;
-  const start=()=>({x:P_.seat.x-P_.D.x*9+P_.L.x*2.2,z:P_.seat.z-P_.D.z*9+P_.L.z*2.2}),away=()=>({x:P_.seat.x+P_.D.x*3+P_.L.x*(9+Math.random()*3),z:P_.seat.z+P_.D.z*3+P_.L.z*(9+Math.random()*3)});
+  P_.vol=(P_.s==='play'&&near)?Math.max(0,Math.min(1,1-(dC-4)/24)):0;window.__pianoVol240=P_.vol;
+  const start=()=>({x:P_.seat.x-P_.D.x*3.2+P_.L.x*8,z:P_.seat.z-P_.D.z*3.2+P_.L.z*8}),away=()=>{const r_=9+Math.random()*4;return{x:P_.seat.x-P_.D.x*(2.5+Math.random()*2)-P_.L.x*r_,z:P_.seat.z-P_.D.z*(2.5+Math.random()*2)-P_.L.z*r_}};
   const walk=(to,sp)=>{const dx=to.x-P_.p.x,dz=to.z-P_.p.z,L=Math.hypot(dx,dz);if(L<0.12)return true;const s=Math.min(L,sp*dt);P_.p.x+=dx/L*s;P_.p.z+=dz/L*s;const y=Math.atan2(dx,dz);let d=y-P_.py;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;P_.py+=d*Math.min(1,dt*7);P_.ph=(P_.ph+dt*1.45)%1;return false};
   P_.t-=dt;
-  if(P_.s==='new'){const c=p3Person(1.58+Math.random()*0.26,'adult');c.bag=null;c.phone=c.cup=false;c.chair=false;P_.who=c;P_.piece=(P_.log.players)%3;P_.tempo=0.9+Math.random()*0.3;P_.bar=0;P_.log.players++;P_.ph=0;
+  if(P_.s==='new'){const c=p3Person(1.58+Math.random()*0.26,'adult');c.bag=null;c.phone=c.cup=false;c.chair=false;c.tote2=false;c.sbag=null;c.pint=false;c.eat=false;c.__keep240=true;P_.who=c;P_.piece=(P_.log.players)%3;P_.tempo=0.9+Math.random()*0.3;P_.bar=0;P_.log.players++;P_.ph=0;
     if(P_.first){P_.first=false;P_.p={x:P_.seat.x,z:P_.seat.z};P_.py=P_.yaw;P_.s='play';P_.t=70+Math.random()*110}else{const s0=start();P_.p={x:s0.x,z:s0.z};P_.py=P_.yaw;P_.s='come'}}
   else if(P_.s==='come'){if(walk(P_.seat,1.25)){P_.s='settle';P_.t=1.6}}
   else if(P_.s==='settle'){let d=P_.yaw-P_.py;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;P_.py+=d*Math.min(1,dt*5);if(P_.t<=0){P_.s='play';P_.t=150+Math.random()*90}}
@@ -13018,10 +13025,42 @@ function pianoDraw240(root,cnt,vis,nf,lim,LODD){const P_=PIANO240;if(!P_.on)retu
   const c=P_.who;if(!c||!P_.p)return nf;const d=vis(P_.p.x,P_.p.z);if(d<0||nf>=lim)return nf;
   const sitting=P_.s==='play'||P_.s==='settle',moving=P_.s==='come'||P_.s==='go';
   c.pose=sitting?'seat':moving?'walk':'stand';
-  if(P_.s==='play'){const w=now*(4.2/P_.tempo),a=0.07*Math.sin(w),b=0.07*Math.sin(w+1.9);c.__perf240=P_.noPerf?0:1;c.arm232=[[-0.62+a,-1.18-a*0.8,0.1+0.12*Math.sin(now*0.7)],[-0.62+b,-1.18-b*0.8,0.1+0.12*Math.sin(now*0.53+1)]]}
+  if(P_.s==='play'){const bt=(P_.piece===0?0.2:P_.piece===1?0.27:0.62)*P_.tempo,hit=x=>{const f_=(x%1+1)%1;return f_<0.35?Math.sin(f_/0.35*Math.PI):0},a=0.16*hit(now/bt),b=0.16*hit(now/(bt*2)+0.5),ra=0.2*Math.sin(now*0.55),rb=0.2*Math.sin(now*0.41+2);c.__perf240=P_.noPerf?0:1;c.arm232=[[-0.56-a,-1.24+a*1.1,0.1+ra],[-0.56-b,-1.24+b*1.1,0.1+rb]]}
   else if(P_.s==='settle'){c.__perf240=1;c.arm232=[[-0.4,-0.9,0.1],[-0.4,-0.9,0.1]]}else{c.__perf240=0;c.arm232=null}
-  const sway=P_.s==='play'?0.05*Math.sin(now*0.8):0;
+  const sway=P_.s==='play'?0.07*Math.sin(now*0.55):0;
   root.makeRotationY(P_.py+sway).setPosition(P_.p.x,0.152+(sitting?0.03:0),P_.p.z);p3Figure(root,c,moving?P_.ph:0,moving?1:0,cnt,{lod:d>LODD,lb:P_.s==='play'?-0.1+0.04*Math.sin(now*0.8+1):0});return nf+1}
+
+/* 17 Dec: the fox is a solid, coloured animal (it was a flat dark cut-out): russet coat, white chest, cheeks and tail tip, black
+   socks and ear tips. It trots on four legs with its brush out behind, sits back on its haunches, and bolts with the tail streaming. */
+function fox3d240(){const g=new THREE.Group(),SP=new THREE.SphereGeometry(1,14,10),mats={},M=c=>mats[c]||(mats[c]=new THREE.MeshLambertMaterial({color:c,transparent:true,emissive:new THREE.Color(c).multiplyScalar(0.22)}));
+  const OR=0xc5632b,OR2=0xa9501f,WH=0xf2ede3,BK=0x1b1816;
+  const ell=(par,c,rx,ry,rz,x,y,z)=>{const m=new THREE.Mesh(SP,M(c));m.scale.set(rx,ry,rz);m.position.set(x,y,z);par.add(m);return m};
+  const body=new THREE.Group();g.add(body);
+  ell(body,OR,0.105,0.115,0.29,0,0.37,0.01);ell(body,OR,0.108,0.125,0.14,0,0.385,-0.19);ell(body,OR2,0.1,0.118,0.14,0,0.375,0.2);   // barrel, shoulders, haunches
+  ell(body,WH,0.078,0.085,0.13,0,0.315,-0.215);ell(body,WH,0.06,0.04,0.2,0,0.275,0.0);                                               // white chest and belly
+  const nk=ell(body,OR,0.068,0.115,0.075,0,0.475,-0.3);nk.rotation.x=0.55;ell(body,WH,0.045,0.08,0.04,0,0.44,-0.335).rotation.x=0.55;
+  const head=new THREE.Group();head.position.set(0,0.57,-0.385);body.add(head);
+  ell(head,OR,0.076,0.068,0.082,0,0,0);ell(head,WH,0.07,0.036,0.05,0,-0.032,-0.035);                                                // skull, white cheeks
+  ell(head,OR,0.034,0.03,0.085,0,-0.008,-0.1);ell(head,WH,0.03,0.02,0.075,0,-0.028,-0.098);ell(head,BK,0.017,0.015,0.016,0,-0.006,-0.186); // long muzzle, nose
+  for(const s of [-1,1]){ell(head,BK,0.011,0.012,0.008,s*0.04,0.018,-0.066);
+    const e=new THREE.Mesh(new THREE.ConeGeometry(0.036,0.1,4),M(OR));e.position.set(s*0.046,0.088,0.012);e.rotation.set(-0.12,0,-s*0.2);head.add(e);
+    const t=new THREE.Mesh(new THREE.ConeGeometry(0.02,0.05,4),M(BK));t.position.set(s*0.05,0.122,0.008);t.rotation.set(-0.12,0,-s*0.2);head.add(t)}
+  const legs=[];const CY=new THREE.CylinderGeometry(1,1,1,8);
+  const leg=(x,z,front)=>{const p=new THREE.Group();p.position.set(x,0.33,z);body.add(p);const cyl=(c,r,len,y)=>{const m=new THREE.Mesh(CY,M(c));m.scale.set(r,len,r);m.position.y=y;p.add(m);return m};
+    cyl(OR,front?0.026:0.03,0.17,-0.08);cyl(BK,0.02,0.17,-0.235);const paw=new THREE.Mesh(SP,M(BK));paw.scale.set(0.024,0.016,0.034);paw.position.set(0,-0.318,-0.012);p.add(paw);p.userData.front=front;legs.push(p);return p};
+  leg(-0.06,-0.21,true);leg(0.06,-0.21,true);leg(-0.065,0.22,false);leg(0.065,0.22,false);
+  const tail=new THREE.Group();tail.position.set(0,0.4,0.3);body.add(tail);
+  ell(tail,OR,0.045,0.045,0.1,0,-0.01,0.08);ell(tail,OR,0.07,0.068,0.15,0,-0.035,0.24);ell(tail,OR2,0.062,0.06,0.1,0,-0.055,0.36);ell(tail,WH,0.046,0.045,0.075,0,-0.068,0.45);
+  g.userData={body,head,legs,tail,mats,op:-1};return g}
+function fox3dOp240(f){const u=f.sp.userData;if(Math.abs(u.op-f.op)<0.01)return;u.op=f.op;const solid=f.op>0.97;for(const k in u.mats){const m=u.mats[k];m.opacity=solid?1:f.op;if(m.transparent===solid){m.transparent=!solid;m.needsUpdate=true}}}
+function fox3dPose240(f,t,D){const u=f.sp.userData,s=Math.sign(f.v)||1,dx=D.x*s,dz=D.z*s;let yw=Math.atan2(-dx,-dz),d=yw-(u.yaw==null?yw:u.yaw);while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;u.yaw=(u.yaw==null?yw:u.yaw)+d*0.25;f.sp.rotation.y=u.yaw;
+  const b=u.body,h=u.head,tl=u.tail;
+  if(f.state==='sit'){u.k=Math.min(1,(u.k||0)+0.08);const k=u.k;b.rotation.x=0.62*k;b.position.set(0,-0.13*k,0.06*k);h.rotation.x=-0.5*k+0.06*Math.sin(t*0.9);h.rotation.y=0.5*Math.sin(t*0.6)*k;
+    u.legs.forEach(L=>{L.rotation.x=L.userData.front?-0.62*k:1.25*k;L.scale.y=L.userData.front?1+0.18*k:1-0.35*k});tl.rotation.set(0.25*k,1.15*k,0);return}
+  u.k=Math.max(0,(u.k||0)-0.12);const k=u.k,run=f.state==='flee',w=t*(run?17:9.5),A=run?0.85:0.5;
+  b.rotation.x=0.62*k+(run?-0.06:0);b.position.set(0,-0.13*k+0.012*Math.abs(Math.sin(w)),0.06*k);h.rotation.x=(run?0.18:0.05)+0.04*Math.sin(w*2);h.rotation.y=0;
+  u.legs.forEach((L,i)=>{const ph=(i===0||i===3)?0:Math.PI;L.rotation.x=A*Math.sin(w+ph+(run&&!L.userData.front?0.6:0));L.scale.y=1-0.1*Math.max(0,Math.cos(w+ph))});
+  tl.rotation.set(run?0.12:-0.18+0.05*Math.sin(w),0.16*Math.sin(w*0.5),0)}
 
 function makeSweeper(){const g=new THREE.Group(),inner=new THREE.Group();inner.rotation.y=Math.PI/2;g.add(inner);
   const body=VMAT('#e8e9e4',50),dk=basic({color:0x26282c});
