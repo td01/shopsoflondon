@@ -16,7 +16,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero{display:block;position:relative;text-decoration:none;color:#fff;border-radius:22px;overflow:hidden;margin-top:18px;aspect-ratio:16/8;min-height:340px;max-height:620px;background:#1D1313;isolation:isolate}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);z-index:-2}
 .hero:hover img,.hero:focus-visible img{transform:scale(1.035)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,8,9,.82) 0%,rgba(14,8,9,.55) 38%,rgba(14,8,9,0) 70%),linear-gradient(0deg,rgba(14,8,9,.55),rgba(14,8,9,0) 45%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(19,10,9,.82) 0%,rgba(19,10,9,.55) 38%,rgba(19,10,9,0) 70%),linear-gradient(0deg,rgba(19,10,9,.55),rgba(19,10,9,0) 45%)}
 .hero .hin{position:absolute;left:clamp(20px,5vw,56px);bottom:clamp(22px,5vw,56px);right:20px;max-width:560px;display:flex;flex-direction:column;gap:14px}
 .eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--sodium)}
 .hero h1{margin:0;font-family:"Anton","Arial Narrow",sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(40px,7.2vw,92px);line-height:.92;letter-spacing:.005em;text-wrap:balance}
@@ -63,7 +63,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);color:var(--muted);font-
 footer a{color:inherit;text-decoration:underline}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:24px 36px}
 [hidden]{display:none!important}
-@media (max-width:640px){.hero{aspect-ratio:auto;min-height:440px}.hero::after{background:linear-gradient(0deg,rgba(14,8,9,.9) 0%,rgba(14,8,9,.45) 55%,rgba(14,8,9,.1))}.top .cta{padding:8px 13px;font-size:13px}.wm{font-size:22px}.wm img{height:26px}.hero .btn{font-size:21px;padding:15px 28px}.tools{position:static}}
+@media (max-width:640px){.hero{aspect-ratio:auto;min-height:440px}.hero::after{background:linear-gradient(0deg,rgba(19,10,9,.9) 0%,rgba(19,10,9,.45) 55%,rgba(19,10,9,.1))}.top .cta{padding:8px 13px;font-size:13px}.wm{font-size:22px}.wm img{height:26px}.hero .btn{font-size:21px;padding:15px 28px}.tools{position:static}}
 @media (prefers-reduced-motion:reduce){.hero img,.hero .btn i{transition:none}}
 .top .wrap{flex-wrap:wrap;row-gap:8px}
 .nav{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:14px;font-weight:700}
@@ -79,7 +79,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .sech a{font-size:14px;font-weight:700;color:var(--sodium);text-decoration:none}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 body.home{--bg:#130A09;--bg2:#1D1313;--card:#1D1313;background:radial-gradient(ellipse at 50% 116%,rgba(176,34,26,.8),rgba(120,26,22,.28) 45%,rgba(0,0,0,0) 66%) fixed,radial-gradient(ellipse at 50% 34%,#1D1313 0%,#1D1313 60%,#130A09 100%) fixed;background-color:#130A09}
-body.home .top{background:rgba(19,10,9,.92)}body.home .hero{background:#1D1313}body.home .hero::after{background:linear-gradient(90deg,rgba(14,8,9,.82) 0%,rgba(14,8,9,.55) 38%,rgba(14,8,9,0) 70%),linear-gradient(0deg,rgba(14,8,9,.55),rgba(14,8,9,0) 45%)}@media (max-width:700px){body.home .hero::after{background:linear-gradient(0deg,rgba(14,8,9,.9) 0%,rgba(14,8,9,.45) 55%,rgba(14,8,9,.1))}}
+body.home .top{background:rgba(19,10,9,.92)}body.home .hero{background:#1D1313}body.home .hero::after{background:linear-gradient(90deg,rgba(19,10,9,.82) 0%,rgba(19,10,9,.55) 38%,rgba(19,10,9,0) 70%),linear-gradient(0deg,rgba(19,10,9,.55),rgba(19,10,9,0) 45%)}@media (max-width:700px){body.home .hero::after{background:linear-gradient(0deg,rgba(19,10,9,.9) 0%,rgba(19,10,9,.45) 55%,rgba(19,10,9,.1))}}
 .acard{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none}
 .acard:hover{border-color:var(--sodium)}
 .acard b{font-family:"Anton","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;font-size:23px;line-height:1.05}
