@@ -1537,6 +1537,8 @@ html body .sp .band .ib.on{border-color:#F2D22E!important;color:#F2D22E!importan
 html body .sp .hero{padding-left:0!important;padding-right:0!important}
 html body .sp .hero .htop{margin-left:28px!important;margin-right:28px!important}
 html body .sp .hero .hcap,html body .sp .bandin{box-sizing:border-box!important;max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;padding-left:max(28px,env(safe-area-inset-left,0px))!important;padding-right:max(28px,env(safe-area-inset-right,0px))!important}
+html body .sp .band .go{overflow:hidden!important}
+@media (min-width:641px){html body .sp .band .go .gt{display:inline-block!important;white-space:nowrap!important;line-height:1!important;-webkit-line-clamp:unset!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;max-height:none!important}}
 @media (max-width:640px){
   html body .sp .hero .htop{margin-left:18px!important;margin-right:18px!important}
   html body .sp .hero .hcap,html body .sp .bandin{padding-left:18px!important;padding-right:18px!important}
@@ -1545,7 +1547,7 @@ html body .sp .hero .hcap,html body .sp .bandin{box-sizing:border-box!important;
   html body .sp .bandin{gap:8px!important}
   html body .sp .band .go:not(.off),html body .sp .band.stuck .go:not(.off){font-size:clamp(15px,4.6vw,20px)!important;padding:4px 10px!important;gap:8px!important;letter-spacing:.03em!important;line-height:1.05!important;text-align:center}
   html body .sp .band .go:not(.off){font-size:clamp(17px,5.4vw,23px)!important}
-  html body .sp .band .go:not(.off) .gt{min-width:0;font-size:clamp(16px,4.9vw,21px)!important;line-height:1!important;white-space:normal!important;overflow-wrap:break-word;text-align:left}
+  html body .sp .band .go:not(.off) .gt{min-width:0;font-size:clamp(16px,4.9vw,21px);line-height:1!important;white-space:normal!important;overflow-wrap:break-word;text-align:left}
   html body .sp .band .go:not(.off) .gv{display:block!important;font-size:.6em!important;letter-spacing:.1em;margin-bottom:3px}
   html body .sp .band .go:not(.off) i{width:10px!important;height:10px!important;border-width:0 0 4px 4px!important}
 }
@@ -4129,6 +4131,7 @@ const STORES=[{"st": "neal", "sg": 1, "id": "drmartens", "name": "Dr. Martens", 
   {"st": "bl", "sg": -1, "id": "w1beigelshopbl", "name": "Beigel Shop", "a": 345.4, "w": 5, "panel": "#3a2416", "ink": "#e9d9a8", "font": "serif", "addr": "155 Brick Lane", "kind": "Bakery", "depts": ["Bakery"], "blurb": "The other famous bagel shop, under the yellow sign."},
   {"st": "bl", "sg": 1, "id": "w1bricklanebooksbl", "name": "Brick Lane Bookshop", "a": 303.0, "w": 6, "panel": "#3a2416", "ink": "#e9d9a8", "font": "serif", "addr": "166 Brick Lane", "kind": "Bookshop", "depts": ["Bookshop"], "blurb": "Independent bookshop.", "url": "https://bricklanebookshop.org"},
   {"st": "bl", "sg": 1, "id": "w1rinseshowroomsbl", "name": "Rinse Showrooms", "a": 385.7, "w": 8, "panel": "#1b2a41", "ink": "#ffffff", "font": "serif", "addr": "146 Brick Lane", "kind": "Vintage", "depts": ["Vintage"], "blurb": "Vintage showroom and weekend market."},
+  {"st": "bl", "sg": -1, "id": "w1trumanbrewerybl", "name": "The Truman Brewery", "a": 601.0, "w": 8, "panel": "#7a3f2b", "ink": "#f2efe6", "font": "display", "addr": "91 Brick Lane", "kind": "Markets & event spaces", "depts": ["Markets", "Shops", "Food & bars", "Events"], "blurb": "Once London’s largest brewery, now a mix of markets, independent shops, bars, galleries and event spaces.", "url": "https://www.trumanbrewery.com/"},
   {"st": "bl", "sg": -1, "id": "w1roughtradeeastbl", "name": "Rough Trade East", "a": 609.0, "w": 14, "panel": "#2f4a3a", "ink": "#ffffff", "font": "display", "addr": "91 Brick Lane", "kind": "Records", "depts": ["Records"], "blurb": "The big record shop in the Old Truman Brewery.", "url": "https://www.roughtrade.com"},
   {"st": "bl", "sg": -1, "id": "w1bricklanevintabl", "name": "Brick Lane Vintage Market", "a": 635.1, "w": 12, "panel": "#f4efe6", "ink": "#1d1d1f", "font": "serif", "addr": "85 Brick Lane", "kind": "Vintage market", "depts": ["Vintage market"], "blurb": "Vintage clothes market in the Old Truman Brewery."},
   {"st": "kn", "sg": -1, "id": "w1buchererrolexbkn", "name": "Bucherer Rolex Boutique", "a": 135.5, "w": 9, "panel": "#f2c14e", "ink": "#1d1d1f", "font": "display", "addr": "100 Knightsbridge", "kind": "Watches", "depts": ["Watches"], "blurb": "Rolex boutique in One Hyde Park.", "url": "https://www.bucherer.com"},
@@ -6400,7 +6403,7 @@ function bldOnRoad217(b,G){const r=b.p&&b.p[0];if(!r||r.length<3)return false;le
   for(let x=x0+1;x<x1;x+=2.5)for(let z=z0+1;z<z1;z+=2.5){if(!inR(r,x,z))continue;if(roadAt217(x,z,1.5,null)||(cars.length&&inCar(x,z)&&inCar(x+1.5,z)&&inCar(x-1.5,z)&&inCar(x,z+1.5)&&inCar(x,z-1.5))){if(++n>=2)return true}}return false}
 function clearRun(S,a,sg,l0,dmax){try{for(let t=1;t<=dmax;t+=1){const p=P(S,a,sg*(l0+t),0);const h=frontHit(p.x,p.z,S.key);if(h===2)return dmax;if(h===1)return Math.max(0,t-0.6)}}catch(e){}return dmax}
 function gapDepth(g){const S=STREETS[g.st];if(S.half)return 24;if(g.st!=='ox')return 40;const c=(g.a0+g.a1)/2;return BLOCKS.some(o=>o.link&&o.st===g.st&&o.sg===g.sg&&Math.abs((o.a0+o.a1)/2-c)<32)?40:90}
-function buildBlock(b){b._bt=1;window.__CB240=b;window.__NEB=!!(UIF.b127&&LOWMEM&&b.district);EMIT_TAG=(typeof W1K!=='undefined'&&(W1K.includes(b.st)||b.st==='sx'))?b.st:null;EMIT_DY=(b.st==='us'&&b.type!=='gap'&&(()=>{const TR=terrTR();return TR&&b.sg===TR.sg&&terrOn((b.a0+b.a1)/2)})())?TERR_H:0;const sb_=UIF.b240?SET240(b):0,S_=sb_?STREETS[b.st]:null,h_=S_?HW(S_):0;if(sb_)S_.half=h_+sb_;window.__STOCK240=UIF.b240&&BL240.st.includes(b.st);let ci_=null;if(UIF.b240&&b.type==='store'&&b.panel&&b.ink)try{const lum_=h=>{const c=new THREE.Color(h);const f=v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b)},lp_=lum_(b.panel),li_=lum_(b.ink),cr_=(Math.max(lp_,li_)+0.05)/(Math.min(lp_,li_)+0.05);if(cr_<3){ci_=b.ink;b.ink=lp_>0.4?'#1d1d1f':'#f6f1e6';window.__INK240=(window.__INK240||0)+1}}catch(e){}const ml_=UIF.b240&&MALL240.includes(b.st)&&b.type!=='gap',pp_=b.panel,pi_=b.ink;if(ml_){window.__MALLB=1;if(b.type==='store'){b.panel='#f6f6f4';b.ink='#15161a'}}try{buildBlock0(b)}finally{window.__STOCK240=false;if(ci_!==null&&!(UIF.b240&&MALL240.includes(b.st)))b.ink=ci_;if(ml_){window.__MALLB=0;b.panel=pp_;b.ink=pi_}try{if(UIF.b240&&clubKind240(b))club240(b)}catch(e){console.warn('club240',e)}try{if(UIF.b240&&b.name)venueFront240(b)}catch(e){console.warn('venue240',e)}if(sb_)S_.half=h_;EMIT_TAG=null;EMIT_DY=0;window.__NEB=false;window.__CB240=null}}
+function buildBlock(b){b._bt=1;try{if(UIF.b240)truPre240(b)}catch(e){}window.__CB240=b;window.__NEB=!!(UIF.b127&&LOWMEM&&b.district);EMIT_TAG=(typeof W1K!=='undefined'&&(W1K.includes(b.st)||b.st==='sx'))?b.st:null;EMIT_DY=(b.st==='us'&&b.type!=='gap'&&(()=>{const TR=terrTR();return TR&&b.sg===TR.sg&&terrOn((b.a0+b.a1)/2)})())?TERR_H:0;const sb_=UIF.b240?SET240(b):0,S_=sb_?STREETS[b.st]:null,h_=S_?HW(S_):0;if(sb_)S_.half=h_+sb_;window.__STOCK240=UIF.b240&&BL240.st.includes(b.st);let ci_=null;if(UIF.b240&&b.type==='store'&&b.panel&&b.ink)try{const lum_=h=>{const c=new THREE.Color(h);const f=v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b)},lp_=lum_(b.panel),li_=lum_(b.ink),cr_=(Math.max(lp_,li_)+0.05)/(Math.min(lp_,li_)+0.05);if(cr_<3){ci_=b.ink;b.ink=lp_>0.4?'#1d1d1f':'#f6f1e6';window.__INK240=(window.__INK240||0)+1}}catch(e){}const ml_=UIF.b240&&MALL240.includes(b.st)&&b.type!=='gap',pp_=b.panel,pi_=b.ink;if(ml_){window.__MALLB=1;if(b.type==='store'){b.panel='#f6f6f4';b.ink='#15161a'}}try{buildBlock0(b)}finally{window.__STOCK240=false;if(ci_!==null&&!(UIF.b240&&MALL240.includes(b.st)))b.ink=ci_;if(ml_){window.__MALLB=0;b.panel=pp_;b.ink=pi_}try{if(UIF.b240&&clubKind240(b))club240(b)}catch(e){console.warn('club240',e)}try{if(UIF.b240)truman240(b)}catch(e){console.warn('truman240',e)}try{if(UIF.b240&&b.name)venueFront240(b)}catch(e){console.warn('venue240',e)}if(sb_)S_.half=h_;EMIT_TAG=null;EMIT_DY=0;window.__NEB=false;window.__CB240=null}}
 
 /* ---- projecting blade signs ---- */
 const BLADE_REAL=/^(Foyles|Hamleys|Liberty|Fortnum & Mason|Hatchards|James Smith & Sons|Paxton & Whitfield|Lock & Co\. Hatters|Berry Bros\. & Rudd|Floris|D\.R\. Harris|Truefitt & Hill|John Lobb|Waterstones Piccadilly|Cordings|Swaine Adeney Brigg|Benson & Clegg|Davidoff of London|James J\. Fox|Macari.s|Forbidden Planet|The Tintin Shop|Pollock.s Toy Shop|Cheaney|Penhaligon.s|Ladurée|Twinings|Whittard|Neal.s Yard Remedies|Algerian Coffee Stores|Old Spitalfields Market)$/;
@@ -12652,7 +12655,7 @@ function sxHorn240(v,tap){if(!SX240.buf.bus_horn)return false;try{const c=camPos
    on top of it. Returns false if the file has not loaded, and the old spoken voice is used. */
 function santaVoice240(){try{const ac=audio.ctx,b=SX240.buf.santa;if(!ac||!b||!audio.on)return false;if(SX240.san){try{SX240.san.stop()}catch(e){}}
   const c=camPos(),p=SAN.root.getWorldPosition(new THREE.Vector3()),dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz,p.y-c.y),near=Math.max(0,Math.min(1,1-d/90));
-  const s=ac.createBufferSource();s.buffer=b;const g=ac.createGain();g.gain.value=0.7+0.5*near;
+  const s=ac.createBufferSource();s.buffer=b;const g=ac.createGain();g.gain.value=(0.7+0.5*near)*0.75;   /* 18 Dec: owner asked for 25% quieter */
   const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200+9000*near;const pn=ac.createStereoPanner?ac.createStereoPanner():null;if(pn)pn.pan.value=sxPan240(dx,dz,Math.hypot(dx,dz))*0.7;
   const out=pn||ac.createGain();s.connect(lp).connect(g).connect(out);out.connect(audio.out);
   const dl=ac.createDelay(0.5),eg=ac.createGain(),el=ac.createBiquadFilter();dl.delayTime.value=0.19;eg.gain.value=0.16+0.1*(1-near);el.type='lowpass';el.frequency.value=2200;g.connect(dl).connect(el).connect(eg).connect(out);
@@ -13391,6 +13394,55 @@ function gtrSK240(b,c){const g=c.__g240;if(!g||performance.now()-g.t>1500)return
     _gM.makeBasis(_gX,_gR,_gZ);
     _gR.copy(Fb.position).normalize().negate();_gZ0.set(0,0,1).addScaledVector(_gR,-_gR.z).normalize();_gX0.crossVectors(_gR,_gZ0).normalize();_gM0.makeBasis(_gX0,_gR,_gZ0).transpose();
     _gM.multiply(_gM0);Ub.quaternion.setFromRotationMatrix(_gM);Fb.rotation.set(-th,0,0);Hb.rotation.set(0.05,0,0)})}
+
+/* B240, 18 Dec: The Truman Brewery on Brick Lane (owner's two reference pictures and aerial map). It is not a shop: it is the long
+   two-storey stock-brick brewery range on the west side, from All Star Lanes down to the Vintage Market, with Dray Walk opening off the
+   lane. The run of blocks there now shares one brick front: a stone band over the ground floor, a row of blind arches each holding an
+   arched many-paned window with a round window above, a stone cornice and a plain parapet. The tenants keep their own ground floors.
+   The Truman Brewery entry itself is the gateway into the yard: an open carriage arch with the name over it, under a small stone pediment.
+   Not copied: the bar's hanging sign, posters, the mural and street art, the eagle. */
+const TRB240={a0:586,a1:645,top:11.6,yf:4.9};
+function truIn240(b){return !!b&&b.st==='bl'&&b.sg<0&&b.a0>=TRB240.a0&&b.a1<=TRB240.a1&&b.type!=='gap'}
+function truPre240(b){if(truIn240(b))b.h=TRB240.top}
+function truWall240(w,hh,bays){return clubTex240(Math.round(w*48),Math.round(hh*48),(g,W,H)=>{const s=48,Y=y=>H-y*s;   // y measured up from the bottom of the panel
+  g.fillStyle='#8a7446';g.fillRect(0,0,W,H);for(let y=0;y<H;y+=4){g.fillStyle=y%8?'rgba(0,0,0,0.07)':'rgba(255,240,200,0.05)';g.fillRect(0,y,W,1)}
+  for(let i=0;i<260*w/14;i++){g.fillStyle=Math.random()<0.5?'rgba(60,40,20,0.10)':'rgba(240,220,160,0.07)';g.fillRect(Math.random()*W,Math.floor(Math.random()*H/4)*4,9,3)}
+  const bw=W/bays;for(let i=0;i<bays;i++){const cx=(i+0.5)*bw,rw=Math.min(bw*0.78,2.9*s),r=rw/2;
+    // the blind arch: a shallow darker recess with a round head
+    g.fillStyle='#77623a';g.beginPath();g.moveTo(cx-r,Y(0.45));g.lineTo(cx-r,Y(5.05));g.arc(cx,Y(5.05),r,Math.PI,0,false);g.lineTo(cx+r,Y(0.45));g.closePath();g.fill();
+    g.strokeStyle='rgba(40,28,14,0.35)';g.lineWidth=2;g.beginPath();g.moveTo(cx-r,Y(0.45));g.lineTo(cx-r,Y(5.05));g.arc(cx,Y(5.05),r,Math.PI,0,false);g.stroke();
+    // the tall window: segmental head, small panes
+    const ww=Math.min(rw*0.62,1.7*s),x0=cx-ww/2,yb=Y(0.75),yt=Y(3.05);g.fillStyle='#e4decf';g.fillRect(x0-5,yb,ww+10,7);
+    g.fillStyle='#22272a';g.beginPath();g.moveTo(x0,yb);g.lineTo(x0,yt);g.quadraticCurveTo(cx,yt-ww*0.32,x0+ww,yt);g.lineTo(x0+ww,yb);g.closePath();g.fill();
+    g.save();g.clip();g.strokeStyle='#d9d4c6';g.lineWidth=2;for(let k=1;k<4;k++){g.beginPath();g.moveTo(x0+ww*k/4,yt-30);g.lineTo(x0+ww*k/4,yb);g.stroke()}for(let k=1;k<6;k++){const yy=yb+(yt-ww*0.2-yb)*k/6;g.beginPath();g.moveTo(x0,yy);g.lineTo(x0+ww,yy);g.stroke()}g.restore();
+    g.strokeStyle='#d9d4c6';g.lineWidth=3;g.beginPath();g.moveTo(x0,yb);g.lineTo(x0,yt);g.quadraticCurveTo(cx,yt-ww*0.32,x0+ww,yt);g.lineTo(x0+ww,yb);g.stroke();
+    // the round window above, in a white stone ring
+    const oy=Y(4.75),or=Math.min(0.52*s,r*0.42);g.fillStyle='#ece7da';g.beginPath();g.arc(cx,oy,or+7,0,7);g.fill();g.fillStyle='#22272a';g.beginPath();g.arc(cx,oy,or,0,7);g.fill();
+    g.strokeStyle='#d9d4c6';g.lineWidth=2;g.beginPath();g.moveTo(cx-or,oy);g.lineTo(cx+or,oy);g.moveTo(cx,oy-or);g.lineTo(cx,oy+or);g.stroke();g.beginPath();g.arc(cx,oy,or*0.45,0,7);g.stroke();
+    // a stone block where the arch springs
+    g.fillStyle='#e4decf';g.fillRect(cx-r-9,Y(5.12),14,8);g.fillRect(cx+r-5,Y(5.12),14,8)}
+  g.fillStyle='#e9e3d5';g.fillRect(0,Y(0.3),W,Y(0)-Y(0.3));g.fillStyle='rgba(0,0,0,0.18)';g.fillRect(0,Y(0.3)-3,W,3)},false,0xd0d0d0)}
+function truman240(b){if(!truIn240(b))return;const S=STREETS[b.st],sg=b.sg,a0=b.a0,a1=b.a1,w=a1-a0,O=0.42,T=TRB240,hh=T.top-T.yf,stone='#e6e0d2',brick='#8a7446';
+  const gate=b.id==='w1trumanbrewerybl',bays=Math.max(1,Math.round(w/3.6));
+  // upper storey: the arcade, then cornice and parapet in the round
+  emit(truWall240(w,hh,gate?1:bays),PG(w,hh),faceM(S,sg,a0,a1,T.yf,hh,O));
+  faceBox(brick,S,sg,a0,a1,T.yf,hh,0,O-0.02);faceBox(stone,S,sg,a0,a1,T.top,0.34,0,O+0.2);faceBox('#d6cfbf',S,sg,a0,a1,T.top-0.14,0.14,0,O+0.1);faceBox(brick,S,sg,a0,a1,T.top+0.34,0.6,0,O);faceBox(stone,S,sg,a0,a1,T.top+0.94,0.12,0,O+0.06);
+  faceBox(stone,S,sg,a0,a1,T.yf-0.16,0.3,0,O+0.08);
+  if(!gate)return;
+  // the gateway: brick ground floor with an open carriage arch through to the yard
+  const c=(a0+a1)/2,gw=4.4,gh=3.9;faceBox(brick,S,sg,a0,c-gw/2,0,T.yf-0.16,0,O);faceBox(brick,S,sg,c+gw/2,a1,0,T.yf-0.16,0,O);faceBox(brick,S,sg,c-gw/2,c+gw/2,gh,T.yf-0.16-gh,0,O);
+  faceBox('#5d4d31',S,sg,a0,a1,0,0.5,0,O+0.03);[-1,1].forEach(s=>faceBox(stone,S,sg,c+s*gw/2-0.16,c+s*gw/2+0.16,0,gh+0.25,0,O+0.06));faceBox(stone,S,sg,c-gw/2-0.3,c+gw/2+0.3,gh,0.3,0,O+0.08);
+  const yard=clubTex240(512,448,(g,W,H)=>{const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1a1714');gr.addColorStop(0.55,'#2b241c');gr.addColorStop(1,'#3a3128');g.fillStyle=gr;g.fillRect(0,0,W,H);
+    g.fillStyle='#231d17';g.fillRect(0,150,150,200);g.fillRect(380,130,132,220);g.fillStyle='#4a3f31';g.fillRect(0,350,W,98);                                  // yard walls and setts
+    for(let i=0;i<5;i++){const x=70+i*90;g.fillStyle=['#7c2f24','#2f5a4a','#8a6a2a','#39506e','#6e3a55'][i];g.fillRect(x-30,262,60,10);g.fillStyle='#15120f';g.fillRect(x-26,272,52,70)}   // market stalls under coloured canopies
+    g.strokeStyle='rgba(255,220,150,0.5)';g.lineWidth=1.5;for(let r=0;r<3;r++){g.beginPath();for(let x=0;x<=W;x+=8){const y=90+r*46+Math.sin(x/W*Math.PI)*22;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+      for(let x=10;x<W;x+=26){const y=90+r*46+Math.sin(x/W*Math.PI)*22;g.fillStyle='rgba(255,226,160,0.95)';g.beginPath();g.arc(x,y+3,3,0,7);g.fill();g.fillStyle='rgba(255,210,130,0.16)';g.beginPath();g.arc(x,y+3,10,0,7);g.fill()}}},true);
+  emit(yard,PG(gw,gh),faceM(S,sg,c-gw/2,c+gw/2,0,gh,O-0.3));
+  // the name over the arch, painted on a dark board
+  const sign=clubTex240(1024,128,(g,W,H)=>{g.fillStyle='#1c1a17';g.fillRect(0,0,W,H);g.strokeStyle='#cdbb8a';g.lineWidth=3;g.strokeRect(8,8,W-16,H-16);g.fillStyle='#efe6cf';g.font='800 78px "Big Shoulders Display","Anton",Impact,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('THE TRUMAN BREWERY',W/2,H/2+4)},true);
+  emit(sign,PG(5.6,0.7),faceM(S,sg,c-2.8,c+2.8,gh+0.38,0.7,O+0.1));
+  // a small stone pediment over the gateway bay
+  [[3.2,0.22],[2.4,0.22],[1.5,0.2],[0.7,0.18]].forEach((q,i)=>faceBox(stone,S,sg,c-q[0],c+q[0],T.top+1.06+i*0.21,q[1],0,O-0.05))}
 
 /* 17 Dec, brand brief v2: "Sound" and "Full screen" live in the "..." menu, so the header keeps the logo, the route button, search and "..." */
 (function brandMenu240(){let n=0;const run=()=>{try{const pop=document.getElementById('morePop'),s=document.getElementById('soundBtn'),f=document.getElementById('fsBtn');if(!pop||!s){if(n++<40)setTimeout(run,500);return}
@@ -16551,7 +16603,7 @@ function santaTick(){const now=performance.now(),dt=Math.min(0.1,(now-(SAN.lt||n
   if(!santaOn()){if(SAN.s==='walk'){santaHide();SAN.s='off';SAN.next=now+60000}return}
   if(!SAN.next)SAN.next=now+30000+Math.random()*30000;
   if(UIF.b194){SAN.seen=SAN.seen||new Set();if(SAN.kk!==st.street){SAN.kk=st.street;SAN.arr=now+8000+Math.random()*7000}}
-  if(SAN.s==='off'){const due=UIF.b194?(!SAN.seen.has(st.street)&&now>SAN.arr&&now>(SAN.gap||0)):now>SAN.next;if(due&&CAM.mode!=='drone'){if(santaSpawn()){if(UIF.b194)SAN.seen.add(st.street)}else if(UIF.b194)SAN.arr=now+5000;else SAN.next=now+5000}return}
+  if(SAN.s==='off'){const due=UIF.b194?(!SAN.seen.has(st.street)&&now>SAN.arr&&now>(SAN.gap||0)):now>SAN.next;if(due&&CAM.mode!=='drone'){if(UIF.b194&&UIF.b240&&Math.random()>0.33){SAN.seen.add(st.street);SAN.gap=now+15000}else if(santaSpawn()){if(UIF.b194)SAN.seen.add(st.street)}else if(UIF.b194)SAN.arr=now+5000;else SAN.next=now+5000}return}
   SAN.t+=dt;const S=STREETS[SAN.k];if(!S){santaHide();SAN.s='off';return}
   if(SAN.s==='walk'){SAN.a+=SAN.v*1.0*dt;SAN.ph=(SAN.ph+(UIF.b240?dt*1.0/Math.max(0.4,cyc240(santaC('walk'),SAN.o.P,1)):dt/1.3))%1;const lo=S.min!=null?S.min:0;
     const far=st.street!==SAN.k?SAN.root.position.distanceTo(camera.position)>60:Math.abs(SAN.a-st.s)>70;
@@ -17507,7 +17559,7 @@ function shopPage135(b,hero,BM,sn,mins,sideName,hostN){
    </div>
    <footer class="foot"><b>Shops of London</b><span>${SALES&&!(window.__STATIC&&UIF.b214)?`Private prototype. ${esc(b.name)} branding is shown for presentation only and belongs to its owner.`:(window.__STATIC&&UIF.b214)?`Shops of London is independent and not affiliated with ${esc(b.name)}. Names and logos belong to their owners.`:`Independent, and not affiliated with ${esc(b.name)}.`}</span></footer>`;
   intEl.hidden=false;intEl.scrollTop=0;
-  const fitGo=()=>{const g=intEl.querySelector('.go .gt');if(!g)return;g.style.fontSize='';if(!matchMedia('(max-width:700px)').matches)return;g.style.fontSize='';let f=parseFloat(getComputedStyle(g).fontSize),k=0;const tw=()=>{const c=g.cloneNode(true);c.style.cssText+=';position:absolute;visibility:hidden;width:auto;max-width:none;overflow:visible;font-size:'+f+'px';g.parentNode.appendChild(c);const w=c.getBoundingClientRect().width;c.remove();return w};const go=g.parentNode,cs=getComputedStyle(go),ic=go.querySelector('i'),av=go.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-(ic?ic.getBoundingClientRect().width+(parseFloat(cs.columnGap)||0):0)-1;const gv=UIF.b137?g.querySelector('.gv'):null,f0=f;if(gv)gv.style.display='';while(tw()>av&&f>12&&k++<40){if(gv&&gv.style.display===''&&f<=18.5){gv.style.display='none';f=f0+0.5}f-=0.5;g.style.fontSize=f+'px'}};fitGo();intEl._fitGo=fitGo;try{document.fonts.ready.then(()=>{if(st.inside===b)fitGo()})}catch(e){}
+  const fitGo=()=>{const g=intEl.querySelector('.go .gt');if(!g)return;g.style.fontSize='';g.style.fontSize='';let f=parseFloat(getComputedStyle(g).fontSize),k=0;const tw=()=>{const c=g.cloneNode(true);c.style.cssText+=';position:absolute;visibility:hidden;width:auto;max-width:none;overflow:visible;font-size:'+f+'px';g.parentNode.appendChild(c);const w=c.getBoundingClientRect().width;c.remove();return w};const go=g.parentNode,cs=getComputedStyle(go),ic=go.querySelector('i'),av=go.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-(ic?ic.getBoundingClientRect().width+(parseFloat(cs.columnGap)||0):0)-1;const gv=UIF.b137?g.querySelector('.gv'):null,f0=f;if(gv)gv.style.display='';while(tw()>av&&f>12&&k++<40){if(gv&&gv.style.display===''&&f<=18.5){gv.style.display='none';f=f0+0.5}f-=0.5;g.style.fontSize=f+'px'}};fitGo();intEl._fitGo=fitGo;try{document.fonts.ready.then(()=>{if(st.inside===b)fitGo()})}catch(e){}
   $('back').addEventListener('click',leave);try{bk240(leave)}catch(e){}try{intEl.tabIndex=-1;intEl.focus({preventScroll:true})}catch(e){}
   try{const band=$('spBand'),io=new IntersectionObserver(es=>es.forEach(e=>band.classList.toggle('stuck',!e.isIntersecting)),{root:intEl,threshold:0});io.observe($('spSent'));intEl._io=io}catch(e){}
   const tip=(el,t)=>{const s=el.querySelector('.tip');if(s)s.textContent=t};
