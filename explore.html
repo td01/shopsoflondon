@@ -1551,6 +1551,39 @@ html body .sp .band .go{overflow:hidden!important}
   html body .sp .band .go:not(.off) .gv{display:block!important;font-size:.6em!important;letter-spacing:.1em;margin-bottom:3px}
   html body .sp .band .go:not(.off) i{width:10px!important;height:10px!important;border-width:0 0 4px 4px!important}
 }
+/* --- 19 Dec: phones. Sound button in the top row; menu tall enough to use, scrollable from the top, with a fade to show there is more;
+       in landscape the Christmas route tab sits on the top row instead of over the map. */
+body.ph2 #rstack .rrow{display:flex!important;gap:8px!important;width:auto!important;justify-content:flex-end!important}
+body.ph2 #soundBtn.phsnd240{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;min-width:38px!important;padding:0!important;border-radius:0!important;flex:none!important;position:static!important}
+body.ph2 #soundBtn.phsnd240 .mlab,body.ph2 #soundBtn.phsnd240 #soundTxt{display:none!important}
+body.ph2 #soundBtn.phsnd240[aria-pressed="false"]{background:#F2D22E!important;color:#1D1313!important;border-color:#F2D22E!important}
+body.ph2 #soundBtn.phsnd240[aria-pressed="false"] svg{stroke:#1D1313!important}
+body.ph2 #soundBtn.phsnd240[aria-pressed="false"]::after{content:"";position:absolute;width:26px;height:2.5px;background:#1D1313;transform:rotate(-45deg);pointer-events:none}
+body.ph2 #soundBtn.phsnd240{position:relative!important}
+.sndhint240{position:fixed;z-index:60;transform:translateY(-50%);background:#F2D22E;color:#1D1313;font:700 13px/1 "Figtree",system-ui,sans-serif;padding:9px 12px;white-space:nowrap;pointer-events:none;transition:opacity .6s}
+.sndhint240::after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left-color:#F2D22E;border-right:0}
+.sndhint240.go{opacity:0}
+body.idle .sndhint240,body.idle227 .sndhint240,body.tl-open .sndhint240{display:none}
+body.ph2.uf-b222 .tlpop{justify-content:flex-start!important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 110px - 100px)!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(244,238,224,.45) transparent;padding-bottom:22px!important}
+body.ph2.uf-b222 .tlpop>*{flex:none!important}
+body.ph2.uf-b222 .tlpop::after{content:"";position:sticky;bottom:-22px;flex:none;height:30px;margin-top:-30px;background:linear-gradient(rgba(29,19,19,0),rgba(29,19,19,.96) 70%);pointer-events:none;z-index:2}
+@media (orientation:landscape) and (max-height:520px){
+  body.ph2.uf-b222 .tlpop{top:calc(env(safe-area-inset-top,0px) + 62px)!important;right:calc(max(12px,env(safe-area-inset-right,0px)) + 124px)!important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 62px - 14px)!important}
+  body.ph2 #rstack .xmastab{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 18px)!important;right:calc(max(12px,env(safe-area-inset-right,0px)) + 150px)!important;left:auto!important;height:38px!important;width:auto!important;writing-mode:horizontal-tb!important;padding:0 12px!important;font-size:10.5px!important;white-space:nowrap!important;flex-direction:row!important;align-items:center!important}
+  body.ph2 #rstack .xmastab svg{transform:none!important}
+  /* short sideways screens: the camera switcher sat on top of the mini map, and the map ran into the shop banner. The map is a little
+     smaller and the switcher sits beside it. */
+  body.ph2 #mini232,body.ph2 .mini232{transform:scale(.74)!important;transform-origin:100% 0!important}
+  /* the two shop-name bars are short and sit at the left and right edges, leaving the middle of the street clear */
+  /* 19 Dec evening: each bar is only as wide as its shop name needs, capped at about two thirds of the earlier width */
+  html body.uf-b240.ph2 #sideL.sidego,html body.uf-b240.ph2 #sideR.sidego{width:max-content!important;min-width:104px!important;max-width:min(24vw,210px)!important}
+  html body.uf-b240.ph2 #sideL.sidego{left:calc(max(12px,env(safe-area-inset-left,0px)) + 8px)!important;right:auto!important}
+  html body.uf-b240.ph2 #sideR.sidego{right:calc(max(12px,env(safe-area-inset-right,0px)) + 8px)!important;left:auto!important}
+  /* top row: the street sign keeps to the left of the Christmas route tab, and the map sits beside the button column, not over it */
+  body.ph2 #junc.junc{left:calc(max(12px,env(safe-area-inset-left,0px)) + 118px)!important;right:auto!important;transform:none!important;translate:none!important;max-width:calc(100vw - 118px - 300px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important;overflow:hidden!important}
+  body.ph2 #mini232,body.ph2 .mini232{right:calc(max(12px,env(safe-area-inset-right,0px)) + 100px)!important;left:auto!important}
+  body.ph2 #camb240,body.ph2 .camb240{top:calc(env(safe-area-inset-top,0px) + 66px)!important;right:calc(max(12px,env(safe-area-inset-right,0px)) + 172px)!important;left:auto!important;bottom:auto!important;transform:scale(.86)!important;transform-origin:100% 0!important}
+}
 /* --- 6. seasonal layer: with the switch off, full-screen grounds are flat night and the festive overlay is gone --- */
 html:not(.xmas240) .loader,html:not(.xmas240) .tpl2,html:not(.xmas240) .fade.night,html:not(.xmas240) .pk3veil,html:not(.xmas240) .err{background:#130A09!important}
 html:not(.xmas240) .fx240{display:none!important}
@@ -12697,8 +12730,9 @@ setInterval(()=>{try{if(typeof UIF==='undefined'||!UIF.b240||typeof audio==='und
   // a moped going past
   const TO=typeof TRAFFIC219!=='undefined'&&TRAFFIC219.off;
   if(!inside&&!TO)for(const v of vehicles){if(!v.moped)continue;const p=v.m.position,dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz);if(d>28){v._mp240=0;continue}
-    if(!v._mp240&&d<9.5&&T>SX240.motoNext&&(v.cur==null||v.cur>3)){const L=['moto_pass_1','moto_pass_2'].filter(x=>SX240.buf[x]);if(!L.length)break;v._mp240=1;SX240.motoNext=T+5+Math.random()*4;SX240.log.moto++;
-      const n=sxShot240(L[Math.floor(Math.random()*L.length)],Math.max(0.2,1-d/13)*0.5,sxPan240(dx,dz,d));if(n)n.s.playbackRate.value=0.96+Math.random()*0.08;break}}
+    /* 19 Dec: the old trigger needed the moped within 9.5 m of the camera, which a rider in the far lane of a wide street never is. */
+    if(!v._mp240&&d<19&&T>SX240.motoNext&&(v.cur==null||v.cur>1.2)){const L=['moto_pass_1','moto_pass_2'].filter(x=>SX240.buf[x]);if(!L.length)break;v._mp240=1;SX240.motoNext=T+2.5+Math.random()*2.5;SX240.log.moto++;
+      const n=sxShot240(L[Math.floor(Math.random()*L.length)],Math.max(0.3,1-d/26)*0.6,sxPan240(dx,dz,d));if(n)n.s.playbackRate.value=0.96+Math.random()*0.08;break}}
 }catch(e){window.__sx240e=String(e)}},200);
 
 /* ---- 14 Dec (late): buskers. None on Oxford Street now (the Christmas music plays there untouched on arrival);
@@ -13450,7 +13484,13 @@ function truman240(b){if(!truIn240(b))return;const S=STREETS[b.st],sg=b.sg,a0=b.
 
 /* 17 Dec, brand brief v2: "Sound" and "Full screen" live in the "..." menu, so the header keeps the logo, the route button, search and "..." */
 (function brandMenu240(){let n=0;const run=()=>{try{const pop=document.getElementById('morePop'),s=document.getElementById('soundBtn'),f=document.getElementById('fsBtn');if(!pop||!s){if(n++<40)setTimeout(run,500);return}
-  if(s.parentNode!==pop){pop.appendChild(s);s.classList.add('inmenu240')}
+  /* 19 Dec: on phones the "..." menu is not shown, so Sound had nowhere to live and people had to switch Christmas music on to hear
+     anything. On phones the speaker sits in the top row beside the menu button; it is yellow while sound is off, with a short hint. */
+  const place=()=>{try{const ph=document.body.classList.contains('ph2'),row=document.querySelector('#rstack .rrow');
+    if(ph&&row){if(s.parentNode!==row){row.insertBefore(s,row.firstChild);s.classList.remove('inmenu240');s.classList.add('phsnd240')}}
+    else if(s.parentNode!==pop){pop.appendChild(s);s.classList.add('inmenu240');s.classList.remove('phsnd240')}
+    if(ph&&s.getAttribute('aria-pressed')!=='true'&&!window.__sndHint240&&!document.getElementById('loader')&&!/\bidle/.test(document.body.className)&&s.getBoundingClientRect().width>10&&+getComputedStyle(s).opacity>0.6&&getComputedStyle(s).visibility!=='hidden'){window.__sndHint240=1;const h=document.createElement('div');h.className='sndhint240';h.textContent='Tap for sound';document.body.appendChild(h);const r=s.getBoundingClientRect();h.style.top=(r.top+r.height/2)+'px';h.style.right=(innerWidth-r.left+8)+'px';setTimeout(()=>h.classList.add('go'),6000);setTimeout(()=>h.remove(),6800);s.addEventListener('click',()=>h.remove(),{once:true})}}catch(e){}};
+  place();if(!window.__sndIv240)window.__sndIv240=setInterval(place,1200);
   if(f&&f.parentNode!==pop){if(!f.querySelector('.mlab')){const l=document.createElement('span');l.className='mlab';l.textContent='Full screen';f.appendChild(l)}pop.appendChild(f);f.classList.add('inmenu240')}}catch(e){}};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();
 
@@ -13949,13 +13989,13 @@ function trafficClear219(){try{for(const v of vehicles){try{vehFree(v.m)}catch(e
 function trafBtn219(){const pop=$('morePop');if(!pop||$('trafBtn'))return;const b=document.createElement('button');b.className='icon glass';b.id='trafBtn';
   const draw=()=>{const off=TRAFFIC219.off;b.setAttribute('aria-label',off?'Traffic is off. Turn traffic on':'Turn traffic off');b.setAttribute('aria-pressed',String(off));
     b.innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 16.5v-4l2-4.6A2 2 0 0 1 7.8 6.7h8.4a2 2 0 0 1 1.8 1.2l2 4.6v4z"/><path d="M4 12.5h16"/><circle cx="7.6" cy="17.3" r="1.6"/><circle cx="16.4" cy="17.3" r="1.6"/>${off?'<path d="M3.5 3.5l17 17"/>':''}</svg><span class="mlab">${off?'Traffic off':'Traffic on'}</span>`};
-  draw();b.addEventListener('click',e=>{e.stopPropagation();try{setMore(false)}catch(_){}TRAFFIC219.off=!TRAFFIC219.off;try{localStorage.setItem('sol_traffic',TRAFFIC219.off?'0':'1')}catch(_){}if(TRAFFIC219.off)trafficClear219();draw();
+  draw();b.addEventListener('click',e=>{e.stopPropagation();TRAFFIC219.off=!TRAFFIC219.off;try{localStorage.setItem('sol_traffic',TRAFFIC219.off?'0':'1')}catch(_){}if(TRAFFIC219.off)trafficClear219();draw();
     try{tkToast(TRAFFIC219.off?'Traffic off':'Traffic on',TRAFFIC219.off?' The roads are clear. Turn traffic back on from More.':' Cars, cabs and buses are back.',null,3500)}catch(_){}});
   const pb=$('pplBtn');if(pb&&pb.nextSibling)pop.insertBefore(b,pb.nextSibling);else pop.appendChild(b)}
 function pplBtn217(){const pop=$('morePop');if(!pop||$('pplBtn'))return;const b=document.createElement('button');b.className='icon glass';b.id='pplBtn';
   const draw=()=>{const off=PEOPLE217.off;b.setAttribute('aria-label',off?'People are off. Turn people on':'Turn people off');b.setAttribute('aria-pressed',String(off));
     b.innerHTML=`<svg viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.3"/><path d="M8.6 21v-6.2H7.2v-4.3a2.6 2.6 0 0 1 2.6-2.6h4.4a2.6 2.6 0 0 1 2.6 2.6v4.3h-1.4V21z"/>${off?'<path d="M3.5 3.5l17 17"/>':''}</svg><span class="mlab">${off?'People off':'People on'}</span>`};
-  draw();b.addEventListener('click',e=>{e.stopPropagation();try{setMore(false)}catch(_){}PEOPLE217.off=!PEOPLE217.off;PEOPLE217.forced=false;try{localStorage.setItem('sol_people',PEOPLE217.off?'0':'1');localStorage.setItem('sol_hbm',PEOPLE217.off?'off':'on')}catch(_){}peopleApply217();draw();
+  draw();b.addEventListener('click',e=>{e.stopPropagation();PEOPLE217.off=!PEOPLE217.off;PEOPLE217.forced=false;try{localStorage.setItem('sol_people',PEOPLE217.off?'0':'1');localStorage.setItem('sol_hbm',PEOPLE217.off?'off':'on')}catch(_){}peopleApply217();draw();
     try{tkToast(PEOPLE217.off?'People off':'People on',PEOPLE217.off?' The streets are empty. Turn people back on from More.':' Shoppers are back on the streets.',null,3500)}catch(_){}});pop.appendChild(b)}
 setTimeout(function w217(){try{if(!$('morePop')){setTimeout(w217,800);return}pplBtn217();setTimeout(()=>{try{menu222()}catch(e){}},50);try{if(UIF.b219)trafBtn219()}catch(e){}try{if(UIF.b221&&document.body.classList.contains('ph2')&&$('tlpop'))['pplBtn','trafBtn'].forEach(id=>{if($(id))$('tlpop').appendChild($(id))})}catch(e){}if(PEOPLE217.forced&&CRASH217.c&&!CRASH217.c.noted){const go=()=>{if(document.getElementById('loader')){setTimeout(go,1500);return}try{tkToast('Running lighter',' To help this device run smoothly, people are turned off. You can turn them back on from More.',null,9000);CRASH217.c.noted=1;localStorage.setItem('sol_crash',JSON.stringify(CRASH217.c))}catch(e){}};setTimeout(go,2500)}}catch(e){}},1600);
 function addMoreItems(){const pop=$('morePop');if(!pop||$('walkBtn')||$('photoBtn'))return;const mk=(id,lab,svg,fn,em)=>{const b=document.createElement('button');b.className='icon glass';b.id=id;b.setAttribute('aria-label',lab);b.innerHTML=`<svg viewBox="0 0 24 24">${svg}</svg><span class="mlab">${lab}</span>`+(em!=null?`<em class="cst">${em}</em>`:'');b.addEventListener('click',e=>{e.stopPropagation();try{setMore(false)}catch(_){}fn()});pop.appendChild(b);return b};
@@ -14618,7 +14658,7 @@ function deskTools(){if(document.body.classList.contains('ph2'))return;const pop
   MORE_IDS.forEach(id=>{const b=$(id);if(b)pop.appendChild(b)});['xmasBtn','uiBtn','listBtn','mapBtn','favBtn','soundBtn',...(UIF.ui113?['fsBtn']:[]),'moreBtn','railBtn'].filter(id=>!MORE_IDS.includes(id)).forEach(id=>{const b=$(id);if(b)tools.appendChild(b)})}
 function setMore(open){const p=$('morePop'),b=$('moreBtn');p.hidden=!open;b.classList.toggle('on',open);b.setAttribute('aria-expanded',open)}
 $('moreBtn').addEventListener('click',e=>{e.stopPropagation();setMore($('morePop').hidden)});
-$('morePop').addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(()=>setMore(false),0)});
+$('morePop').addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('#pplBtn,#trafBtn,#busy240,#soundBtn,#carolBtn'))setTimeout(()=>setMore(false),0)});
 document.addEventListener('pointerdown',e=>{if(!$('morePop').hidden&&!e.target.closest('#morePop,#moreBtn'))setMore(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('morePop').hidden)setMore(false)});
 deskTools();
@@ -18175,7 +18215,7 @@ const audio=(()=>{
         mus.g=ac.createGain();mus.g.gain.value=0;mus.lp=ac.createBiquadFilter();mus.lp.type='lowpass';mus.lp.frequency.value=1500;mus.pn=ac.createPanner();mus.pn.panningModel='equalpower';mus.pn.distanceModel='inverse';mus.pn.refDistance=3;mus.pn.rolloffFactor=1.4;setPos(mus.pn,door);
         mus.g.connect(mus.lp).connect(mus.pn).connect(musicBus);mus.g.gain.setTargetAtTime(1,t,0.8);mus.style=STYLE_OF[THEMES[best.id]]||'lounge';mus.next=t+0.1;mus.step=0}}
     if(!mus.g)return;
-    const dk=inside?1:doorOpenFor(mus.b);if(UIF.b211&&!inside){mus.lp.frequency.setTargetAtTime(900+dk*1300,t,0.6);mus.g.gain.setTargetAtTime(dk*0.45,t,0.6)}else{mus.lp.frequency.setTargetAtTime(inside?9000:1500+dk*5200,t,0.25);mus.g.gain.setTargetAtTime(1+dk*1.1,t,0.25)}
+    const dk=inside?1:doorOpenFor(mus.b);if(UIF.b211&&!inside){mus.lp.frequency.setTargetAtTime(900+dk*1300,t,0.6);mus.g.gain.setTargetAtTime(dk*0.45,t,0.6)}else{mus.lp.frequency.setTargetAtTime(inside?(UIF.b240?1200:9000):1500+dk*5200,t,0.25);mus.g.gain.setTargetAtTime(inside&&UIF.b240?0:1+dk*1.1,t,0.25)}
     if(mus.next<t)mus.next=t;const sd=60/BPM[mus.style]/4;
     while(mus.next<ahead){playStep(mus.style,mus.step,mus.next,mus.g);mus.step++;mus.next+=sd}
   }

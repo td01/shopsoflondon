@@ -110,3 +110,6 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px}
 .wm img{border-radius:0}
 footer .flogo{display:block;height:64px;width:auto;margin:0 0 14px}
 .hero h1,h1,h2{line-height:1.02}
+
+/* 19 Dec: disclosure line on guides */
+.prose .disc{font-size:13.5px;color:var(--muted);border-left:3px solid #F2D22E;padding:2px 0 2px 12px;margin:0 0 20px}
