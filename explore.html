@@ -10228,7 +10228,7 @@ function poseSK(e,c,ph,mv,o){const b=e.ob.bones,L=S.L,P=e.P,t=performance.now()/
   if(b.tail){const tq=k&&walk?m:0;b.tail.rotation.set(0.15+tq*0.18*Math.sin(2*q-1.2)+(k?0.05*nod:0),0,tq*0.2*Math.sin(q-0.9)-(k?look*0.3:0))}
   b.coat.rotation.set(k&&walk?0.05*Math.sin(2*q-0.9)*m:0,k&&walk?-0.08*sw*m:0,0);
   if(UIF.b240){if(k&&!walk&&(pose==='stand'||pose==='walk')){const w_=Math.sin(t*0.37+sd_),a_=Math.sin(t*0.6+sd_);b.root.rotation.z+=0.014*w_;b.spine.rotation.z-=0.014*w_;b.root.position.x+=0.008*w_;b.chest.rotation.y+=0.035*noise1(t*0.18+sd_);b.upArmL.rotation.x+=0.03*a_;b.upArmR.rotation.x+=0.03*Math.sin(t*0.6+sd_+1.3);b.foreArmL.rotation.x-=0.025*(1+breath)}
-    const N=SMB240,ok_=e.sm240&&e.smC240===c&&dt>0&&dt<0.09,a=e.sm240||(e.sm240=new Float32Array(N.length*3+1)),mx=9*dt;
+    const N=SMB240,ok_=!e.lo&&e.sm240&&e.smC240===c&&dt>0.004&&dt<0.09,a=e.sm240||(e.sm240=new Float32Array(N.length*3+1)),mx=9*dt;
     for(let i=0;i<N.length;i++){const B_=b[N[i]];if(!B_)continue;const r=B_.rotation,j=i*3;if(ok_){let d=r.x-a[j];a[j]+=d>mx?mx:d<-mx?-mx:d;d=r.y-a[j+1];a[j+1]+=d>mx?mx:d<-mx?-mx:d;d=r.z-a[j+2];a[j+2]+=d>mx?mx:d<-mx?-mx:d;r.set(a[j],a[j+1],a[j+2])}else{a[j]=r.x;a[j+1]=r.y;a[j+2]=r.z}}
     const yi=N.length*3,y_=b.root.position.y;if(ok_){const d=y_-a[yi],my=1.5*dt;a[yi]+=d>my?my:d<-my?-my:d;b.root.position.y=a[yi]}else a[yi]=y_;e.smC240=c}}
 const SMB240=['root','spine','chest','neck','head','upLegL','upLegR','legL','legR','footL','footR','upArmL','upArmR','foreArmL','foreArmR','handL','handR','coat'];
@@ -11634,7 +11634,7 @@ function dirEval(kind,S,k,D){const o={p:S.p.clone(),yaw:S.yaw,pitch:S.pitch,roll
 function dirPlay(kind,rec){if(!DIR.free)dirFree(true);DIR.start=dirPose();DIR.move={kind,t:0,dur:kind==='descend'?8:kind==='drift'?Math.max(DIR.dur,6):DIR.dur,dir:1,rec:!!rec};dirUI()}
 function dirStop(back){const m=DIR.move;DIR.move=null;if(back&&DIR.start){const S=DIR.start;DIR.pos.copy(S.p);DIR.yaw=S.yaw;DIR.pitch=S.pitch;DIR.roll=S.roll;DIR.fov=S.fov}if(m&&m.rec)dirRecStop();dirUI()}
 function dirFree(on){DIR.free=on;DIR.on=true;if(on){dirGrab();try{cancelAuto()}catch(e){}}else{DIR.move=null;try{CAMS219.snap=true}catch(e){}camera.fov=baseFov;camera.updateProjectionMatrix()}document.body.classList.toggle('dir-free',on);dirUI()}
-function dirCam(dt,t){if(!DIR.free||!DIR.pos)return;const rdt=Math.min(0.05,dt/(DIR.ts||1));
+function dirCam(dt,t){try{dirGlow240()}catch(e){}if(!DIR.free||!DIR.pos)return;const rdt=Math.min(0.05,dt/(DIR.ts||1));
   if(DIR.move){const m=DIR.move;m.t+=rdt*m.dir;let u=Math.max(0,Math.min(1,m.t/m.dur));const k=m.kind==='descend'?u*u*u*(u*(u*6-15)+10):DIR.ease==='linear'?u:DIR.ease==='in'?u*u:DIR.ease==='out'?1-(1-u)*(1-u):0.5-0.5*Math.cos(Math.PI*u);
     const o=dirEval(m.kind,DIR.start,k,DIR.dist);DIR.pos.copy(o.p);DIR.yaw=o.yaw;DIR.pitch=o.pitch;DIR.roll=o.roll;DIR.fov=o.fov;
     if(m.t>=m.dur||m.t<0){if(DIR.loop==='pingpong'&&!m.rec){m.dir=-m.dir;m.t=Math.max(0,Math.min(m.dur,m.t))}else if(DIR.loop==='loop'&&!m.rec){m.t=0}else{const r=m.rec;DIR.move=null;if(r)setTimeout(dirRecStop,350);dirUI()}}}
@@ -13560,7 +13560,7 @@ function classicTree240(c,o){o=o||{};const g=new THREE.Group();const H=o.H||11.6
 const SCN240=[
  {t:'1 · Oxford Street: legs and bags',st:'Oxford Street',f:0.5,cam:[0,-5.5,0.5],aim:[7,-0.5,0.5],fov:22,focus:4,blur:3.2,near:2.5,ppl:4.6,traf:1,time:'night',wx:'snow',move:'trackR',dist:9,dur:10,ease:'linear',look:'warm',ts:0.5,shake:0},
  {t:'2 · Shop window glow',store:/^Selfridges/,cam:[-5,-11,1.5],aim:[2,0,2.4],fov:38,focus:9,blur:2,near:1.5,ppl:1.6,traf:1,time:'night',wx:'snow',move:'push',dist:5,dur:10,ease:'smooth',look:'warm',ts:1,shake:0.3},
- {t:'3 · Rise over Regent Street',st:'Regent Street',f:0.45,mid:1,cam:[0,0,1.6],aim:[40,0,6],fov:30,dof:'off',ppl:4.6,traf:1.8,time:'night',wx:'clear',move:'rise',dist:22,dur:12,ease:'smooth',look:'cinema',ts:1,shake:0},
+ {t:'3 · Rise over Regent Street',st:'Regent Street',f:0.45,mid:1,cam:[0,0,1.6],aim:[40,0,5],fov:44,dof:'off',ppl:4.6,traf:1.8,time:'night',wx:'clear',move:'rise',dist:22,dur:12,ease:'smooth',look:'cinema',ts:1,shake:0},
  {t:'4 · Covent Garden tree',st:'Covent Garden Piazza',a:64,mid:1,cam:[0,1,1.7],aimA:[108,4,9.5],fov:48,focusAim:1,blur:1.2,near:1.5,ppl:1.6,traf:0,time:'night',wx:'snow',move:'orbitR',dist:30,dur:14,ease:'smooth',look:'warm',ts:1,shake:0},
  {t:'5 · Brick Lane walk-through',st:'Brick Lane',f:0.3,mid:1,cam:[0,0,1.6],aim:[30,0,1.5],fov:45,dof:'auto',blur:1,near:1.5,ppl:4.6,traf:0,time:'dusk',wx:'clear',move:'fly',dist:8,dur:12,ease:'linear',look:'warm',ts:1,shake:1.2}];
 function scene240(i,done){const d=SCN240[i];if(!d)return;let S=null,a=0,sg=1;
@@ -13581,6 +13581,25 @@ function scene240(i,done){const d=SCN240[i];if(!d)return;let S=null,a=0,sg=1;
   try{teleportTo(S.key,a,()=>{try{whenAreaReady(()=>setTimeout(set,900))}catch(e){setTimeout(set,1500)}})}catch(e){dirMsg('Could not go there')}}
 // the camera page's Handheld setting and Handheld drift move call noise1(), which was never defined, so any shake stopped the camera being driven at all. A smooth wobble between -1 and 1.
 function noise1(x){const i=Math.floor(x),f=x-i,u=f*f*(3-2*f),h=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return (s-Math.floor(s))*2-1};return h(i)*(1-u)+h(i+1)*u}
+// Through a long lens every glowing light down the street piles onto the same patch of the picture and burns out to white (owner's Regent
+// Street frame). On the camera page the glow of additive lights is now turned down as the lens gets longer, and restored when it widens.
+const GLW240={list:[],at:0,k:1};
+function dirGlow240(){if(!window.__DIRECTOR)return;const now=performance.now(),want=DIR.free?Math.max(0.28,Math.min(1,Math.tan((DIR.fov||60)*Math.PI/360)/0.53)):1;
+  if(now-GLW240.at>3000){GLW240.at=now;const seen=new Set(GLW240.list);scene.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms)if(m&&m.blending===THREE.AdditiveBlending&&m.transparent&&!seen.has(m)){seen.add(m);GLW240.list.push(m)}})}
+  if(want===1&&GLW240.k===1)return;GLW240.k=want;
+  for(const m of GLW240.list){const u=m.userData;if(u.__o240===undefined||Math.abs(m.opacity-u.__o240)>1e-4)u.__b240=m.opacity;const v=u.__b240*want;m.opacity=v;u.__o240=v}}
+// ---- 20 Dec: (1) the bottom street bar can be hidden on a desktop too, with the same small handle phones have. (2) Camera page "Hide all" now
+// really is all: the Record pill, messages and anything outside the picture go too, and the pointer hides after two seconds. H or moving to the top
+// edge brings the controls back.
+(function(){try{const st_=document.createElement('style');st_.textContent=
+ 'html body:not(.ph2):not(.dir-clean) #barHandle.barhandle{display:grid!important;opacity:.6!important;pointer-events:auto!important;cursor:pointer;margin:0 auto 6px!important;width:64px!important;height:22px!important;border-radius:11px!important}'+
+ 'html body:not(.ph2):not(.dir-clean) #barHandle.barhandle:hover{opacity:1!important}'+
+ 'html body:not(.ph2).bar-hide .bar{display:none!important}html body:not(.ph2).bar-hide #barHandle.barhandle i{transform:translateY(2px) rotate(-45deg)!important}'+
+ 'body.dir-clean>*:not(#app):not(#dirShow):not(#dirFab){visibility:hidden!important}'+
+ 'body.dir-clean #dirFab{opacity:0!important;transition:opacity .3s}body.dir-clean #dirFab:hover{opacity:1!important}'+
+ 'body.dir-clean #dirShow{right:auto!important;left:10px!important}'+
+ 'body.dir-clean.cur240,body.dir-clean.cur240 *{cursor:none!important}';document.head.appendChild(st_);
+ let tm=0;addEventListener('mousemove',()=>{document.body.classList.remove('cur240');clearTimeout(tm);tm=setTimeout(()=>{if(document.body.classList.contains('dir-clean'))document.body.classList.add('cur240')},2000)},{passive:true})}catch(e){}})();
 
 /* B240, 20 Dec: Highbury & Islington station and its forecourt (owner's two photographs). The station sits well back from Holloway Road
    behind a wide paved forecourt with a line of steel bollards at the kerb. Left to right: The Famous Cock pub; a low flat-roofed entrance
@@ -17009,7 +17028,7 @@ function beyond190(dt,vis,cnt,room,LODD){if(!UIF.b190||!EDGE190.g||room<=0)retur
       if(n>=room)break;const x=e.E.x+e.D.x*w.f+L.x*w.l,z=e.E.z+e.D.z*w.f+L.z*w.l;const d=vis(x,z);if(d<0)continue;const fx=e.D.x*Math.sign(w.v),fz=e.D.z*Math.sign(w.v);
       _rootM.makeRotationY(Math.atan2(fx,fz)).setPosition(x,0.14,z);p3Figure(_rootM,w.c,w.pause>0?0:w.wc,w.pause>0?0:1,cnt,{lod:d>LODD});n++}}
   return n}
-function areaPanel(){edgeTick190();try{if(UIF.b193)santaTick()}catch(e){window.__se=String(e.stack||e)}if(UIF.b192&&SGA_D.size&&performance.now()-(window.__sgaT||0)>1200){window.__sgaT=performance.now();try{sgaFlush(false)}catch(e){}}const el=$('areacta');const A=areaOf();const show=A&&!st.inside&&!st.anim&&!cine&&$('mapv').hidden&&!juncKey;
+function areaPanel(){edgeTick190();try{if(UIF.b193)santaTick()}catch(e){window.__se=String(e.stack||e)}if(UIF.b192&&SGA_D.size&&performance.now()-(window.__sgaT||0)>1200){window.__sgaT=performance.now();try{sgaFlush(false)}catch(e){}}const el=$('areacta');const A=areaOf();if(!A)window.__aDis240='';const show=A&&!st.inside&&!st.anim&&!cine&&$('mapv').hidden&&!juncKey&&!(UIF.b240&&window.__aDis240===A.key+A.title);
   if(!show){if(areaKey){el.classList.remove('show');areaKey=''}return}
   if(A.key+A.title===areaKey)return;areaKey=A.key+A.title;$('aTitle').textContent=A.title;$('aSub').textContent=A.sub;
   const btns=A.key==='so'?[['Back to Oxford Street →',()=>turnOnto('ox',SOHO-50,-1),1]]
@@ -17018,8 +17037,9 @@ function areaPanel(){edgeTick190();try{if(UIF.b193)santaTick()}catch(e){window._
        st.street==='ox'?['Regent Street',()=>turnOnto('rg',45,1),0]:st.street==='rg'?['Oxford Street',()=>turnOnto('ox',C+45,1),0]:['Oxford Street',()=>turnOnto('ox',C+45,1),0]]
     :A.key==='pc'?[['↑ Back up Regent Street',()=>{cancelAuto();glideTo(560,yawOf(STREETS.rg.D.clone().negate()))},1],['Oxford Street',()=>turnOnto('ox',C+45,1),0]]
     :[['↓ Back to Oxford Circus',()=>{cancelAuto();glideTo(30,yawOf(STREETS.rg.D))},1]];
-  $('aBtns').innerHTML=btns.map(([t,,pri],i)=>`<button data-i="${i}" class="${pri?'pri':''}">${t}</button>`).join('');
-  $('aBtns').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{btns[+b.dataset.i][1]();el.classList.remove('show');areaKey=''}));el.classList.add('show')}
+  $('aBtns').innerHTML=btns.map(([t,,pri],i)=>`<button data-i="${i}" class="${pri?'pri':''}">${t}</button>`).join('')+(UIF.b240?'<button data-x="1" aria-label="Close" title="Close" style="position:absolute;top:8px;right:8px;width:34px;height:34px;min-width:0;padding:0;border-radius:50%;background:rgba(255,255,255,.12);color:#F4EEE0;border:0;font:600 16px/1 Figtree,system-ui,sans-serif;box-shadow:none;cursor:pointer">✕</button>':'');
+  $('aBtns').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.x){window.__aDis240=areaKey;el.classList.remove('show');areaKey='';return}btns[+b.dataset.i][1]();el.classList.remove('show');areaKey=''}));el.classList.add('show')}
+addEventListener('keydown',e=>{try{if(e.key==='Escape'&&UIF.b240){const el=$('areacta');if(el&&el.classList.contains('show')&&areaKey){window.__aDis240=areaKey;el.classList.remove('show');areaKey=''}}}catch(_){}});
 document.querySelectorAll('#streetSeg button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.st;if(k==='pz'){goSevenDials();return}if(k==='tc'){if(st.street==='tc')return;cancelAuto();dismissCoach();whenDistrict(()=>turnOnto('tc',-30,-1));return}if(k===st.street)return;if(k==='rg')turnOnto('rg',45,1);else if(k==='cb')turnOnto('cb',30,1);else turnOnto('ox',st.street==='so'?SOHO-50:C+45,st.street==='so'?-1:1)}));
 function cancelAuto(){if(st.anim){st.tS=st.s;st.tYaw=st.yaw;st.anim=null;st.entering=false}stopStroll()}
 
