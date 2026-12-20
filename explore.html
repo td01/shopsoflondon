@@ -8731,7 +8731,7 @@ function buildLights(){
 
 /* ================= STREET FURNITURE ================= */
 const BUSKERS=[];
-function buildFurniture(){
+function buildFurniture(){try{if(UIF.b240)zoneGate240()}catch(e){console.warn('zone gate',e)}
   const ox_=STREETS.ox,rg_=STREETS.rg,M=new THREE.Matrix4(),Q=new THREE.Quaternion();
   const spots=[];for(let a=ZONE[0]+22;a<ZONE[1]-28;a+=34){if(Math.abs(a-C)<CA+6||ROADART.some(r=>Math.abs(a-r)<20||Math.abs(a+9-r)<16))continue;spots.push(a)}
   const pl=new THREE.InstancedMesh(new THREE.BoxGeometry(1.6,0.7,3.2),lam({color:0x1d1e22}),spots.length*2),gr=new THREE.InstancedMesh(shrubGeo(),lam({color:0x4a6b4c,vertexColors:true}),spots.length*2),bn=new THREE.InstancedMesh(new THREE.BoxGeometry(0.6,0.45,2.4),lam({color:0x8a6a48}),spots.length);
@@ -9423,7 +9423,7 @@ function suitTex(seed,stride){const R=rng(seed);return ctex(64,160,g=>{figure(g,
   const col=['#c8102e','#1d3c8f','#2b2b2e','#8a96a6','#e7b52a','#2f6b4f'][Math.floor(R()*6)];g.strokeStyle='#15161b';g.lineWidth=2.2;g.beginPath();g.moveTo(45,86);g.lineTo(53,110);g.stroke();
   g.fillStyle=col;g.fillRect(45,110,17,36);g.fillStyle='rgba(255,255,255,.18)';g.fillRect(45,110,17,3);g.fillStyle='rgba(0,0,0,.28)';g.fillRect(45,127,17,2);g.fillStyle='#0d0e12';g.beginPath();g.arc(48,150,3,0,7);g.arc(59,150,3,0,7);g.fill()})}
 const SUIT=[0,1,2,3,4].map(i=>({base:FR(k=>suitTex(i*41+7,k)),umb:SOLO[i].umb,umbC:SOLO[i].umbC}));
-let shadows;const peds=[];const NPED=LITE?90:window.__B218===false?Math.round(((typeof LOWMEM!=='undefined'&&LOWMEM)?300:380)*0.75):(LOWMEM?200:window.__DIRECTOR?720:MIDMEM?320:520);
+let shadows;const peds=[];const NPED=LITE?90:window.__B218===false?Math.round(((typeof LOWMEM!=='undefined'&&LOWMEM)?300:380)*0.75):(LOWMEM?200:window.__DIRECTOR?720:MIDMEM?400:720);
 // each figure has its own material so it can pick up the light around it: lamps and shop windows warm it, distance softens it into the haze
 function mirDepth(sh){sh.vertexShader=sh.vertexShader.replace('#include <logdepthbuf_vertex>',`{float wy=modelMatrix[3].y+dot(mat3(viewMatrix)[1],vec3(rotatedPosition,0.0));float e=cameraPosition.y;
   float k=clamp((e-0.17)/max(0.02,e-wy),0.0,1.0);vec4 c2=projectionMatrix*vec4(mvPosition.xyz*k,1.0);gl_Position.z=c2.z/c2.w*gl_Position.w;}
@@ -10823,6 +10823,7 @@ function updatePeds(dt,t){try{lmTick(dt,t)}catch(e){}try{gritterTick(dt,t)}catch
     if((p.a>p.hi&&p.v>0)||(p.a<p.lo&&p.v<0)){p.v*=-1;if(UIF.gait2)p.pause=Math.max(p.pause||0,0.9+Math.random()*0.5)}
     if(p.kind!=='solo'){p.tt-=dt;if(p.tt<=0){p.tt=1.8+Math.random()*3.5;p.talk=!p.talk;skin(p)}}
     if(pedStale(p)&&(!UIF.b183||!pedSeen(p)||Math.hypot(p.wx-cam.x,p.wz-cam.z)>(UIF.b240?pedDrawFar240()+5:120)))pedRespawn(p,true);else if(pedFar(p))pedRespawn(p,pedJump(p));
+    if(UIF.b240&&p.S.key==='ox'&&!p.xing&&!p.board){const z0=ZONE_R[0]+1.5,z1=ZONE_R[1]-1.5,dz=p.v<0?p.a-z0:z1-p.a,nr=(p.v<0&&p.a<z0+36)||(p.v>0&&p.a>z1-36);if(nr&&dz>-3&&Math.abs(p.l)<ROAD+0.9){if(dz<2.5){p.v=-p.v;p.a+=Math.sign(p.v)*0.3}else{const tl_=Math.sign(p.l||1)*(ROAD+1.25);p.l+=(tl_-p.l)*Math.min(1,dt*(dz<12?2.4:1.0))}}}
     {const RK=pedKerb(p.S,p.a);if(!p.xing&&!p.board&&!p.S.ped&&!inZone(p.S.key,p.a)&&Math.abs(p.l)<RK+1){const tl=Math.sign(p.l||1)*(RK+1);p.l+=(tl-p.l)*Math.min(1,dt*(RK>ROAD+0.3&&!pedSeen(p)?20:1.5))}}
     {const S=p.S,H=HW(S),sgn=Math.sign(p.v)||1,base=P(S,p.a,p.l,0),_F=SFR(S,p.a),Lx=_F.L.x,Lz=_F.L.z,Dx=_F.D.x*sgn,Dz=_F.D.z*sgn,_pz=S.ped||(UIF.b115&&inZone(S.key,p.a)),onPave=!_pz&&Math.abs(p.l)>ROAD;let tgt=0;
       nearObst(base.x,base.z,o=>{const dx=o.x-base.x,dz=o.z-base.z;const al=dx*Dx+dz*Dz;if(al<-0.6-o.r||al>10+o.r)return;const lo=dx*Lx+dz*Lz,need=o.r+(p.kind==='solo'?0.42:0.85);if(Math.abs(lo)>=need)return;
@@ -12029,7 +12030,7 @@ setInterval(()=>{try{const x=typeof UIF!=='undefined'&&UIF.b240&&rtXmas();if(doc
 function flurry240(ms){try{if(!rtXmas())return;festCss240();const L=document.createElement('div');L.className='fx240 fix';L.setAttribute('aria-hidden','true');let h='',sd=11;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};for(let i=0;i<80;i++){const z=2.5+R()*5;h+=`<i class="sn" style="left:${(R()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(0.5+R()*0.45).toFixed(2)};--dx:${(R()*120-60).toFixed(0)}px;--ry:${(R()*100).toFixed(0)}%;animation-duration:${(3.5+R()*4).toFixed(1)}s;animation-delay:-${(R()*4).toFixed(1)}s"></i>`}L.innerHTML=h;document.body.appendChild(L);setTimeout(()=>L.classList.add('out'),Math.max(500,ms-1300));setTimeout(()=>L.remove(),ms)}catch(e){}}
 
 /* B240 crowd level. Next to the People switch in the More menu: minus and plus step the crowd through Quiet, Normal, Busy and Rammed. Remembered on this device. People are always on when the site opens. */
-const BUSY240={i:1,K:[0.5,1,1.55,2.3],N:['Quiet','Normal','Busy','Rammed'],k(){return PEOPLE217.off?1:this.K[this.i]}};
+const BUSY240={i:1,K:[0.5,1,1.6,3.0],N:['Quiet','Normal','Busy','Rammed'],k(){return PEOPLE217.off?1:this.K[this.i]}};
 try{const v=parseInt(localStorage.getItem('sol_busy'),10);if(v>=0&&v<4)BUSY240.i=v}catch(e){}
 function busySet240(i,quiet){i=Math.max(0,Math.min(3,i));const ch=i!==BUSY240.i;BUSY240.i=i;try{localStorage.setItem('sol_busy',String(i))}catch(e){}
   try{if(PEOPLE217.off){PEOPLE217.off=false;PEOPLE217.forced=false;peopleApply217()}}catch(e){}
@@ -13592,13 +13593,17 @@ function dirGlow240(){if(!window.__DIRECTOR)return;const now=performance.now(),w
 // really is all: the Record pill, messages and anything outside the picture go too, and the pointer hides after two seconds. H or moving to the top
 // edge brings the controls back.
 (function(){try{const st_=document.createElement('style');st_.textContent=
- 'html body:not(.ph2):not(.dir-clean) #barHandle.barhandle{display:grid!important;opacity:.6!important;pointer-events:auto!important;cursor:pointer;margin:0 auto 6px!important;width:64px!important;height:22px!important;border-radius:11px!important}'+
+ 'html body:not(.ph2):not(.dir-clean) #barHandle.barhandle{display:block!important;position:fixed!important;right:auto!important;left:var(--bhx,-99px)!important;top:var(--bhy,-99px)!important;bottom:auto!important;width:38px!important;height:14px!important;min-width:0!important;padding:0!important;margin:0!important;border-radius:7px!important;opacity:.55!important;pointer-events:auto!important;cursor:pointer;transform:none!important}'+
  'html body:not(.ph2):not(.dir-clean) #barHandle.barhandle:hover{opacity:1!important}'+
- 'html body:not(.ph2).bar-hide .bar{display:none!important}html body:not(.ph2).bar-hide #barHandle.barhandle i{transform:translateY(2px) rotate(-45deg)!important}'+
+ 'html body:not(.ph2) #barHandle.barhandle i{position:absolute!important;left:50%!important;top:50%!important;width:6px!important;height:6px!important;margin:-5px 0 0 -3px!important;border-width:2px 2px 0 0!important;transform:rotate(135deg)!important}'+
+ 'html body:not(.ph2).bar-hide #barHandle.barhandle i{margin-top:-1px!important;transform:rotate(-45deg)!important}'+
+ 
+ 'html body:not(.ph2).bar-hide .bar{display:none!important}'+
  'body.dir-clean>*:not(#app):not(#dirShow):not(#dirFab){visibility:hidden!important}'+
  'body.dir-clean #dirFab{opacity:0!important;transition:opacity .3s}body.dir-clean #dirFab:hover{opacity:1!important}'+
  'body.dir-clean #dirShow{right:auto!important;left:10px!important}'+
  'body.dir-clean.cur240,body.dir-clean.cur240 *{cursor:none!important}';document.head.appendChild(st_);
+ const bh=()=>{try{const b=document.body;if(b.classList.contains('ph2'))return;const h=document.getElementById('barHandle'),bar=document.querySelector('.bar.glass');if(!h||!bar)return;const r=bar.getBoundingClientRect();let x,y;if(r.width>10&&!b.classList.contains('bar-hide')){x=r.right-38-4;y=r.top-19}else{x=innerWidth-38-14;y=innerHeight-14-10}h.style.setProperty('--bhx',Math.round(x)+'px');h.style.setProperty('--bhy',Math.round(y)+'px')}catch(e){}};setInterval(bh,500);addEventListener('resize',bh);addEventListener('click',()=>setTimeout(bh,30),true);
  let tm=0;addEventListener('mousemove',()=>{document.body.classList.remove('cur240');clearTimeout(tm);tm=setTimeout(()=>{if(document.body.classList.contains('dir-clean'))document.body.classList.add('cur240')},2000)},{passive:true})}catch(e){}})();
 
 /* B240, 20 Dec: Highbury & Islington station and its forecourt (owner's two photographs). The station sits well back from Holloway Road
@@ -13744,6 +13749,28 @@ function blib240(b){if(!blibIs240(b)||BLIB240.done)return;BLIB240.done=1;const S
   emit(blibClock240(),PG(3.4,3.4),faceM(S,sg,X(82.5)-1.7,X(82.5)+1.7,20.6,3.4,27.05));
   // plane trees behind the railings and on the piazza's east side
   const pts=[];for(let q=40;q<106;q+=11)pts.push(P(S,X(q),sg*(H0+4.5),0).clone());[[70,16],[84,13],[96,18],[60,30]].forEach(v=>pts.push(P(S,X(v[0]),sg*(H0+v[1]),0).clone()));try{neTrees(pts,2406)}catch(e){console.warn('blib trees',e)}}
+
+/* B240, 20 Dec: the ends of Oxford Street's traffic-free stretch (owner: "should be clearer barriers and no people beyond it").
+   Each end gets a proper closure across the carriageway: a red and white gate bar on two posts, a line of bollards kerb to kerb,
+   a planter either side, and a plain "Pedestrian zone" plate each side. People walking in the road move over to the pavement as
+   they near the end, and anyone still in the road at the gate turns back. */
+function zoneGate240(){if(zoneGate240.done)return;zoneGate240.done=1;const S=STREETS.ox,UPv=new THREE.Vector3(0,1,0),C=h=>new THREE.Color(h);
+  const plate=clubTex240(256,224,(g,W,H)=>{g.fillStyle='#f4f4f0';g.fillRect(0,0,W,H);g.strokeStyle='#1a1a1c';g.lineWidth=5;g.strokeRect(4,4,W-8,H-8);g.strokeStyle='#c8201c';g.lineWidth=14;g.beginPath();g.arc(W/2,74,46,0,7);g.stroke();
+    g.fillStyle='#1a1a1c';g.textAlign='center';g.font='700 27px "Figtree",Arial,sans-serif';g.fillText('PEDESTRIAN',W/2,160);g.fillText('ZONE',W/2,192);g.font='500 17px "Figtree",Arial,sans-serif';g.fillText('No vehicles',W/2,214)},false);
+  const bar=clubTex240(512,32,(g,W,H)=>{for(let i=0;i<8;i++){g.fillStyle=i%2?'#f2f2ee':'#c8201c';g.fillRect(i*W/8,0,W/8,H)}},false);
+  [[ZONE_R[0]+1.5,1],[ZONE_R[1]-1.5,-1]].forEach(([a,into])=>{const F=SFR(S,a),D=F.D.clone().normalize(),L=F.L.clone().normalize();
+    const at=(l,y,da)=>{const p=P(S,a+(da||0),l,y);return new THREE.Matrix4().makeBasis(L,UPv,D).setPosition(p.x,p.y,p.z)};
+    // bollards kerb to kerb, leaving the gate's width in the middle to the bar
+    for(let l=-ROAD+0.5;l<=ROAD-0.4;l+=1.5){if(Math.abs(l)<2.9)continue;emit(VCMAT,new THREE.CylinderGeometry(0.11,0.12,1.0,10),at(l,0.6,0),C('#1b1c1f'));emit(VCMAT,new THREE.CylinderGeometry(0.118,0.118,0.1,10),at(l,0.92,0),C('#eceae2'));try{obst(P(S,a,l,0),0.3)}catch(e){}}
+    // the gate: two posts and a red and white bar across the middle
+    [-2.75,2.75].forEach(l=>{emit(VCMAT,new THREE.BoxGeometry(0.2,1.25,0.2),at(l,0.72,0),C('#2a2c30'));try{obst(P(S,a,l,0),0.35)}catch(e){}});
+    emit(bar,new THREE.BoxGeometry(5.5,0.14,0.08),at(0,1.08,0));emit(VCMAT,new THREE.BoxGeometry(5.5,0.05,0.05),at(0,0.62,0),C('#2a2c30'));
+    // planters just inside the gate, one each side
+    [-3.9,3.9].forEach(l=>{emit(VCMAT,new THREE.BoxGeometry(1.5,0.75,2.6),at(l,0.5,into*2.2),C('#3a3c40'));emit(VCMAT,new THREE.BoxGeometry(1.3,0.5,2.4),at(l,1.05,into*2.2),C('#35582f'));emit(VCMAT,new THREE.SphereGeometry(0.55,8,6),at(l,1.35,into*1.6),C('#3f6a3a'));emit(VCMAT,new THREE.SphereGeometry(0.5,8,6),at(l,1.3,into*2.9),C('#35582f'));try{obst(P(S,a+into*2.2,l,0),1.5)}catch(e){}});
+    // a plate on a pole each side, facing the traffic that is turning away
+    [-(ROAD+0.5),ROAD+0.5].forEach(l=>{emit(VCMAT,new THREE.CylinderGeometry(0.045,0.045,2.9,8),at(l,1.55,-into*0.4),C('#6f7377'));const p=P(S,a-into*0.46,l,2.5);
+      emit(plate,PG(0.82,0.72),new THREE.Matrix4().makeBasis(L.clone().multiplyScalar(into),UPv,D.clone().multiplyScalar(-into)).setPosition(p.x,p.y,p.z));
+      const p2=P(S,a-into*0.34,l,2.5);emit(plate,PG(0.82,0.72),new THREE.Matrix4().makeBasis(L.clone().multiplyScalar(-into),UPv,D.clone().multiplyScalar(into)).setPosition(p2.x,p2.y,p2.z))})})}
 
 /* 17 Dec, brand brief v2: "Sound" and "Full screen" live in the "..." menu, so the header keeps the logo, the route button, search and "..." */
 (function brandMenu240(){let n=0;const run=()=>{try{const pop=document.getElementById('morePop'),s=document.getElementById('soundBtn'),f=document.getElementById('fsBtn');if(!pop||!s){if(n++<40)setTimeout(run,500);return}
