@@ -113,3 +113,10 @@ footer .flogo{display:block;height:64px;width:auto;margin:0 0 14px}
 
 /* 19 Dec: disclosure line on guides */
 .prose .disc{font-size:13.5px;color:var(--muted);border-left:3px solid #F2D22E;padding:2px 0 2px 12px;margin:0 0 20px}
+
+/* 20 Dec: full-bleed home page picture. It runs edge to edge under the header and fills most of the first screen; the words stay on the page's own margin. */
+body:has(.hero.bleed){overflow-x:clip}
+.hero.bleed{width:100vw;margin-left:calc(50% - 50vw);margin-top:0;border-radius:0;aspect-ratio:auto;height:min(86vh,880px);min-height:460px;max-height:none}
+.hero.bleed .hin{left:max(clamp(20px,5vw,56px),calc((100vw - 1240px)/2 + 28px));bottom:clamp(28px,7vh,84px);max-width:640px}
+.hero.bleed::after{background:linear-gradient(90deg,rgba(19,10,9,.84) 0%,rgba(19,10,9,.5) 36%,rgba(19,10,9,0) 68%),linear-gradient(0deg,rgba(19,10,9,.7),rgba(19,10,9,0) 40%)}
+@media (max-width:700px){.hero.bleed{height:min(78vh,640px)}.hero.bleed::after{background:linear-gradient(0deg,rgba(19,10,9,.92) 0%,rgba(19,10,9,.45) 55%,rgba(19,10,9,.1))}}
