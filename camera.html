@@ -18614,7 +18614,26 @@ function qsOpen(){if(!window.__qsKeep240){window.__qsF240=null;window.__qsRB=0}w
       if(b.dataset.i){const s=STORE_LIST.find(y=>y.id===b.dataset.i&&(!b.dataset.u||y.uid===b.dataset.u))||STORE_LIST.find(y=>y.id===b.dataset.i);const hm_=window.__qsHome;qsSave(q||(s&&s.name)||'');qsClose();if(s){if(hm_)pk7Go({t:'shop',k:s.st,a:s.a,id:s.id,name:s.name});else whereGoShop(s)}}})}
   $('qs232i').value='';qsRender();QS.el.hidden=false;document.body.classList.add('qs-on');setTimeout(()=>{try{$('qs232i').focus({preventScroll:true})}catch(e){}},60);try{closeMap()}catch(e){}try{whereClose()}catch(e){}}
 function qsClose(){try{if(window.__qsRB&&window.__rbRefresh240)window.__rbRefresh240()}catch(e){}window.__qsRB=0;if(QS.el)QS.el.hidden=true;document.body.classList.remove('qs-on');document.body.classList.remove('qs-home');window.__qsHome=false}
-window.qsOpen232=qsOpen;window.qsClose232=qsClose;window.qsRender232=qsRender;
+window.qsOpen232=qsOpen;window.qsClose232=qsClose;window.qsRender232=function(){qsRender();try{findSt240()}catch(e){}};
+/* B240, 21 Dec (owner, on his phone): 1) with Streets chosen, typing now searches streets and stays on Streets (it used to jump to shops);
+   the Shops / Streets switch stays on screen while typing. 2) The panel now ends above the phone keyboard, so the whole list can be scrolled,
+   and dragging the list puts the keyboard away. */
+function findSt240(){const inp=document.getElementById('qs232i'),L=document.getElementById('qs232r');if(!inp||!L||typeof FIND240==='undefined')return;const term=inp.value.trim().toLowerCase();if(!term)return;
+  const E=esc,k=st.street,tabs=`<div class="ftabs240" role="tablist"><button type="button" role="tab" data-ft="shops" aria-selected="${FIND240.tab==='shops'}">Shops</button><button type="button" role="tab" data-ft="streets" aria-selected="${FIND240.tab==='streets'}">Streets</button></div>`;
+  if(FIND240.tab==='streets'){const seen=new Set(),rows=[];for(const [g,ks] of WHERE_G)for(const q of ks){const S=STREETS[q];if(!S||!S.name||S.min==null||seen.has(q))continue;const nm=S.name.replace(/\s*\((west|east|north|south)\)$/i,'');const lo=nm.toLowerCase(),gl=g.toLowerCase();
+      if(!(lo.includes(term)||gl.includes(term)))continue;seen.add(q);const n=STORE_LIST.filter(b=>b.st===q&&b.name&&b.id).length;rows.push([lo.startsWith(term)?0:lo.includes(term)?1:2,`<button class="qsr" data-k="${q}"><span class="qn">${E(nm)}${q===k?' <i class="here240">you are here</i>':''}</span><span class="qm">${E(g)}${n?' · '+n+' shop'+(n>1?'s':''):''}</span></button>`])}
+    rows.sort((a,b)=>a[0]-b[0]);L.innerHTML=tabs+`<h5>Streets · ${rows.length} found</h5>`+(rows.length?rows.map(r=>r[1]).join(''):'<p class="qhint">No street by that name. Try Shops.</p>')}
+  else if(!L.querySelector('.ftabs240'))L.insertAdjacentHTML('afterbegin',tabs);
+  L.querySelectorAll('[data-ft]').forEach(b=>{if(b.__f240)return;b.__f240=1;b.addEventListener('click',e=>{e.stopPropagation();FIND240.tab=b.dataset.ft;window.qsRender232()})})}
+(function(){document.addEventListener('input',e=>{if(e.target&&e.target.id==='qs232i')try{findSt240()}catch(_){}});
+  const fit=()=>{try{const vv=window.visualViewport;document.documentElement.style.setProperty('--vvh240',(vv?vv.height:innerHeight)+'px');document.documentElement.style.setProperty('--vvt240',(vv?vv.offsetTop:0)+'px')}catch(_){}};
+  fit();addEventListener('resize',fit);if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit)}
+  // dragging the results puts the keyboard away, so the list has the whole screen
+  document.addEventListener('touchmove',e=>{const r=e.target&&e.target.closest&&e.target.closest('#qs232r');if(r){const i=document.getElementById('qs232i');if(i&&document.activeElement===i)i.blur()}},{passive:true});
+  const c=document.createElement('style');c.textContent=`#qs232{height:var(--vvh240,100vh)!important;bottom:auto!important;top:var(--vvt240,0px)!important}#qs232 .qsbox{max-height:calc(var(--vvh240,100vh) - 96px)!important;display:flex;flex-direction:column;overflow:hidden!important}#qs232 .qsbox .qsin{flex:none}#qs232 #qs232r{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex:1;min-height:0}
+@media(max-width:700px){#qs232{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important;padding-bottom:6px!important}#qs232 .qsbox{max-height:calc(var(--vvh240,100vh) - 20px)!important}}`;document.head.appendChild(c)})();
+
+
 addEventListener('keydown',e=>{if(e.key==='Escape'&&QS.el&&!QS.el.hidden)qsClose()});
 // the mini-map: the streets around you, turning with you, your street in yellow. Tap it for the full map
 const MM={lines:null,cv:null,ctx:null,last:0,k:''};
