@@ -13863,7 +13863,7 @@ function hireBikes240(){const UPv=new THREE.Vector3(0,1,0),box=(w,h,d,x,y,z,rx)=
   for(const [k,a0,sg,n] of HB240.list){const S=STREETS[k];if(!S||!n||HB240.done[k+a0])continue;try{
     let a=Math.max((S.min||0)+20,Math.min((S.max||0)-20,a0));const len=n*0.72+1;
     // keep clear of side-street mouths and of narrow pavements; try a little further along if this spot will not do
-    let ok=false,RK=0;for(let t=0;t<8&&!ok;t++){RK=pedKerb(S,a);const pw=HW(S)-RK;const mouth=BLOCKS.some(b=>b.st===k&&(b.type==='gap'||b.gap)&&(b.sg===sg||!b.sg)&&a+len/2>b.a0-5&&a-len/2<b.a1+5);ok=pw>=3.1&&!mouth&&isFinite(RK);if(!ok)a+=17}
+    let ok=false,RK=0;for(let t=0;t<8&&!ok;t++){RK=pedKerb(S,a);const pw=HW(S)-RK;const mouth=BLOCKS.some(b=>b.st===k&&(b.type==='gap'||b.gap)&&(b.sg===sg||!b.sg)&&a+len/2>b.a0-5&&a-len/2<b.a1+5);const bus=(typeof BSTOP_LIST!=='undefined')&&BSTOP_LIST.some(q=>q[0]===k&&q[2]===sg&&Math.abs(q[1]-a)<len/2+18);/* 21 Dec (owner): never at a bus stop */ok=pw>=3.1&&!mouth&&!bus&&isFinite(RK);if(!ok)a+=17}
     if(!ok)continue;HB240.done[k+a0]=1;let sd=Math.floor(Math.abs(a0)*7+n*13)+1;const r_=()=>(sd=(sd*16807)%2147483647)/2147483647;const fall=r_()<0.45?Math.floor(r_()*n):-1;
     for(let i=0;i<n;i++){const aa=a+(i-(n-1)/2)*0.72,F=SFR(S,aa),D=F.D.clone().normalize(),L=F.L.clone().normalize().multiplyScalar(sg),p=P(S,aa,sg*(RK+1.25),0.13);
       // the bike's length lies across the pavement, front wheel towards the kerb; each stands a touch askew on its stand
@@ -13874,7 +13874,7 @@ function hireBikes240(){const UPv=new THREE.Vector3(0,1,0),box=(w,h,d,x,y,z,rx)=
     // 21 Dec: one more bike at the end of the row that comes and goes, and a person who stands at it to take it or park it (see hbDraw240)
     try{const aa=a+((n-1)/2+1)*0.72,F=SFR(S,aa),D=F.D.clone().normalize(),L=F.L.clone().normalize().multiplyScalar(sg),p=P(S,aa,sg*(RK+1.25),0.13),B=new THREE.Matrix4().makeBasis(D.clone().multiplyScalar(sg),UPv,L).setPosition(p.x,p.y,p.z);B.multiply(new THREE.Matrix4().makeRotationZ(-0.1));
       const g=new THREE.Group();for(const [m,geo] of parts)g.add(new THREE.Mesh(geo,m));g.applyMatrix4(B);scene.add(g);const pp=P(S,aa+0.45,sg*(RK+2.0),0.13).clone();
-      (HB240.st=HB240.st||[]).push({g,on:true,x:pp.x,z:pp.z,yaw:Math.atan2(-L.x,-L.z),off:(Math.abs(a0)*3.7+n*11)%64,c:null})}catch(e){}
+      (HB240.st=HB240.st||[]).push({k,a,sg,len,g,on:true,x:pp.x,z:pp.z,yaw:Math.atan2(-L.x,-L.z),off:(Math.abs(a0)*3.7+n*11)%64,c:null})}catch(e){}
     // a painted bay outline on the paving
     const mk=(da,dl,w,d)=>{const F=SFR(S,a+da),p=P(S,a+da,sg*(RK+dl),0.145);emit(VCMAT,new THREE.BoxGeometry(w,0.012,d),new THREE.Matrix4().makeBasis(F.L.clone().normalize(),UPv,F.D.clone().normalize()).setPosition(p.x,p.y,p.z),new THREE.Color('#e9e7df'))};
     mk(0,2.2,0.08,len);mk(-len/2,1.25,1.9,0.08);mk(len/2,1.25,1.9,0.08)}catch(e){console.warn('hire bikes',k,e)}}}
