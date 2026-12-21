@@ -18631,7 +18631,20 @@ function findSt240(){const inp=document.getElementById('qs232i'),L=document.getE
   // dragging the results puts the keyboard away, so the list has the whole screen
   document.addEventListener('touchmove',e=>{const r=e.target&&e.target.closest&&e.target.closest('#qs232r');if(r){const i=document.getElementById('qs232i');if(i&&document.activeElement===i)i.blur()}},{passive:true});
   const c=document.createElement('style');c.textContent=`#qs232{height:var(--vvh240,100vh)!important;bottom:auto!important;top:var(--vvt240,0px)!important}#qs232 .qsbox{max-height:calc(var(--vvh240,100vh) - 96px)!important;display:flex;flex-direction:column;overflow:hidden!important}#qs232 .qsbox .qsin{flex:none}#qs232 #qs232r{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex:1;min-height:0}
-@media(max-width:700px){#qs232{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important;padding-bottom:6px!important}#qs232 .qsbox{max-height:calc(var(--vvh240,100vh) - 20px)!important}}`;document.head.appendChild(c)})();
+@media(max-width:700px){#qs232{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important;padding-bottom:6px!important}#qs232 .qsbox{max-height:calc(var(--vvh240,100vh) - 20px)!important}}
+/* 21 Dec (owner, phone held sideways): every control gets its own place. Left: logo, Christmas route, mini-map, camera. Right: one column of buttons. Middle: the area card, made compact. */
+@media (orientation:landscape) and (max-height:520px){
+html body[class] #rstack,html body[class] .rstack{display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:6px!important;position:absolute!important;left:auto!important;right:max(8px,env(safe-area-inset-right,0px))!important;top:8px!important;width:auto!important;height:auto!important}
+#rstack #rrow,#rstack .rrow,.rstack #rrow,.rstack .rrow{display:flex!important;flex-direction:column!important;gap:6px!important}
+#rstack #listBtn,.rstack #listBtn{margin:0!important}
+html body[class] #xmasTab#xmasTab#xmasTab#xmasTab{position:fixed!important;left:calc(max(16px,env(safe-area-inset-left,0px)) + 104px)!important;right:auto!important;top:20px!important;transform:none!important}
+html body[class] #mini232{position:fixed!important;left:max(16px,env(safe-area-inset-left,0px))!important;right:auto!important;top:88px!important;bottom:auto!important}
+html body[class] #camb240{position:fixed!important;left:max(16px,env(safe-area-inset-left,0px))!important;right:auto!important;top:158px!important;bottom:auto!important;transform:none!important}
+#areacta,.areacta{left:50%!important;right:auto!important;transform:translateX(-50%)!important;top:8px!important;width:min(330px,calc(100vw - 420px))!important;min-width:250px!important;padding:8px 12px 10px!important;gap:4px!important}
+#areacta #aSub,.areacta #aSub{font-size:12px!important;line-height:1.25!important;margin:0!important}
+#areacta button:not(.ax240),.areacta button:not(.ax240){padding:8px 12px!important;font-size:16px!important;margin-top:2px!important}
+#areacta h2,#areacta h3,#areacta #aTitle,.areacta h2,.areacta h3{font-size:18px!important;margin:0!important}
+}`;document.head.appendChild(c)})();
 
 
 addEventListener('keydown',e=>{if(e.key==='Escape'&&QS.el&&!QS.el.hidden)qsClose()});
